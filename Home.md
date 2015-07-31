@@ -2,3 +2,10 @@
 Welcome to the edbrowse wiki!
 This is a place where everyone is welcome to share documentation related
 to edbrowse, the command-line editor browser.
+
+# Tips for Performing Common Tasks
+
+This section is a knowledge base, providing links to articles describing
+how to perform various tasks from an edbrowse-centric environment.
+
+* [[SMS Messaging (AKA Texting) with Edbrowse|Texting]]
