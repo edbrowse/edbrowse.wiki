@@ -9,3 +9,5 @@ This section is a knowledge base, providing links to articles describing
 how to perform various tasks from an edbrowse-centric environment.
 
 * [[SMS Messaging (AKA Texting) with Edbrowse|Texting]]
+
+* [[Accessing youtube videos with Edbrowse|Youtube]]
