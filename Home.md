@@ -10,4 +10,6 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [[SMS Messaging (AKA Texting) with Edbrowse|Texting]]
 
+* [[Playing music locally or from the Internet|Music]]
+
 * [[Accessing youtube videos with Edbrowse|Youtube]]

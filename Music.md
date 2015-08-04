@@ -1,0 +1,103 @@
+# Playing music locally or from streaming audio.
+
+Written by Karl Dahlke.
+
+If you like music as much as I do, mpg123 is the greatest thing since sliced bread,
+especially when combined with the following alias.
+
+```
+alias music="mpg123 -q -C"
+```
+
+If you have purchased all 27 Mozart piano concertos by Murray Perahia,
+and if they are given filenames like Moz-pc01-3.mp3 (third movement of first concerto),
+then you can play them all with `music Moz-pc*`.
+Sit back and revel in the music, or just let it play in the background while you do your work.
+I like to let this run in console 11, with console 12 reserved for superuser functions (logged in as root).
+Simple keystrokes let you restart the song (in this case songs are movements of concertos),
+previous song, next song,
+pause, rewind, fast forward, etc.
+Beyond this, the author of mpg123 was kind enough to add a feature for me,
+wherein the music pauses when mpg123 receives signal 10 from another process.
+With this in mind,
+establish the following hot keys through your adapter
+or perhaps using a daemon like esekeyd:
+
+    sysrq | amixer -q set Master 1-
+    scroll | amixer -q set Master 1+
+    pause | killall -q -s10 mpg123
+
+I can be in any console, in any application, and adjust the volume of my music,
+or pause it altogether if I have to concentrate on my work or answer the phone,
+using the three keys at the upper right.
+This replicates the layout of the Mac,
+without the little popping sounds as the volume changes.
+
+Edbrowse and mpg123 can play nicely together via the pb or pb.mp3 commands
+if this is in your .ebrc file.
+
+    plugin {
+        type = audio/mp3
+        desc = audio file in mp3 format
+        suffix = mp3
+        content = audio/mpeg
+        program = mpg123 -q -C %i
+    }
+
+When edbrowse encounters a url that ends in .mp3, or has an http content type of mp3,
+it will simply play the audio passage, just like any other browser with plugin.
+Of course, not all audio is in mp3.
+Here is another plugin descriptor that handles wav, ogg, etc.
+Edbrowse will play these files locally via the pb command,
+or from the internet as you browse through various websites.
+
+    plugin {
+        type = audio/basic
+        desc = audio file in a wave format
+        suffix = wav,voc,au,ogg
+        content = audio/x-wav
+        program = play -q %i
+    }
+
+To listen to streaming audio, or even streaming video, install mplayer on your system.
+This is included in some distributions, but not in others.
+In particular, it is not part of fedora, unless you bring in
+[these repositories](http://www.fclose.com/1493/mplayer-on-fedora/),
+and then run yum install mplayer.
+
+The manual page for mplayer is quite long; I'm not going to describe its full functionality here.
+The simplest invocation is `mplayer -quiet foo.mp3`.
+Yes, you can use it just like mpg123, but it doesn't have as many interactive features,
+such as pause via signal 10 from another process,
+so you probably want to stick with mpg123 for local music.
+To play nicely with edbrowse, put something like this in your .ebrc file.
+
+    plugin {
+        type = audio/x-pn-realaudio
+        desc = streaming audio
+        stream
+        protocol = rtsp,pnm,sdp
+        suffix = rm,ra,ram,pls
+        content = audio/x-scpls
+        program = /usr/bin/mplayer -quiet %i
+    }
+
+Here is an assortment of
+[radio stations](http://apps.bmcginty.hopto.org/cgi-bin/radio.cgi).
+Select one,
+and you will reach a file with just one line, the url for that station.
+If it presents a standard protocol such as rtsp, or a standard suffix such as .pls, then type g for go, and listen to the music.
+Type q when finished.
+If you like the station then make it an alias, like this.
+
+```
+alias play70='mplayer -quiet "http://www.181.fm/tunein.pls?station=181-70s&amp;style=mp3&amp;description=Super%2070s"'
+```
+
+This station was selected from the aforementioned website, and it's very good.
+It has a great variety of music from the 70's, with very few commercials,
+though you will see some patterns if you listen for several days.
+Also stations from the
+60's, 80's, classical, jazz, sports, even other languages,
+so enjoy.
+
