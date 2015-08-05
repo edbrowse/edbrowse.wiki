@@ -13,3 +13,5 @@ how to perform various tasks from an edbrowse-centric environment.
 * [[Playing music locally or from the Internet|Music]]
 
 * [[Accessing youtube videos with Edbrowse|Youtube]]
+
+* [[Accessing twitter.com|Twitter]]
