@@ -83,7 +83,7 @@ To play nicely with edbrowse, put something like this in your .ebrc file.
     }
 
 Here is an assortment of
-[radio stations](http://apps.bmcginty.hopto.org/cgi-bin/radio.cgi).
+[radio stations](http://apps.bmcginty.us/cgi-bin/radio.cgi).
 Select one,
 and you will reach a file with just one line, the url for that station.
 If it presents a standard protocol such as rtsp, or a standard suffix such as .pls, then type g for go, and listen to the music.
