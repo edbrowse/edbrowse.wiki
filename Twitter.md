@@ -16,6 +16,22 @@ The following function logs me in quickly.
         /</ i*
     }
 
+Use this function if you want to automatically skip past Twitter commercials.
+
+    #  twitter log in
+    function+twit {
+        b https://mobile.twitter.com
+        /</ i=eklhad64
+        /</ i=password
+        /</ i*
+        /{Dismiss Dismiss}/X
+        while(*) {
+            p
+            g
+            /{Dismiss Dismiss}/X
+        }
+    }
+
 Other twitter clients exist, but they don't dovetail nicely with edbrowse,
 and are beyond the scope of this article.
 
