@@ -36,6 +36,7 @@ If the download is successful you can run ffmpeg and then your favorite player.
         1s/^.*?href=//
         s/>$//
         !cclive "'."
+        w /dev/null
         ^
     }
 
