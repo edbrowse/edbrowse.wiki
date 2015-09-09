@@ -55,3 +55,17 @@ This is an easy, edbrowse friendly site.
 If that works and they reply,
 then you've got a handle on the email / texting interface.
 
+The following function sends and discards a text, assuming you don't want to keep it any more.
++ is important here; if it doesn't send you might want to try again later.
+This assumes a 2 line buffer, the to: line and the text.
+Subject: is inserted before sending, because edbrowse requires a subject line
+even if it is empty.
+
+    #  Send a text and quit.
+    function+text {
+        1s/$/\nSubject:/
+        sm-
+        bw
+        q
+    }
+
