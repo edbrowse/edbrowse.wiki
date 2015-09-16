@@ -24,11 +24,11 @@ Use this function if you want to automatically skip past Twitter commercials.
         /</ i=eklhad64
         /</ i=password
         /</ i*
-        /{Dismiss Dismiss}$/X
+        /{Dismiss}$/X
         while(*) {
             p
             g2
-            /{Dismiss Dismiss}$/X
+            /{Dismiss}$/X
         }
     }
 
