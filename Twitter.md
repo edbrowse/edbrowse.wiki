@@ -27,7 +27,7 @@ Use this function if you want to automatically skip past Twitter commercials.
         /{Dismiss}$/X
         while(*) {
             p
-            g2
+            g$
             /{Dismiss}$/X
         }
     }
