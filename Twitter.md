@@ -11,9 +11,14 @@ The following function logs me in quickly.
     #  twitter log in
     function+twit {
         b https://mobile.twitter.com
-        /</ i=eklhad64
-        /</ i=password
-        /</ i*
+#  If the cookies remember you then there is no login screen
+/email or username/+X
+if(*) {
+i=eklhad64
+/</ i=password
+/</ i*
+}
+5
     }
 
 Use this function if you want to automatically skip past Twitter commercials.
@@ -21,15 +26,20 @@ Use this function if you want to automatically skip past Twitter commercials.
     #  twitter log in
     function+twit {
         b https://mobile.twitter.com
-        /</ i=eklhad64
-        /</ i=password
-        /</ i*
+#  If the cookies remember you then there is no login screen
+/email or username/+X
+if(*) {
+i=eklhad64
+/</ i=password
+/</ i*
+}
         /{Dismiss}$/X
         while(*) {
             p
             g$
             /{Dismiss}$/X
         }
+5
     }
 
 Other twitter clients exist, but they don't dovetail nicely with edbrowse,
