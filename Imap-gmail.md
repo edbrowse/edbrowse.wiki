@@ -167,4 +167,33 @@ When saving files to your computer, there is a subtle difference between pop3 an
 w saves the email formatted in both worlds, but it also deletes the email under pop3,
 but not under imap.
 If you want to save and delete in imap, use capital W, or capital U to save unformatted.
+Consider the following imap help screens, produced by typing h.
+the first appears if you are stepping through the emails at a high level,
+looking at the envelopes:
+sender, subject, date, and size.
+The second, with more options, appears when you are reading through an email with the space bar,
+and includes the w and u commands.
+
+    h       print this help message.
+    q       quit this program.
+    s       stop reading from this folder.
+    n       continue to next message.
+    d       delete this email.
+    m       move this email to another folder.
+    space   read and manage this email.
+    /       search for words in subject, from, or body.
+    l       set imap fetch limit.
+
+    h       print this help message.
+    q       quit this program.
+    s       stop reading mail from this folder.
+    space   read more of this email.
+    n       next email.
+    d       delete this email.
+    m       move this email to another folder
+    w       write this email to a file.
+    W       write this email to a file and delete it.
+    u       write this email unformatted to a file.
+    U       write this email unformatted to a file and delete it.
+    a       scan and save attachments.
 
