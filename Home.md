@@ -15,3 +15,5 @@ how to perform various tasks from an edbrowse-centric environment.
 * [[Accessing youtube videos with Edbrowse|Youtube]]
 
 * [[Accessing twitter.com|Twitter]]
+
+* [[Imap Client, gmail in particular|Imap-gmail]]
