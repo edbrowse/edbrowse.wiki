@@ -47,6 +47,9 @@ Boost Mobile clients can use
 `2485551111@sms.myboostmobile.com`.
 Metro PCS clients receive texts via
 `2485551111@MyMetroPcs.com`, with return texts sometimes coming from `+12485551111@tmomail.net`.
+Try this page for a more up to date list.
+
+[http://www.emailtextmessages.com]
 
 If all you have is a cell number and don't know the carrier
 you might start with

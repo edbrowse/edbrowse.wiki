@@ -35,7 +35,7 @@ Edit the body, inserting your own comments, and type sm to send your reply back 
 This is the reply procedure for both pop3 and imap.
 The mail must be on your computer for edit, whereupon the rea and sm commands facilitate the reply.
 
-If the mail was saved unformatted, via the u command,
+If the mail was saved unformatted via the u command,
 then type b to browse, whereupon you can once again type re to reply,
 if that is what you wish to do.
 
@@ -190,7 +190,7 @@ and includes the w and u commands.
     space   read more of this email.
     n       next email.
     d       delete this email.
-    m       move this email to another folder
+    m       move this email to another folder.
     w       write this email to a file.
     W       write this email to a file and delete it.
     u       write this email unformatted to a file.
