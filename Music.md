@@ -59,6 +59,18 @@ or from the internet as you browse through various websites.
         program = play -q %i
     }
 
+This plugin extracts the audio from an mp4 video file.
+Others can be build for .webm etc.
+This assumes bash is processing the program script.
+
+    plugin {
+        type = video/mp4
+        desc = video file in mp4 format
+        suffix = mp4
+        content = video/mpeg
+        program = f4=%i; f3=${f4/%4/3}; ffmpeg -loglevel warning -i $f4 $f3; mpg123 -q -C $f3; rm $f3
+    }
+
 To listen to streaming audio, or even streaming video, install mplayer on your system.
 This is included in some distributions, but not in others.
 In particular, it is not part of fedora, unless you bring in
