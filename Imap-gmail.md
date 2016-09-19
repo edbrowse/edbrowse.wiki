@@ -144,7 +144,7 @@ It's an awkward 2 step process, but there it is.
 
 The All Mail folder is confusing at first, because it is a virtual folder,
 the way /proc is a virtual file system.
-Any email, not in spam or trash, appears in All Mail.
+Any email not in spam or trash appears in All Mail.
 It is a reflection of all your mail,
 or at least all the mail that you might reasonably care about.
 
@@ -159,7 +159,7 @@ write formatted or unformatted, or move to another folder.
 Type s to stop reading from this folder, or / for another search.
 Type l to change the fetch limit, how many emails presented at a time.
 Warning, as of this writing you can only search for ascii words.
-I've tried to make this international, using utf8,
+I've tried to make this international using utf8,
 and that works with some imap servers, but not gmail,
 for reasons unknown.
 
