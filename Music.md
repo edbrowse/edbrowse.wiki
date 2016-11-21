@@ -89,9 +89,21 @@ To play nicely with edbrowse, put something like this in your .ebrc file.
         desc = streaming audio
         stream
         protocol = rtsp,pnm,sdp
-        suffix = rm,ra,ram,pls
+        suffix = rm,ra,ram
         content = audio/x-scpls
         program = /usr/bin/mplayer -quiet %i
+    }
+
+    #  for playlists
+        plugin {
+        type = audio playlist
+        desc = streaming audio play list
+        #  protocol implies a stream, otherwise you could use the keyword stream
+        stream
+        protocol = pls
+        suffix = pls
+        content = application/pls+xml
+        program = /usr/bin/mplayer -quiet -playlist %i
     }
 
 Here is an assortment of
