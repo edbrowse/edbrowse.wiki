@@ -106,6 +106,10 @@ To play nicely with edbrowse, put something like this in your .ebrc file.
         program = /usr/bin/mplayer -quiet -playlist %i
     }
 
+mpv, a successor to mplayer, can be used as the program in the two descriptors above.
+The arguments are the same.
+mpv has more options and capabilities.
+
 Here is an assortment of
 [radio stations](http://apps.bmcginty.us/cgi-bin/radio.cgi).
 Select one,
@@ -115,7 +119,7 @@ Type q when finished.
 If you like the station then make it an alias, like this.
 
 ```
-alias play70='mplayer -quiet "http://www.181.fm/tunein.pls?station=181-70s&amp;style=mp3&amp;description=Super%2070s"'
+alias play70='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls?station=181-70s&style=mp3&description=Super%2070s"'
 ```
 
 This station was selected from the aforementioned website, and it's very good.
