@@ -71,6 +71,12 @@ This assumes bash is processing the program script.
         program = f4=%i; f3=${f4/%4/3}; ffmpeg -loglevel warning -i $f4 $f3; mpg123 -q -C $f3; rm $f3
     }
 
+There's a problem with all of the above.
+An mp3 url on the internet could be a file or a stream.
+If it's an mp3 stream then you can't download it into a temp file and play it from there.
+You have to pass it to a music player as a url.
+A more general approach is to pass everything, stream or file, to mplayer or mpv.
+
 To listen to streaming audio, or even streaming video, install mplayer on your system.
 This is included in some distributions, but not in others.
 In particular, it is not part of fedora, unless you bring in
@@ -89,8 +95,8 @@ To play nicely with edbrowse, put something like this in your .ebrc file.
         desc = streaming audio
         stream
         protocol = rtsp,pnm,sdp
-        suffix = rm,ra,ram
-        content = audio/x-scpls
+        suffix = rm,ra,ram,mp3,ogg
+        content = audio/x-scpls,audio/mpeg
         program = /usr/bin/mplayer -quiet %i
     }
 
@@ -98,10 +104,9 @@ To play nicely with edbrowse, put something like this in your .ebrc file.
         plugin {
         type = audio playlist
         desc = streaming audio play list
-        #  protocol implies a stream, otherwise you could use the keyword stream
         stream
         protocol = pls
-        suffix = pls
+        suffix = pls,m3u
         content = application/pls+xml
         program = /usr/bin/mplayer -quiet -playlist %i
     }
