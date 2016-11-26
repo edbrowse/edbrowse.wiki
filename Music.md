@@ -49,7 +49,7 @@ it will simply play the audio passage, just like any other browser with plugin.
 Of course, not all audio is in mp3.
 Here is another plugin descriptor that handles wav, ogg, etc.
 Edbrowse will play these files locally via the pb command,
-or from the internet as you browse through various websites.
+or download them from the internet as you browse through various websites.
 
     plugin {
         type = audio/basic
@@ -75,8 +75,7 @@ There's a problem with all of the above.
 An mp3 url on the internet could be a file or a stream.
 If it's an mp3 stream then you can't download it into a temp file and play it from there.
 You have to pass it to a music player as a url.
-A more general approach is to pass everything, stream or file, to mplayer or mpv.
-
+A more general approach passes everything, stream or file, to /usr/bin/mplayer.
 To listen to streaming audio, or even streaming video, install mplayer on your system.
 This is included in some distributions, but not in others.
 In particular, it is not part of fedora, unless you bring in
@@ -88,30 +87,19 @@ The simplest invocation is `mplayer -quiet foo.mp3`.
 Yes, you can use it just like mpg123, but it doesn't have as many interactive features,
 such as pause via signal 10 from another process,
 so you probably want to stick with mpg123 for local music.
-To play nicely with edbrowse, put something like this in your .ebrc file.
+To listen to streams through edbrowse, put something like this in your .ebrc file.
 
     plugin {
         type = audio/x-pn-realaudio
         desc = streaming audio
         stream
-        protocol = rtsp,pnm,sdp
-        suffix = rm,ra,ram,mp3,ogg
-        content = audio/x-scpls,audio/mpeg
+        protocol = rtsp,pnm,sdp,pls
+        suffix = rm,ra,ram,mp3,ogg,pls,m3u
+        content = audio/x-scpls,audio/mpeg,application/pls+xml
         program = /usr/bin/mplayer -quiet %i
     }
 
-    #  for playlists
-        plugin {
-        type = audio playlist
-        desc = streaming audio play list
-        stream
-        protocol = pls
-        suffix = pls,m3u
-        content = application/pls+xml
-        program = /usr/bin/mplayer -quiet -playlist %i
-    }
-
-mpv, a successor to mplayer, can be used as the program in the two descriptors above.
+mpv, a successor to mplayer, can be used as the program in the descriptor above.
 The arguments are the same.
 mpv has more options and capabilities.
 
@@ -119,7 +107,8 @@ Here is an assortment of
 [radio stations](http://apps.bmcginty.us/cgi-bin/radio.cgi).
 Select one,
 and you will reach a file with just one line, the url for that station.
-If it presents a standard protocol such as rtsp, or a standard suffix such as .pls, then type g for go, and listen to the music.
+Type space to download it into memory,
+then type g for go, and listen to the music.
 Type q when finished.
 If you like the station then make it an alias, like this.
 
