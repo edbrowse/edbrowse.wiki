@@ -107,8 +107,7 @@ Here is an assortment of
 [radio stations](http://apps.bmcginty.us/cgi-bin/radio.cgi).
 Select one,
 and you will reach a file with just one line, the url for that station.
-Type space to download it into memory,
-then type g for go, and listen to the music.
+Type g for go, and listen to the music.
 Type q when finished.
 If you like the station then make it an alias, like this.
 
