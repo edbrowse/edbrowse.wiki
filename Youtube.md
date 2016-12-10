@@ -7,7 +7,8 @@ If the video is copyright protected, cclive returns an error.
 Search for something on youtube, then note the url of the page.
 Pass this as an argument to cclive.
 This will download the video as a file, in one of several formats.
-From here you can probably convert it to your favorite format, such as mp3, using ffmpeg.
+From here you can probably convert it to your favorite format, such as mp3, using ffmpeg,
+or simply play it directly using mpv.
 
 ```
 ffmpeg -i foobar.3gpp foobar.mp3
@@ -28,7 +29,7 @@ Here are some edbrowse functions to locate, and then download a youtube video.
 
 #  If a link looks like what you want, don't go to it, run this
 script to download the video.
-If the download is successful you can run ffmpeg and then your favorite player.
+If the download is successful you can listen to it, or keep it for your archive.
 
     #  youtube extract function.
     function+yte {
@@ -40,3 +41,31 @@ If the download is successful you can run ffmpeg and then your favorite player.
         ^
     }
 
+    #  if you just want to listen to the youtube video
+    function+ytl {
+        A
+        1s/^.*?href=//
+        s/>$//
+    # assumes the bash script ytl is in your command path
+        !ytl "'."
+        bw
+        ^
+    }
+
+    #  youtube listen
+    #  go to your edbrowse temp directory
+    cd /tmp/.edbrowse/`id -u`
+    #  assumes there are no mp4 files or webm files in this directory!
+    if cclive "$1"
+    then
+    if [ -f *.mp4 ]
+    then
+    mpv --really-quiet *.mp4
+    rm *.mp4
+    fi
+    if [ -f *.webm ]
+    then
+    mpv --really-quiet *.webm
+    rm *.webm
+    fi
+    fi
