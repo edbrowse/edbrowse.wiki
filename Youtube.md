@@ -52,7 +52,17 @@ If the download is successful you can listen to it, or keep it for your archive.
         ^
     }
 
-    #  youtube listen
+    #  second link, same as the first
+    function+ytl2 {
+        A
+        4s/^.*?href=//
+        s/>$//
+        !ytl "'."
+        bw
+        ^
+    }
+
+    #  youtube listen script in your PATH
     #  go to your edbrowse temp directory
     cd /tmp/.edbrowse/`id -u`
     #  assumes there are no mp4 files or webm files in this directory!
