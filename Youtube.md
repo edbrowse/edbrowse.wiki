@@ -59,7 +59,7 @@ If the download is successful you can listen to it, or keep it for your archive.
         ^
     }
 
-If you don't have mpv on your system, but you do have cclive,
+If you don't have mpv and youtube-dl (called by mpv) on your system, but you do have cclive,
 put this ytl script in your bin and call it instead of mpv above.
 This is not the best approach because it downloads the entire video, then plays it, and in listen mode you don't really need to do that.
 
