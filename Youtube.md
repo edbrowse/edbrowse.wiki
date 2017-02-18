@@ -11,7 +11,7 @@ From here you can probably convert it to your favorite format, such as mp3, usin
 or simply play it directly using mpv.
 
 ```
-ffmpeg -i foobar.3gpp foobar.mp3
+ffmpeg -i foobar.webm foobar.mp3
 ```
 
 Play the resulting mp3 file with mpg123.
@@ -20,14 +20,12 @@ download the file, convert it to mp3, and use mpg123, which has nice features li
 fast forward, rewind, jump to index 1 through 0, etc.
 Here are some edbrowse functions to locate, and then download a youtube video.
 
-<p></p>
-
     # youtube search, look for something on youtube
     function+yts {
         b http://www.youtube.com/results?search_query=~0
     }
 
-#  If a link looks like what you want, don't go to it, run this
+If a link looks like what you want, don't go to it, run this
 script to download the video.
 If the download is successful you can listen to it, or keep it for your archive.
 
@@ -41,13 +39,12 @@ If the download is successful you can listen to it, or keep it for your archive.
         ^
     }
 
-    #  if you just want to listen to the youtube video
+    # if you just want to listen to the youtube video
     function+ytl {
         A
         1s/^.*?href=//
         s/>$//
-    # assumes the bash script ytl is in your command path
-        !ytl "'."
+        !mpv --really-quiet "'."
         bw
         ^
     }
@@ -57,10 +54,14 @@ If the download is successful you can listen to it, or keep it for your archive.
         A
         4s/^.*?href=//
         s/>$//
-        !ytl "'."
+        !mpv --really-quiet "'."
         bw
         ^
     }
+
+If you don't have mpv on your system, but you do have cclive,
+put this ytl script in your bin and call it instead of mpv above.
+This is not the best approach because it downloads the entire video, then plays it, and in listen mode you don't really need to do that.
 
     #  youtube listen script in your PATH
     #  go to your edbrowse temp directory
