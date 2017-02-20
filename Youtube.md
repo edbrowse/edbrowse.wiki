@@ -7,7 +7,7 @@ If the video is copyright protected, cclive returns an error.
 Search for something on youtube, then note the url of the page.
 Pass this as an argument to cclive.
 This will download the video as a file, in one of several formats.
-From here you can probably convert it to your favorite format, such as mp3, using ffmpeg,
+From here you can convert it to your favorite format, such as mp3, using ffmpeg,
 or simply play it directly using mpv.
 
 ```
@@ -80,3 +80,18 @@ This is not the best approach because it downloads the entire video, then plays 
     rm *.webm
     fi
     fi
+
+If you have edbrowse 3.6.3 or above, then you don't need any ytl functions or scripts at all.
+use the urlmatch feature to establish certain youtube pages as streams, and play them with mpv.
+Your plugin might look like this.
+
+    plugin {
+        type = audio/x-pn-realaudio
+        desc = streaming audio
+        stream
+        protocol = rtsp,pnm,sdp,pls
+        suffix = rm,ra,ram,ogg,m3u,m3u8,mp4
+        urlmatch = .youtube.com/watch?
+        content = audio/x-scpls,application/pls+xml
+        program = /usr/bin/mpv --really-quiet --load-unsafe-playlists %i
+    }
