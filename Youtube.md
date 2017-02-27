@@ -91,7 +91,7 @@ Your plugin might look like this.
         stream
         protocol = rtsp,pnm,sdp,pls
         suffix = rm,ra,ram,ogg,m3u,m3u8,mp4
-        urlmatch = .youtube.com/watch?
+        urlmatch = youtube.com/watch?|youtube.com/embed/
         content = audio/x-scpls,application/pls+xml
         program = /usr/bin/mpv --really-quiet --load-unsafe-playlists %i
     }
