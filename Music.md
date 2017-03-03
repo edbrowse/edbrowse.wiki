@@ -122,3 +122,15 @@ Also stations from the
 60's, 80's, classical, jazz, sports, even other languages,
 so enjoy.
 
+Following the lead of the 70s station above,
+[181 FM](http://www.181.fm) has a wide array of stations.
+Click on one, unbrowse, look for station= in the html, and paste it into an alias, replacing space with %20.
+Here are a couple examples.
+
+```
+alias playhits='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls?station=181-greatoldies&style=mp3&description=Classic%20Hits%20181&jwp=1"'
+```
+
+```
+alias playxmas='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls?station=181-xmix&style=mp3&description=Christmas%20Mix&jwp=1"'
+```
