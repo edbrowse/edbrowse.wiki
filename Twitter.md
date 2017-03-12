@@ -4,6 +4,8 @@ Like most social media sites, twitter is very graphical, and very difficult to u
 or with any screen reader.
 However, twitter has a mobile friendly website, `mobile.twitter.com`.
 This is perfect!
+You don't even need javascript - so turn it off  with
+nojs = twitter.com.
 You can create an account (no captcha),
 then enjoy most of twitter's features.
 The following function logs me in quickly.

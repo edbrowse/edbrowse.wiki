@@ -4,6 +4,7 @@ Like most social media sites, facebook is very graphical, and very difficult to 
 or with any screen reader.
 However, facebook has a mobile friendly website, `m.facebook.com`.
 This is perfect!
+You don't even need javascript - so turn it off  with nojs = facebook.com.
 You can create an account (no captcha),
 then enjoy most of facebook's features.
 First, a cleanup function that removes most of the commercials.
