@@ -18,6 +18,7 @@ but if there are no words after "subject:" then the generated email has no subje
 This is appropriate when sending a text.
 The body of the message contains the text,
 but it is cut off at 120 characters, so be brief.
+(Not sure what causes the character limit.)
 Use sm- to suppress the .signature file.
 It would probably be cut off anyways.
 
@@ -44,29 +45,21 @@ they do not come from one source email address and are not grouped together in a
 Sending to mms.att.net often solves this problem,
 although such texts count as data, rather than traditional texts.
 Boost Mobile clients can use
-`2485551111@sms.myboostmobile.com`.
-Metro PCS clients receive texts via
-`2485551111@MyMetroPcs.com`, with return texts sometimes coming from `+12485551111@tmomail.net`.
-Try this page for a more up to date list.
+`2485551111@sms.myboostmobile.com`, and so on.
+I'm not in the business of keeping up with all the carriers, so this page is your friend.
+It gives you the wireless company and the email gateway that you need to send and receive texts.
 
-[http://www.emailtextmessages.com]
+[http://freecarrierlookup.com]
 
-If all you have is a cell number and don't know the carrier
-you might start with
-[txtdrop.com](http://www.txtdrop.com).
-This is an easy, edbrowse friendly site.
-If that works and they reply,
-then you've got a handle on the email / texting interface.
-
-The following function sends and discards a text, assuming you don't want to keep it any more.
+The following function sends and then discards a text, assuming you don't want to keep it any more.
 + is important here; if it doesn't send you might want to try again later.
-This assumes a 2 line buffer, the to: line and the text.
+This assumes one or more recipients and one line of text.
 Subject: is inserted before sending, because edbrowse requires a subject line
 even if it is empty.
 
     #  Send a text and quit.
     function+text {
-        1s/$/\nSubject:/
+        $-1s/$/\nSubject:/
         sm-
         bw
         q
