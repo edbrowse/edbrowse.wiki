@@ -19,3 +19,5 @@ how to perform various tasks from an edbrowse-centric environment.
 * [[Accessing facebook.com|Facebook]]
 
 * [[Imap Client, gmail in particular|Imap-gmail]]
+
+* [[Dictionary Lookup|Dictionary]]
