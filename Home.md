@@ -21,3 +21,5 @@ how to perform various tasks from an edbrowse-centric environment.
 * [[Imap Client, gmail in particular|Imap-gmail]]
 
 * [[Dictionary Lookup|Dictionary]]
+
+* [[Traversing the directories and files in a zip archive|Zip]]
