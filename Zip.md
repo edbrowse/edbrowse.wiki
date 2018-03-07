@@ -14,7 +14,7 @@ Below are the plugins, followed by the script, which should be placed in your bi
         desc = zip archive
         suffix = zip
         program = ebunzip %i
-        no_url
+        from_file
         outtype = H
     }
 
