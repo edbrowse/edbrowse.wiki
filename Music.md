@@ -49,7 +49,7 @@ it will simply play the audio passage, just like any other browser with plugin.
 Of course, not all audio is in mp3.
 Here is another plugin descriptor that handles wav, ogg, etc.
 Edbrowse will play these files locally via the pb command,
-or download them from the internet as you browse through various websites.
+or access them from the internet as you browse through various websites.
 
     plugin {
         type = audio/basic
@@ -68,14 +68,16 @@ This assumes bash is processing the program script.
         desc = video file in mp4 format
         suffix = mp4
         content = video/mpeg
+        # Must be downloaded from the internet and put into a file
+        down_url
         program = f4=%i; f3=${f4/%4/3}; ffmpeg -loglevel warning -i $f4 $f3; mpg123 -q -C $f3; rm $f3
     }
 
-There's a problem with all of the above.
-An mp3 url on the internet could be a file or a stream.
+There's a problem with this plugin.
+An mp4 url on the internet could be a file or a stream.
 If it's an mp3 stream then you can't download it into a temp file and play it from there.
 You have to pass it to a music player as a url.
-A more general approach passes everything, stream or file, to /usr/bin/mplayer.
+A more general approach passes mp4 to /usr/bin/mplayer.
 To listen to streaming audio, or even streaming video, install mplayer on your system.
 This is included in some distributions, but not in others.
 In particular, it is not part of fedora, unless you bring in
@@ -92,9 +94,8 @@ To listen to streams through edbrowse, put something like this in your .ebrc fil
     plugin {
         type = audio/x-pn-realaudio
         desc = streaming audio
-        stream
-        protocol = rtsp,pnm,sdp,pls
-        suffix = rm,ra,ram,mp3,ogg,pls,m3u
+        protocol = rtsp,pnm,sdp
+        suffix = rm,ra,ram,mp4,ogg,pls
         content = audio/x-scpls,audio/mpeg,application/pls+xml
         program = /usr/bin/mplayer -quiet %i
     }
@@ -122,6 +123,18 @@ Also stations from the
 60's, 80's, classical, jazz, sports, even other languages,
 so enjoy.
 
+Here is another plugin that lets you jump right to the music from the station menu,
+instead of fetching the url and then typing g to go.
+
+    plugin {
+        type = audio/mp3
+        desc = audio mp3 reference by url
+        suffix = m3u
+        content = audio/mpegurl
+        down_url
+        program = mpg123 -q -C `cat %i`
+    }
+
 Following the lead of the 70s station above,
 [181 FM](http://www.181.fm) has a wide array of stations.
 Click on one, unbrowse, look for station= in the html, and paste it into an alias, replacing space with %20.
@@ -134,3 +147,4 @@ alias playhits='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls
 ```
 alias playxmas='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls?station=181-xmix&style=mp3&description=Christmas%20Mix&jwp=1"'
 ```
+
