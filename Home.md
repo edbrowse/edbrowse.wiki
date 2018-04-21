@@ -3,6 +3,10 @@ Welcome to the edbrowse wiki!
 This is a place where everyone is welcome to share documentation related
 to edbrowse, the command-line editor browser.
 
+#  Philosophy of edbrowse
+
+[The command line philosophy](philosophy.html), why I wrote edbrowse in the first place. Also available [in French](philosophy_fr.html).
+
 # Tips for Performing Common Tasks
 
 This section is a knowledge base, providing links to articles describing
