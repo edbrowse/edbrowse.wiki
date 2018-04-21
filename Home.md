@@ -8,6 +8,8 @@ to edbrowse, the command-line editor browser.
 This section is a knowledge base, providing links to articles describing
 how to perform various tasks from an edbrowse-centric environment.
 
+* [[List the functions in your config file|Listf]]
+
 * [[SMS Messaging (AKA Texting) with Edbrowse|Texting]]
 
 * [[Playing music locally or from the Internet|Music]]
