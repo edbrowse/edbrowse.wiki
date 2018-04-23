@@ -12,20 +12,22 @@ to edbrowse, the command-line editor browser.
 This section is a knowledge base, providing links to articles describing
 how to perform various tasks from an edbrowse-centric environment.
 
-* [[List the functions in your config file|Listf]]
+* [Reading markdown files, like the ones in this wiki](Markdown.md), also pdf files
 
-* [[SMS Messaging (AKA Texting) with Edbrowse|Texting]]
+* [List the functions in your config file](Listf.md)
 
-* [[Playing music locally or from the Internet|Music]]
+* [SMS Messaging (AKA Texting) with Edbrowse](Texting.md)
 
-* [[Accessing youtube videos with Edbrowse|Youtube]]
+* [Playing music locally or from the Internet](Music.md)
 
-* [[Accessing twitter.com|Twitter]]
+* [Accessing youtube videos with Edbrowse](Youtube.md)
 
-* [[Accessing facebook.com|Facebook]]
+* [Accessing twitter.com](Twitter.md)
 
-* [[Imap Client, gmail in particular|Imap-gmail]]
+* [Accessing facebook.com](Facebook.md)
 
-* [[Dictionary Lookup|Dictionary]]
+* [Imap Client, gmail in particular](Imap-gmail.md)
 
-* [[Traversing the directories and files in a zip archive|Zip]]
+* [Dictionary Lookup](Dictionary.md)
+
+* [Traversing the directories and files in a zip archive](Zip.md)
