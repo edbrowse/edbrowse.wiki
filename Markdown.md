@@ -22,6 +22,8 @@ Although pandoc can generate pdf, it doesn't read pdf, so you need another conve
 This plugin requires down_url, because pdftohtml cannot take a url, it can only read a local file.
 We must "download" the url into a temp file.
 In contrast, pandoc can read a url, so we can pull markdown from the internet and display it directly.
+Well sometimes.
+Pandoc understands http, but not https, so perhaps that plugin should contain down_url as well.
 
     plugin {
         type = pdf
