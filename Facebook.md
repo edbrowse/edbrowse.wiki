@@ -15,6 +15,10 @@ The Suggested Pages is a bit dodgy, since there is no clear end marker for the c
 I just assume there are three suggested pages, and stop at the third instance of {Like}.
 You can always refresh the page if you want to see how it was.
 
+I start at the first h3, the first article.
+Type / to move to the next article, and so on.
+You may want to search without wrap, sw-, so the end of the page is the end, then <fbn takes you to the next page.
+
     function:fbclean {
         /Suggested Post/X
         while(*) {
@@ -57,8 +61,8 @@ You can always refresh the page if you want to see how it was.
             }
         }
         g/{No automatic alt text available}/d
-        14X
-        z50
+        1X
+        /h3/
     }
 
 The cleanup function is called by fbs (facebook start), and fbn (facebook next).
