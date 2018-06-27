@@ -1,7 +1,7 @@
 # Edbrowse as an imap client.
 
 There are two separate protocols to access your email, pop3 and imap.
-As of version 3.6.0, edbrowse supports both.
+As of version 3.6.0, edbrowse supports both, with new imap features added in 3.7.4.
 However, imap servers can behave quite differently from one another.
 This article describes the behavior of the gmail imap server,
 which could differ from other servers in subtle ways.
@@ -18,13 +18,13 @@ Assuming none of these filters applies, edbrowse presents the email to you,
 page by page, until you decide what to do with it.
 If you type h for help, the following help screen appears.
 
-    h       print this help message.
-    q       quit this program.
-    space   read more of this email.
-    n       next email.
-    d       delete this email.
-    w       write this email to a file and delete it.
-    u       write this email unformatted to a file and delete it.
+    h       print this help message
+    q       quit this program
+    space   read more of this email
+    n       next email
+    d       delete this email
+    w       write this email to a file and delete it
+    u       write this email unformatted to a file and delete it
 
 If an email has been saved in a local file, and you are viewing that file under edbrowse,
 the re command allows you to reply to this email.
@@ -39,7 +39,7 @@ If the mail was saved unformatted via the u command,
 then type b to browse, whereupon you can once again type re to reply,
 if that is what you wish to do.
 
-It is generally save to save the mail formatted, via the w command,
+It is generally safe to save the mail formatted, via the w command,
 because an unformatted copy is stored in ~/.trash/rawmail,
 just in case you need it in the future.
 
@@ -89,16 +89,18 @@ and `edbrowse -fm1` does both in one go.
      7 [Gmail]/Starred, 0 messages
      8 [Gmail]/Trash, 21 messages
     Select a folder by number or by substring.
-    Prepend - for just the unread messages. q to quit. l to change fetch limit.
+    q to quit, rf to refresh, l to change fetch limit.
 
 You can create other folders, but these are the default under gmail.
-The first folder, called inbox, holds email that has not yet been read.
+Type "create foo" to create a new folder, "rename foo bar" to rename it, and "delete bar" to remove it.
+These folder commands were introduced in 3.7.4.
+Returning to standard gmail, the first folder, called inbox, holds email that has not yet been read.
 pop3 fetches mail out of this folder and moves it to trash.
 This example shows 21 emails in trash,
 21 emails that I have (perhaps) read and downloaded to my computer using pop3,
 though there are other ways for email to wind up in trash.
 I can quickly scan and remove emails from trash, gone forever,
-by selecting the trash folder and deleting each in turn.
+by selecting the trash folder and deleting each in turn with the d command.
 Type s to stop reading from this folder,
 as I did when I saw the Discover card notice, leaving the rest of the emails in the trash for later.
 
@@ -115,9 +117,8 @@ as I did when I saw the Discover card notice, leaving the rest of the emails in 
     MyDomain Deals: get 20% off domains and web hosting Dec 15 2015 15K
     delete
     Discover Card: Your statement is on its way Dec 17 2015 44K
+    stop
     end of folder
-    Select a folder by number or by substring.
-    Prepend - for just the unread messages. q to quit. l to change fetch limit.
 
 Another housekeeping chore is clearing out the spam.
 Like the trash, emails really do go away completely when deleted.
@@ -174,26 +175,40 @@ sender, subject, date, and size.
 The second, with more options, appears when you are reading through an email with the space bar,
 and includes the w and u commands.
 
-    h       print this help message.
-    q       quit this program.
-    s       stop reading from this folder.
-    n       continue to next message.
-    d       delete this email.
-    m       move this email to another folder.
-    space   read and manage this email.
-    /       search for words in subject, from, or body.
-    l       set imap fetch limit.
+    h       print this help message
+    q       quit this program
+    s       stop reading from this folder
+    n       continue to next message
+    d       delete this email
+    m       move this email to another folder
+    v       view all
+    b       batch move or delete
+    f       from move or delete
+    space   read and manage this email
+    /       search for words in subject, from, or body
+    l       set imap fetch limit
 
-    h       print this help message.
-    q       quit this program.
-    s       stop reading mail from this folder.
-    space   read more of this email.
-    n       next email.
-    d       delete this email.
-    m       move this email to another folder.
-    w       write this email to a file.
-    W       write this email to a file and delete it.
-    u       write this email unformatted to a file.
-    U       write this email unformatted to a file and delete it.
-    a       scan and save attachments.
+    h       print this help message
+    q       quit this program
+    s       stop reading mail from this folder
+    n       next email
+    d       delete this email
+    m       move this email to another folder
+    v       view all
+    b       batch move or delete
+    f       from move or delete
+    space   read more of this email
+    w       write this email to a file
+    W       write this email to a file and delete it
+    u       write this email unformatted to a file
+    U       write this email unformatted to a file and delete it
+    a       scan and save attachments
+
+The v (view all) command prints all the envelopes for all the emails that have been fetched, all the emails in the current "buffer".
+If you don't see anything untoward in this list, you can use the b (batch) command to act on all of them in one go.
+Follow up with d to delete, or m to move to another folder.
+The f (from) command is similar.
+Follow up with d or m to delete or move all the emails from this sender.
+Thus you can easily move all the email from Fred Flintstone into your cartoon folder.
+Server-side imap filters can do some of this work for you, but if you haven't set up these filters, or if they aren't working as expected, you can do it yourself.
 
