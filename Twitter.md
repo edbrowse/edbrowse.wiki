@@ -12,7 +12,7 @@ The following function logs me in quickly.
 
     #  twitter log in
     function+twit {
-        b https://mobile.twitter.com
+        b https://mobile.twitter.com/
 #  If the cookies remember you then there is no login screen
 /email or username/+X
 if(*) {
