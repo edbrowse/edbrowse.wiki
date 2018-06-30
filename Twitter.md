@@ -12,7 +12,10 @@ The following function logs me in quickly.
 
     #  twitter log in
     function+twit {
-        b https://mobile.twitter.com/
+        e https://mobile.twitter.com/
+    # it doesn't come up the first time, but the second time's the charm
+        rf
+        b
 #  If the cookies remember you then there is no login screen
 /email or username/+X
 if(*) {
@@ -23,11 +26,17 @@ i=eklhad64
 5
     }
 
+I'm not sure why I have to refresh the home page to get in.
+This started June 25 2018.
+It could be a session cookie that lets me in the second time, or referer.
+
 Use this function if you want to automatically skip past Twitter commercials.
 
     #  twitter log in
     function+twit {
-        b https://mobile.twitter.com
+        e https://mobile.twitter.com/
+        rf
+        b
 #  If the cookies remember you then there is no login screen
 /email or username/+X
 if(*) {
