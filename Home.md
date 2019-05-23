@@ -31,3 +31,5 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Dictionary Lookup](Dictionary.md)
 
 * [Traversing the directories and files in a zip archive](Zip.md)
+
+* [Debugging complicated javascript issues](Nasa.md)
