@@ -119,3 +119,40 @@ Commit 5bd24b62c5e36dc19ec62b284bea77affe5f75dd.
 Now null === null, and it goes down the correct path, and doesn't throw that error, and marches on, and populates the screen with real information.
 Nasa is back!
 
+As of June 1 2019, much of this process has been streamlined by the addition of a breakpoint feature,
+add eval($bp) to a line where you want to look around,
+and by the snapshot function that helps you build a local website without needing a web server.
+Let's start again.
+
+1. make a directory somewhere called nasa and cd into it.
+This directory is empty.
+
+2. Call up edbrowse and set demin for deminimization, and db3 if you want to see what is going on.
+b https://www.nasa.gov
+
+3. Verify you have about 180 lines, you got real stuff. Try to ignore the errors for now.
+
+4. jump into jdb and run snapshot().
+
+5. Use . to exit out of jdb, then ub to unbrowse.
+
+1r from - This sets the base tag.
+
+w base - Save the home page to a local file.
+
+qt - We're done here.
+
+6. ls to see what has happened.
+
+7. edbrowse the base file, just a local file.
+db3 to see what is happening, and b to browse.
+Almost all of the javascript files, and certainly the ones we care about, are fetched locally from your directory.
+Also the css files.
+You should get the same errors, and the same 180 lines of stuff.
+
+8. You can change the js files, add alert statements, breakpoints, etc, and browse and change and browse again, and otherwise debug.
+
+For ongoing work, change the filenames to be more intuitive.
+Perhaps f2.js is vendor.js and f3.js is nasa.js.
+Just make the same change in the jslocal map.
+Maybe I can improve the software to come up with better filenames.
