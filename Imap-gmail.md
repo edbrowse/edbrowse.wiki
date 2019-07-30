@@ -159,7 +159,7 @@ delete,
 write formatted or unformatted, or move to another folder.
 Type s to stop reading from this folder, or / for another search.
 Type l to change the fetch limit, how many emails presented at a time.
-Warning, as of this writing you can only search for ascii words.
+Warning: as of this writing you can only search for ascii words.
 I've tried to make this international using utf8,
 and that works with some imap servers, but not gmail,
 for reasons unknown.
@@ -211,4 +211,27 @@ The f (from) command is similar.
 Follow up with d or m to delete or move all the emails from this sender.
 Thus you can easily move all the email from Fred Flintstone into your cartoon folder.
 Server-side imap filters can do some of this work for you, but if you haven't set up these filters, or if they aren't working as expected, you can do it yourself.
+
+Warning: you may try to log in for imap, and google says your login or password is invalid, but you know it's right, it's the same credentials you use to sign in to email over the internet.
+Google insists on a 2 phase app password system for email clients.
+In other words, email clients have to use a separately generated password.
+I don't know how to do this and have it mesh with edbrowse.
+For now, you have to change your google security settings to allow "insecure access", as they call it, for mail clients.
+(I don't see how this is any less secure but that's my opinion.)
+Sign in to your Google Admin console.Sign in using an administrator account.
+Click Security > Basic settings.
+Under Less secure apps, select Go to settings for less secure apps.
+When this is done you should be able to log in.
+
+Warning: you have to specifically allow pop3 access to your gmail, or pop3 won't work.
+
+To see the communications to and from the email server, type edbrowse -d4 -f2
+Unfortunately there is no way to change the debug level during the imap or pop3 session.
+
+If a mail server requires a secure connection, (most of them do), and edbrowse reports a missing or invalid certificate, there is a way around it.
+As a browser, you could use the vs command to disable verification of ssl connections, but that command is not available in the mail client.
+However, you can use the novs command in your config file.
+If imap.something.com is giving you trouble, put this in .ebrc.
+
+    novs = imap.something.com
 
