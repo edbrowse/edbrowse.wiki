@@ -1,148 +1,123 @@
-[https://www.nasa.gov] comes up empty, why?
-Here is an example of debugging problems with edbrowse javascript, and it's not for the faint of heart.
-
-On a separate note, why is nasa.gov so complicated, requiring megabytes of javascript?
-It's  a readonly site that just disseminates information!
+Debugging javascript is a major endeavor, as I first discovered when debugging nasa.gov, which came up empty.
+It has megabytes of js, and we're not really sure why, since it is a readonly site that merely disseminates information.
 You don't buy things, you don't check your bank account, you can't even log in.
 As Avril Lavigne says, "Why'd you have to go and make things so complicated?"
+Most informational sites, like newspapers, can be read with js disabled and they're fine, but some, like nasa, come up empty without js enabled.
+Even with js on, it still came up empty, thus there was a problem.
+I spent many days finding and fixing the bug, commit 5bd24b62c5e36dc19ec62b284bea77affe5f75dd, but in doing so, I realized we need better debugging tools, including tracing, debug prints, and breakpoints.
 
-1. Browse the site with
+First, we have the javascript debugger, which you enter via the jdb command.
+It is basically a javascript shell inside edbrowse.
+. or bye to exit the shell and return to edbrowse proper.
+A few edbrowse commands are interpreted here,
+such as db3 for debug level, and e7 to go to another session,
+and shell escape, etc.
+Javascript expressions are evaluated, and the document objects are available.
+document.head is the head of your document <head>,
+document.body is the body <body>,
+document.body.firstChild is the first node under <body>, and so on.
+You want at least db3 to show you the errors as you enter expressions.
+At db2, you can type the syntactically incorrect line
 
-	db3
-	dberr
-	dbev
-	db>l3
-	b
+    7 7
 
-Look at l3 and note the many errors.
-One is suspicious in that it is at the very beginning of the onload code, whence the rest of the onload code doesn't run.
+and you are greeted with unhelpful silence.
+At db3 or above you get
 
-	DOM Helper could not find valid URL parsing mechanism
+    jdb line 1: Syntax Error: unterminated statement
 
-Let's see what causes that error.
+If o is an object, ok(o) shows you the object keys, at least those that are enumerable.
+If x is one of the keys, then o.x returns the value of x.
+If you're not sure what x is, typeof o.x will tell you.
 
-2. Browse with deminimize set.
-showscripts() and save the deminimized scripts.
+Finding nodes buried somewhere in the tree can be challenging, but querySelectorAll() can help.
+This isn't a debugging tool, it is standard in all browsers, but it can be helpful.
 
-	$ss[2].data ^> nasa.js
-	...
+    a = querySelectorAll("p")    list all the paragraphs in the document
 
-I saved 11 js and css files this way, perhaps more than I needed but I do so many test runs I didn't want to hit the nasa.gov server over and over again.
-Sometimes they lock you out if you knock on their door too many times.
+    a = querySelectorAll("input")    list all the input elements in the document
 
-3. Save the base file https://www.nasa.gov to a file called base.
-This is the unbrowsed base.
-Be sure to add a line to this file
+    a = querySelectorAll("p.instruction")    list all the paragraphs with class=instruction
 
-	<base href=https://www.nasa.gov>
+    a = querySelectorAll("#login")    list the node whose id=login
 
-so it still thinks it's on the nasa website.
+There should only be one node with a given id, so instead of an array, you can fetch that particular node directly.
 
-4. Make symbolic links from my local website to all the files I saved in (2).
-I run a local website, eklhad.net, out of my own machine, so not to bother anyone else.
+    a = querySelector("#login")    returns a node not an array of nodes
 
-	ln -s ~/progs/edbrowse/src/temp/nasa/nasa.js www/nasa.js
-	...
+Once you have found a node,
+use dumptree(n) to see the descendants of a node,
+and uptrace(n) for the ancestors.
+The latter shows the class and id of each node, as they are very important in html, javascript, and css.
 
-I did this for all 11 files.
+Scripts are of particular importance, so there is a special function showscripts() to gather all the scripts, even those that were dynamically created, and put them into a special array $ss.
+You will see the length of each script, and where it comes from (url), and whether it was deminimized. (More on deminimization below.)
+Use ok($ss[3]) to find out what we know about script number 3.
+src holds the url, if it came from another web page, and data holds the actual data.
+Since > is an operator in javascript, I use ^> to write to a file.
+Thus you can save a copy of the script to disk like this.
 
-5. In the base file, change the script references to my own files:
-https://www.nasa.gov/nasa.js becomes http://www.eklhad.net/nasa.js etc.
+    $ss[3].data ^> script3.js
 
-6. browse the base file and verify it acts the same as browsing out of the nasa website.
-We now have a local copy of almost all the files, certainly the important ones.
-edbrowse is fetching js and css files from my computer.
-They are expanded so at least somewhat readable.
-Always browse this way
+There may be dozens of scripts, so the searchscripts() function helps you find the script that contains a particular string.
 
-	db3
-	dberr
-	dbev
-	db>l3
-	timers
-	b
+    searchscripts("foobar")
 
-When browse is done and the site doesn't work, again, still, type db> to stop logging output,
-then jump to jdb to look around.
+As you browse and unbrowse, and fill out forms, and push buttons, and move in and out of jdb, there are debug flags beyond the numeric debug level.
+These are toggle flags.
 
-There is an iterative process of making changes, browsing, looking, making changes, etc.
+dbev debugs the events, and the listeners for those events.
+You will see when listeners are added and removed, when events are dispatched, and when handlers are called.
+You want to be familiar with the edbrowse convention for event handlers.
+Node.onclick is the function to run when a node captures or bubbles the onclick event, and that is standard javascript, we can't change that.
+So we put in our own onclick() function that calls all the handlers that have been added by addEventListener().
+These are stored in Node.onclick$$array.
+If there was an onclick function originally, either from html <tag onclick=blah>, or because javascript added an onclick function to the Node,
+and then more handlers are added via addEventListener(),
+the original handler is stored in Node.onclick$$orig.
+So our onclick function checks for onclick$$orig first and runs that, and if it does not fail, it steps through the handlers in onclick$$array and runs those in turn as long as they don't fail.
+The same pattern applies for onload, oninput, onchange, and all the other events.
+Of course things like onmouseout and onfocus and such we ignore, because edbrowse has no such events.
 
-7. The suspicious error is only in one place, fortunately.
-Just before the error is thrown, add some lines to capture the local variables, that we otherwise can't see.
+dbcss debugs css.
+There can be thousands of selectors and rules; the results are stored in /tmp/css.
 
-	window.e = e, window.n = n, window.z = z;
+dberr shows you all the errors, even those caught in a try catch block.
+Many of these errors are ok, as far as the website is concerned, that's why they are in try blocks; so turning this on can be more distracting than helpful.
 
-You have to say window. because they have "use strict".
-Browse again, jump to jdb, and look at the local variables just before the error.
-Now maybe we can see what is causing the error; or maybe not.
+timers disables javascript timers, and you often want to do this so that things are frozen while you debug.
 
-Let's say one of the variables is undefined and that causes the trouble.
-Perhaps n is undefined.
-n was passed into this function as a parameter, so we need to see who called this function and where n came from.
-The function probably has an incredibly unhelpful name like e(a,t,n).
-If so, it is probably called from another function at the same scope.
-Perhaps z() just before it or y() just after it etc.
-If so, then step back and capture some of the local variables in y() just before it calls e().
-You may have to repeat this process.
-
-8. Along my travels I found a function e() that wasn't called at the same scope, but rather
-
-	j.prototype.foobar = e
-
-so now I have to look for calls to anything.foobar().
-There are a dozen, no idea which call led to this error.
-So I do this.
-Before each call to this.foobar(), I insert a debug print with the line number.
-edbrowse has a handy way for this that most people don't know about.
-
-	s/^/alert("line " + %line);/
-
-%line is turned into the line number.
-
-So ok, browse again, this time don't do db>l3.
-The debugging statements and my alerts have to flow together on the screen.
-So I see the line number of the call that eventually leads to the error.
-Again, capture local variables before this call, investigate them with jdb, figure out the problem.
-
-9. I stepped back through many function calls in this way, and realized it was going down a path it shouldn't be going down,
-because a node had no children and it thought it had children.
-That's because a test didn't work the way it should, the test being
-
-	if(node.firstChild === null)
-
-I return undefined when there are no children, it's suppose to be null.
-I read the spec and yes it's suppose to be null.
-Oops. They are different animals.
-Note that undefined == null works; but undefined === null doesn't work.
-So I changed a line of code, firstChild with no children now returns null.
-Commit 5bd24b62c5e36dc19ec62b284bea77affe5f75dd.
-Now null === null, and it goes down the correct path, and doesn't throw that error, and marches on, and populates the screen with real information.
-Nasa is back!
-
-As of June 1 2019, much of this process has been streamlined by the addition of a breakpoint feature,
-add eval($bp) to a line where you want to look around,
-and by the snapshot function that helps you build a local website without needing a web server.
-Let's start again.
+Now, before we can trace execution or add breakpoints, we need a local copy of the website.
+I'll illustrate with nasa.gov.
 
 1. make a directory somewhere called nasa and cd into it.
 This directory is empty.
 
-2. Call up edbrowse and set demin for deminimization, and db3 if you want to see what is going on.
-b https://www.nasa.gov
+2. Call up edbrowse and set demin for deminimization, and trace to add trace points, and db3 if you want to see what is going on.
+
+    demin
+    trace
+    db3
+    b https://www.nasa.gov
 
 3. Verify you have about 180 lines, you got real stuff. Try to ignore the errors for now.
 
 4. jump into jdb and run snapshot().
+This is a special function that creates a local copy of the website as best it can.
+It prints a reminder of what you need to do next.
 
 5. Use . to exit out of jdb, then ub to unbrowse.
+Read the file called from
+into the current html file just after the <head> tag.
+The from file will look like this.
 
-1r from - This sets the base tag.
+    <base href="https://www.nasa.gov/">
 
-w base - Save the home page to a local file.
-
-qt - We're done here.
+This sets the base tag so the local website looks like it came from the server at nasa.gov.
+Finally, save this to a local file called base, and then quit.
 
 6. ls to see what has happened.
+There are lots of new files.
 
 7. edbrowse the base file, just a local file.
 db3 to see what is happening, and b to browse.
@@ -152,7 +127,38 @@ You should get the same errors, and the same 180 lines of stuff.
 
 8. You can change the js files, add alert statements, breakpoints, etc, and browse and change and browse again, and otherwise debug.
 
-For ongoing work, change the filenames to be more intuitive.
+For ongoing work, you can change the filenames to be more intuitive.
 Perhaps f2.js is vendor.js and f3.js is nasa.js.
 Just make the same change in the jslocal map.
-Maybe I can improve the software to come up with better filenames.
+
+The js files are deminimized, with lots of trace points.
+A trace point looks like trace@(d221).
+The global variable step$l controls the trace.
+If step$l = 0 then the javascript runs as before, though much slower.
+If step$l = 1 then each trace label is printed as execution procedes.
+Combine this with db3 to see where errors are happening.
+If step$l = 2 then edbrowse stops at each trace point, as though it were a breakpoint.
+The breakpoint shell is similar to jdb but much more restricted.
+You can't issue any edbrowse commands at all, since javascript is actively running here.
+You can view and even modify the local variables that are in scope, or the global variables.
+The object known as this is preserved.
+The special symbol arg$ is the arguments object of the currently running function.
+Type . to exit and resume execution.
+You can change step$l to change tracing.
+
+You can add your own breakpoint with the bp@ macro, i.e. bp@(label).
+Edbrowse will say break at line label, then you can look around.
+Again, type . to exit.
+
+I worked on one site that added its own toString() functions to various prototypes, and these in turn had trace points,
+so when I asked for the value of x, and it tried to turn x into a string, it entered the toString() function associated with x, which triggered more breakpoints, which was really really confusing.
+I entered . . . and finally got back to the string value of x.
+I hope this is a rare occurrence.
+
+At the beginning of youre base file, you can add <script>step$go = "d221";</script>,
+and step$l will change to 2 when execution reaches trace@(d221).
+Edbrowse breaks at every trace point thereafter, until you downgrade step$l.
+Another trigger mechanism is <script>step$exp = "foobar==27";</script>.
+Your expression will be evaluated everywhere, so make sure it refers to global variables, or nodes that are uniquely identified in the dom tree, by using querySelector("#something") for example.
+
+Have fun.
