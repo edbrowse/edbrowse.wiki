@@ -44,6 +44,7 @@ This isn't a debugging tool, it is standard in all browsers, but it can be helpf
 There should only be one node with a given id, so instead of an array, you can fetch that particular node directly.
 
     a = querySelector("#login")    returns a node not an array of nodes
+    a = querySelectorAll("#login")[0]    equivalent
 
 Once you have found a node,
 use dumptree(n) to see the descendants of a node,
@@ -66,7 +67,7 @@ There may be dozens of scripts, so the searchscripts() function helps you find t
 As you browse and unbrowse, and fill out forms, and push buttons, and move in and out of jdb, there are debug flags beyond the numeric debug level.
 These are toggle flags.
 
-dbev debugs the events, and the listeners for those events.
+dbev debugs the events and the listeners for those events.
 You will see when listeners are added and removed, when events are dispatched, and when handlers are called.
 You want to be familiar with the edbrowse convention for event handlers.
 Node.onclick is the function to run when a node captures or bubbles the onclick event, and that is standard javascript, we can't change that.
