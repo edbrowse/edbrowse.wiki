@@ -64,6 +64,13 @@ There may be dozens of scripts, so the searchscripts() function helps you find t
 
     searchscripts("foobar")
 
+Since the css files are more static, they are already gathered into an array; you don't need to issue a command to do it.
+cssSource is an array of objects, similar to $ss, but each object describes a css file, rather than a javascript file.
+src holds the url of the css file, and data holds the actual data.
+The url is typically the href attribute in the <link> tag, and the data is the contents of that web page.
+
+    <link href="https://something.com/foobar.min.css"  rel="stylesheet" type="text/css">
+
 As you browse and unbrowse, and fill out forms, and push buttons, and move in and out of jdb, there are debug flags beyond the numeric debug level.
 These are toggle flags.
 
