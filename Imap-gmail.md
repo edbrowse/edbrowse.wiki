@@ -225,7 +225,7 @@ When this is done you should be able to log in.
 Warning: you have to specifically allow pop3 access to your gmail, or pop3 won't work.
 
 To see the communications to and from the email server, type edbrowse -d4 -f2
-Unfortunately there is no way to change the debug level during the imap or pop3 session.
+You can change the debug level during the imap session via the db[n] command at the folder prompt.
 
 If a mail server requires a secure connection, (most of them do), and edbrowse reports a missing or invalid certificate, there is a way around it.
 As a browser, you could use the vs command to disable verification of ssl connections, but that command is not available in the mail client.
