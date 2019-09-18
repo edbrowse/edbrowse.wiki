@@ -1,6 +1,6 @@
 #  list the function sin your config file.
 
-The following bash script lists the functions in your config file, including a comment line, if one is provided.
+The following bash script lists the functions in your config file, including a comment line if one is provided.
 You can run it any time, or you can run it and read the output into a buffer from your init script, if you always want the list on-hand.
 
     #!/bin/bash
