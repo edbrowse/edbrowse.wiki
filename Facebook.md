@@ -133,3 +133,14 @@ agentsite = facebook.com 1
 
 You need to do the same thing, agentsite = google.com 1, if you want h3 headers on google's search results.
 It's a jungle out there.
+
+If you follow a link from facebook, the url typically has search data after it, like
+?campaign=facebook&foo=bar&blah=3837927377377.
+You can safely lop this off, especially if you are saving it as a bookmark.
+Run this function after the A command.
+
+    function :booklop {
+    #  lop off ?search and append to bookmark file
+    1s/\?.*/'>/
+    w+ $webbook
+    }

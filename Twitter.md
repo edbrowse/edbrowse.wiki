@@ -53,6 +53,17 @@ i=eklhad64
 5
     }
 
+If you follow a link from twitter, the url typically has search data after it, like
+?campaign=twitter&foo=bar&blah=3837927377377.
+You can safely lop this off, especially if you are saving it as a bookmark.
+Run this function after the A command.
+
+    function :booklop {
+    #  lop off ?search and append to bookmark file
+    1s/\?.*/'>/
+    w+ $webbook
+    }
+
 Other twitter clients exist, but they don't dovetail nicely with edbrowse,
 and are beyond the scope of this article.
 
