@@ -55,3 +55,4 @@ edbrowse:
     cmake ..
     make
     sudo make install
+

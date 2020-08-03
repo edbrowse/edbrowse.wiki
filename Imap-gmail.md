@@ -218,7 +218,7 @@ In other words, email clients have to use a separately generated password.
 I don't know how to do this and have it mesh with edbrowse, but for now, there is an easier way.
 Change your google security settings to allow "insecure access", as they call it, for mail clients.
 (I don't see how this is any less secure but that's my opinion.)
-Sign in to Google, and Click Security > Basic settings.
+Sign in to Google, and Click Security &gt; Basic settings.
 Under Less secure apps, select any mail client.
 When this is done you should be able to log in.
 

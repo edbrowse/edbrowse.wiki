@@ -13,7 +13,7 @@ and print the definition, or the spelling suggestions if you spelled it wrong.
             echo "usage: mw word"
             return
         fi
-        edbrowse "<mw $1"
+        edbrowse "&lt;mw $1"
     }
 
     # I don't need javascript for this

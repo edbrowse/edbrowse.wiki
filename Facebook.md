@@ -17,7 +17,7 @@ You can always refresh the page if you want to see how it was.
 
 I start at the first h3, the first article.
 Type / to move to the next article, and so on.
-You may want to search without wrap, sw-, so the end of the page is the end, then <fbn takes you to the next page.
+You may want to search without wrap, sw-, so the end of the page is the end, then &lt;fbn takes you to the next page.
 
     function:fbclean {
         #  clean facebook page
@@ -111,13 +111,13 @@ Just sayin, with scripting you can skate past almost all of the commercials.
         #  first facebook page
         b m.facebook.com
         3
-        <fbclean
+        &lt;fbclean
     }
 
     function:fbn {
         #  next facebook page
         /See More \(Posts\|Stories\)}/g
-        <fbclean
+        &lt;fbclean
     }
 
 fbs assumes your cookies will log you in and take you straight to your home page.

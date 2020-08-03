@@ -13,9 +13,9 @@ A few edbrowse commands are interpreted here,
 such as db3 for debug level, and e7 to go to another session,
 and shell escape, etc.
 Javascript expressions are evaluated, and the document objects are available.
-document.head is the head of your document <head>,
-document.body is the body <body>,
-document.body.firstChild is the first node under <body>, and so on.
+document.head is the head of your document &lt;head&gt;,
+document.body is the body &lt;body&gt;,
+document.body.firstChild is the first node under &lt;body&gt;, and so on.
 You want at least db3 to show you the errors as you enter expressions.
 At db2, you can type the syntactically incorrect line
 
@@ -51,25 +51,25 @@ use dumptree(n) to see the descendants of a node,
 and uptrace(n) for the ancestors.
 The latter shows the class and id of each node, as they are very important in html, javascript, and css.
 
-Scripts are of particular importance, so there is a special function showscripts() to gather all the scripts, even those that were dynamically created, and put them into a special array $ss.
+Scripts are of particular importance, so there is a special function showscripts() to gather all the scripts, even those that were dynamically created, and put them into a special array \$ss.
 You will see the length of each script, and where it comes from (url), and whether it was deminimized. (More on deminimization below.)
-Use ok($ss[3]) to find out what we know about script number 3.
+Use ok(\$ss[3]) to find out what we know about script number 3.
 src holds the url, if it came from another web page, and data holds the actual data.
-Since > is an operator in javascript, I use ^> to write to a file.
+Since &gt; is an operator in javascript, I use ^&gt; to write to a file.
 Thus you can save a copy of the script to disk like this.
 
-    $ss[3].data ^> script3.js
+    \$ss[3].data ^&gt; script3.js
 
 There may be dozens of scripts, so the searchscripts() function helps you find the script that contains a particular string.
 
     searchscripts("foobar")
 
 Since the css files are more static, they are already gathered into an array; you don't need to issue a command to do it.
-cssSource is an array of objects, similar to $ss, but each object describes a css file, rather than a javascript file.
+cssSource is an array of objects, similar to \$ss, but each object describes a css file, rather than a javascript file.
 src holds the url of the css file, and data holds the actual data.
-The url is typically the href attribute in the <link> tag, and the data is the contents of that web page.
+The url is typically the href attribute in the &lt;link&gt; tag, and the data is the contents of that web page.
 
-    <link href="https://something.com/foobar.min.css"  rel="stylesheet" type="text/css">
+    &lt;link href="https://something.com/foobar.min.css"  rel="stylesheet" type="text/css"&gt;
 
 As you browse and unbrowse, and fill out forms, and push buttons, and move in and out of jdb, there are debug flags beyond the numeric debug level.
 These are toggle flags.
@@ -79,11 +79,12 @@ You will see when listeners are added and removed, when events are dispatched, a
 You want to be familiar with the edbrowse convention for event handlers.
 Node.onclick is the function to run when a node captures or bubbles the onclick event, and that is standard javascript, we can't change that.
 So we put in our own onclick() function that calls all the handlers that have been added by addEventListener().
-These are stored in Node.onclick$$array.
-If there was an onclick function originally, either from html <tag onclick=blah>, or because javascript added an onclick function to the Node,
+These are stored in Node.onclick\$\$array.
+If there was an onclick function originally, either from an html tag setting the onclick attribute,
+or because javascript added an onclick function to the Node,
 and then more handlers are added via addEventListener(),
-the original handler is stored in Node.onclick$$orig.
-So our onclick function checks for onclick$$orig first and runs that, and if it does not fail, it steps through the handlers in onclick$$array and runs those in turn as long as they don't fail.
+the original handler is stored in Node.onclick\$\$orig.
+So our onclick function checks for onclick\$\$orig first and runs that, and if it does not fail, it steps through the handlers in onclick\$\$array and runs those in turn as long as they don't fail.
 The same pattern applies for onload, oninput, onchange, and all the other events.
 Of course things like onmouseout and onfocus and such we ignore, because edbrowse has no such events.
 
@@ -116,10 +117,11 @@ It prints a reminder of what you need to do next.
 
 5. Use . to exit out of jdb, then ub to unbrowse.
 Read the file called from
-into the current html file just after the <head> tag.
+into the current html file just after the &lt;head&gt; tag.
+You may need to cut the first few tags apart if they are all on one line, so you can place the Base tag just after the Head tag and before other tags.
 The from file will look like this.
 
-    <base href="https://www.nasa.gov/">
+    &lt;base href="https://www.nasa.gov/"&gt;
 
 This sets the base tag so the local website looks like it came from the server at nasa.gov.
 Finally, save this to a local file called base, and then quit.
@@ -141,18 +143,18 @@ Just make the same change in the jslocal map.
 
 The js files are deminimized, with lots of trace points.
 A trace point looks like trace@(d221).
-The global variable step$l controls the trace.
-If step$l = 0 then the javascript runs as before, though much slower.
-If step$l = 1 then each trace label is printed as execution procedes.
+The global variable step\$l controls the trace.
+If step\$l = 0 then the javascript runs as before, though much slower.
+If step\$l = 1 then each trace label is printed as execution procedes.
 Combine this with db3 to see where errors are happening.
-If step$l = 2 then edbrowse stops at each trace point, as though it were a breakpoint.
+If step\$l = 2 then edbrowse stops at each trace point, as though it were a breakpoint.
 The breakpoint shell is similar to jdb but much more restricted.
 You can't issue any edbrowse commands at all, since javascript is actively running here.
 You can view and even modify the local variables that are in scope, or the global variables.
 The object known as this is preserved.
-The special symbol arg$ is the arguments object of the currently running function.
+The special symbol arg\$ is the arguments object of the currently running function.
 Type . to exit and resume execution.
-You can change step$l to change tracing.
+You can change step\$l to change tracing.
 
 You can add your own breakpoint with the bp@ macro, i.e. bp@(label).
 Edbrowse will say break at line label, then you can look around.
@@ -163,10 +165,10 @@ so when I asked for the value of x, and it tried to turn x into a string, it ent
 I entered . . . and finally got back to the string value of x.
 I hope this is a rare occurrence.
 
-At the beginning of youre base file, you can add <script>step$go = "d221";</script>,
-and step$l will change to 2 when execution reaches trace@(d221).
-Edbrowse breaks at every trace point thereafter, until you downgrade step$l.
-Another trigger mechanism is <script>step$exp = "foobar==27";</script>.
+At the beginning of youre base file, you can add &lt;script&gt; step\$go = 'd221'; &lt;/script&gt;,
+and step\$l will change to 2 when execution reaches trace@(d221).
+Edbrowse breaks at every trace point thereafter, until you downgrade step\$l.
+Another trigger mechanism is &lt;script&gt; step\$exp = "foobar==27"; &lt;/script&gt;.
 Your expression will be evaluated everywhere, so make sure it refers to global variables, or nodes that are uniquely identified in the dom tree, by using querySelector("#something") for example.
 
 Have fun.

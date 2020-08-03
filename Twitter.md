@@ -20,8 +20,8 @@ The following function logs me in quickly.
 /email or username/+X
 if(*) {
 i=eklhad64
-/</ i=password
-/</ i*
+/&lt;/ i=password
+/&lt;/ i*
 }
 5
     }
@@ -41,10 +41,10 @@ Use this function if you want to automatically skip past Twitter commercials.
 /email or username/+X
 if(*) {
 i=eklhad64
-/</ i=password
-/</ i*
+/&lt;/ i=password
+/&lt;/ i*
 }
-        /{Dismiss}$/X
+        /{Dismiss}\$/X
         while(*) {
             p
             g$

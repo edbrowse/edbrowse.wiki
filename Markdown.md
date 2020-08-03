@@ -31,6 +31,6 @@ Pandoc understands http, but not https, so perhaps that plugin should contain do
         suffix = pdf
         content = application/pdf
         down_url
-        program = pdftohtml -i -noframes %i %o >/dev/null
+        program = pdftohtml -i -noframes %i %o &gt;/dev/null
         outtype = H
     }

@@ -21,9 +21,9 @@ You can run it any time, or you can run it and read the output into a buffer fro
         fi
         if [[ $n -eq $prec ]] ; then
             if [[ $line =~ ^# ]] ; then
-                echo $l2$line >> /tmp/listef.txt
+                echo $l2$line &gt;&gt; /tmp/listef.txt
             else
-                echo $l2 >> /tmp/listef.txt
+                echo $l2 &gt;&gt; /tmp/listef.txt
             fi
         fi
-    done < ~/.ebrc
+    done &lt; ~/.ebrc
