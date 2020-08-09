@@ -29,6 +29,9 @@ At db3 or above you get
 If o is an object, ok(o) shows you the object keys, at least those that are enumerable.
 If x is one of the keys, then o.x returns the value of x.
 If you're not sure what x is, typeof o.x will tell you.
+Warning: react is a complex js framework used by some websites, and it redefines ok.
+You can use Object.keys instead, but it's longer to type and isn't quite as powerful.
+The alias $ok will work, and is just one keystroke longer than ok.
 
 Finding nodes buried somewhere in the tree can be challenging, but querySelectorAll() can help.
 This isn't a debugging tool, it is standard in all browsers, but it can be helpful.
