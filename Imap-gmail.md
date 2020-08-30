@@ -234,3 +234,10 @@ If imap.something.com is giving you trouble, put this in .ebrc.
 
     novs = imap.something.com
 
+Imap works great on comcast.net.
+This is rather necessary, because in August 2020 comcast started flagging real emails as spam,
+and you'd never see them through pop3.
+Log in by imap at least once a week and check your junk folder.
+They clear out the junk folder from time to time, unlike gmail, which lets your spam sit forever,
+so you do need to check comcast junk periodically.
+
