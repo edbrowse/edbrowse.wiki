@@ -179,12 +179,13 @@ and includes the w and u commands.
     q       quit this program
     s       stop reading from this folder
     n       continue to next message
+    p       go back to previous message
     d       delete this email
     m       move this email to another folder
     v       view all
     b       batch move or delete
     f       from move or delete
-    space   read and manage this email
+    space or g   read and manage this email
     /       search for words in subject, from, or body
     l       set imap fetch limit
 
