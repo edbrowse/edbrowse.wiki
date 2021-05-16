@@ -119,9 +119,9 @@ Change to the tidy-html5 subdirectory:
 
 Get the latest files from the tidy-html5 repository:
 
-`$ git fetch`
+`$ git pull`
 
-If this command gives no output, no files have changed, so you need not build and install tidy-html5 again.
+If no files have changed, you need not build and install tidy-html5 again.
 
 If files have changed, build and install tidy-html5:
 
@@ -141,9 +141,9 @@ Change to the quickjs subdirectory:
 
 Get the latest files from the quickjs repository:
 
-`$ git fetch`
+`$ git pull`
 
-If this command gives no output, no files have changed, so you need not build and install quickjs again.
+If no files have changed, you need not build and install quickjs again.
 
 If files have changed, build and install quickjs:
 
@@ -160,11 +160,11 @@ Change to the edbrowse subdirectory:
 
 Get the latest files from the edbrowse repository:
 
-`$ git fetch`
+`$ git pull`
 
-If this command gives no output, no files have changed, so you need not build and install edbrowse again.
+If no files have changed, you need not build and install edbrowse again.
 
-If files have changed, build and install tidy-edbrowse:
+If files have changed, build and install edbrowse:
 
 `$ cd src`
 `$ make BUILD_EDBR_ODBC=on`
