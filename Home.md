@@ -34,3 +34,5 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Traversing the directories and files in a zip archive](Zip.md)
 
 * [Debugging complicated javascript issues](Nasa.md)
+
+* [Beginner's guide to building edbrowse from source on 32-bit Ubuntu Mate 18.04]
