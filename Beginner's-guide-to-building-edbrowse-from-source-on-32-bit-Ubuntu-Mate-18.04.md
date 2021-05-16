@@ -10,24 +10,24 @@ Before installing packages, it is a good idea to update the package list:
 
 Install the GCC compiler:
 
-`$ sudo apt install gcc`
+`$ sudo apt install gcc -y`
 
 Install the git version control system:
 
-`$ sudo apt install git`
+`$ sudo apt install git -y`
 
 Install packages that edbrowse uses:
 
-`$ sudo apt install curl`
-`$ sudo apt install libpcre3-dev`
-`$ sudo apt install libreadline-dev`
-`$ sudo apt install unixodbc-dev`
+`$ sudo apt install curl -y`
+`$ sudo apt install libpcre3-dev -y`
+`$ sudo apt install libreadline-dev -y`
+`$ sudo apt install unixodbc-dev -y`
 
 Install the packages that we need to build tidy-html5:
 
-`$ sudo apt install build-essential`
-`$ sudo apt install cmake`
-`$ sudo apt install xsltproc`
+`$ sudo apt install build-essential -y`
+`$ sudo apt install cmake -y`
+`$ sudo apt install xsltproc -y`
 
 ## Build and install tidy-html5
 
@@ -35,9 +35,9 @@ Create a copy of the files in the tidy-html5 repository:
 
 `$ git clone git://github.com/htacg/tidy-html5`
 
-Change to the tidy-html/build/cmake subdirectory:
+Change to the tidy-html5/build/cmake subdirectory:
 
-`$ cd tidy-html/build/cmake`
+`$ cd tidy-html5/build/cmake`
 
 Use the cmake command to start building tidy-html5:
 
@@ -61,7 +61,7 @@ Create a copy of the files in the quickjs repository:
 
 `$ git clone https://github.com/bellard/quickjs`
 
-Change to the quickjs directory:
+Change to the quickjs subdirectory:
 
 `$ cd quickjs`
 
@@ -83,7 +83,7 @@ Create a copy of the files in the edbrowse repository:
 
 `$ git clone https://github.com/CMB/edbrowse`
 
-Change to the edbrowse/src directory:
+Change to the edbrowse/src subdirectory:
 
 `$ cd edbrowse/src`
 
@@ -93,11 +93,87 @@ Build edbrowse:
 
 Install edbrowse:
 
-`$ make install`
+`$ sudo make install`
 
 Return to the parent directory:
 
 `$ cd ../..`
+
+Start edbrowse:
+
+`$ edbrowse`
+
+## Update edbrowse
+
+Update the package list:
+
+`$ sudo apt update`
+
+Upgrade installed packages:
+
+`$ sudo apt upgrade -y`
+
+Change to the tidy-html5 subdirectory:
+
+`$ cd tidy-html5`
+
+Get the latest files from the tidy-html5 repository:
+
+`$ git fetch`
+
+If this command gives no output, no files have changed, so you need not build and install tidy-html5 again.
+
+If files have changed, build and install tidy-html5:
+
+`$ cd build/cmake`
+`$ cmake ../..`
+`$ make`
+`$ sudo make install `
+`$ cd ../..`
+
+Return to the parent directory:
+
+`$ cd ..`
+
+Change to the quickjs subdirectory:
+
+`$ cd quickjs`
+
+Get the latest files from the quickjs repository:
+
+`$ git fetch`
+
+If this command gives no output, no files have changed, so you need not build and install quickjs again.
+
+If files have changed, build and install quickjs:
+
+`$ make`
+`$ sudo make install`
+
+Return to the parent directory:
+
+`$ cd ..`
+
+Change to the edbrowse subdirectory:
+
+`$ cd edbrowse`
+
+Get the latest files from the edbrowse repository:
+
+`$ git fetch`
+
+If this command gives no output, no files have changed, so you need not build and install edbrowse again.
+
+If files have changed, build and install tidy-edbrowse:
+
+`$ cd src`
+`$ make BUILD_EDBR_ODBC=on`
+`$ sudo make install`
+`$ cd ..`
+
+Return to the parent directory:
+
+`$ cd ..`
 
 Start edbrowse:
 
