@@ -21,6 +21,7 @@ Install packages that edbrowse uses:
 `$ sudo apt install curl`
 `$ sudo apt install libpcre3-dev`
 `$ sudo apt install libreadline-dev`
+`$ sudo apt install unixodbc-dev`
 
 Install the packages that we need to build tidy-html5:
 
@@ -88,7 +89,7 @@ Change to the edbrowse/src directory:
 
 Build edbrowse:
 
-`$ make`
+`$ make BUILD_EDBR_ODBC=on`
 
 Install edbrowse:
 
