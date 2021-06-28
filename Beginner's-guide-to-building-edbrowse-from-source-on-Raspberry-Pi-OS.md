@@ -19,13 +19,17 @@ Install the git version control system:
 Install packages that edbrowse uses:
 
 `$ sudo apt install libpcre3-dev -y`
+
 `$ sudo apt install libcurl4-gnutls-dev -y`
+
 `$ sudo apt install libreadline-dev -y`
+
 `$ sudo apt install unixodbc-dev -y`
 
 Install the packages that we need to build tidy-html5:
 
 `$ sudo apt install cmake -y`
+
 `$ sudo apt install xsltproc -y`
 
 ## Build and install tidy-html5
@@ -71,9 +75,13 @@ Check whether the build process uses the atomic library:
 If this command gives no output, make the build process use the atomic library:
 
 `$ ed Makefile`
-`/^LIBS=/`
+
+`$ /^LIBS=/`
+
 `$ s/$/ -latomic/`
+
 `$ w`
+
 `$ q`
 
 (This opens the file "Makefile" in ed, finds the line that begins with "LIBS=", adds " -latomic" to the end of the line, writes the file, and quits ed.)
@@ -139,9 +147,13 @@ If no files have changed, you need not build and install tidy-html5 again.
 If files have changed, build and install tidy-html5:
 
 `$ cd build/cmake`
+
 `$ cmake ../..`
+
 `$ make`
+
 `$ sudo make install `
+
 `$ cd ../..`
 
 Return to the parent directory:
@@ -161,6 +173,7 @@ If no files have changed, you need not build and install quickjs again.
 If files have changed, build and install quickjs:
 
 `$ make`
+
 `$ sudo make install`
 
 Return to the parent directory:
@@ -180,8 +193,11 @@ If no files have changed, you need not build and install edbrowse again.
 If files have changed, build and install edbrowse:
 
 `$ cd src`
+
 `$ make BUILD_EDBR_ODBC=on`
+
 `$ sudo make install`
+
 `$ cd ..`
 
 Return to the parent directory:
