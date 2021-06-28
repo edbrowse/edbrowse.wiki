@@ -19,14 +19,19 @@ Install the git version control system:
 Install packages that edbrowse uses:
 
 `$ sudo apt install curl -y`
+
 `$ sudo apt install libpcre3-dev -y`
+
 `$ sudo apt install libreadline-dev -y`
+
 `$ sudo apt install unixodbc-dev -y`
 
 Install the packages that we need to build tidy-html5:
 
 `$ sudo apt install build-essential -y`
+
 `$ sudo apt install cmake -y`
+
 `$ sudo apt install xsltproc -y`
 
 ## Build and install tidy-html5
@@ -126,9 +131,13 @@ If no files have changed, you need not build and install tidy-html5 again.
 If files have changed, build and install tidy-html5:
 
 `$ cd build/cmake`
+
 `$ cmake ../..`
+
 `$ make`
+
 `$ sudo make install `
+
 `$ cd ../..`
 
 Return to the parent directory:
@@ -148,6 +157,7 @@ If no files have changed, you need not build and install quickjs again.
 If files have changed, build and install quickjs:
 
 `$ make`
+
 `$ sudo make install`
 
 Return to the parent directory:
@@ -167,8 +177,11 @@ If no files have changed, you need not build and install edbrowse again.
 If files have changed, build and install edbrowse:
 
 `$ cd src`
+
 `$ make BUILD_EDBR_ODBC=on`
+
 `$ sudo make install`
+
 `$ cd ..`
 
 Return to the parent directory:
