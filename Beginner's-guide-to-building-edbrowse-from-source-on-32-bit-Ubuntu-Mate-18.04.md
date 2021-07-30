@@ -108,6 +108,11 @@ Start edbrowse:
 
 `$ edbrowse`
 
+If this evokes  a library linking error, then run the following command.
+You shouldn't have to do this, but sometimes you do.
+
+`$ sudo ldconfig`
+
 ## Update edbrowse
 
 Update the package list:
