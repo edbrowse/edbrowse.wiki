@@ -151,7 +151,7 @@ or at least all the mail that you might reasonably care about.
 
 Use the / command to search for a word in the subject of emails in the current folder.
 This is not a simple text fragment; foo will not match foobar.
-It is case insenssitive however.
+It is case insenssitive.
 Use /f Karl to find emails with Karl in the from line, or /b baseball to find emails with baseball in the body of the email.
 The last 50 of these will be presented, instead of the last 50 emails in the folder.
 Again, you can step through them one by one, read them, save attachments,
@@ -162,7 +162,7 @@ Type l to change the fetch limit, how many emails presented at a time.
 Warning: as of this writing you can only search for ascii words.
 I've tried to make this international using utf8,
 and that works with some imap servers, but not gmail,
-for reasons unknown.
+for reasons unknown to me.
 
 When saving files to your computer, there is a subtle difference between pop3 and imap.
 w saves the email formatted in both worlds, but it also deletes the email under pop3,
@@ -238,7 +238,17 @@ If imap.something.com is giving you trouble, put this in .ebrc.
 Imap works great on comcast.net.
 This is rather necessary, because in August 2020 comcast started flagging real emails as spam,
 and you'd never see them through pop3.
+One of these "flagged" emails was real money for me.
 Log in by imap at least once a week and check your junk folder.
 They clear out the junk folder from time to time, unlike gmail, which lets your spam sit forever,
 so you do need to check comcast junk periodically.
+
+An imap session has internal time limits.
+You can't leave a session sit open indefinitely, like you're looking at a web page.
+If you are in a folder, and time expires, edbrowse will automatically log you back in,
+however, it will no longer be in that folder.
+You will get errors as you try to read your emails.
+Type s to stop reading that folder, then go back into a folder,
+or type rf to refresh and see all the folders again.
+I hope to handle this error condition more gracefully in the future.
 
