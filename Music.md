@@ -33,6 +33,19 @@ using the three keys at the upper right.
 This replicates the layout of the Mac,
 without the little popping sounds as the volume changes.
 
+On some versions of linux, parallel instances of mpg123 can send music into the sound card at the same time.
+Like Data, in A Matter of Time, you can listen to four pieces of music simultaneously.
+Perhaps more interesting, you can use the pause key as an ab switch.
+Start playing a song in console 4, then pause.
+Switch to console 5 and start playing a song in console 5.
+Signal 10 now switches between the two songs.
+
+If your sound card is monogomous, and you are determined to play multiple songs at once, you can vector through play, like this.
+
+    mpg123 -q -s foo.mp3 | play -t raw -b 16 -c 2 -e signed -q -r 44100 -
+    mpg123 -q -s bar.mp3 | play -t raw -b 16 -c 2 -e signed -q -r 44100 -
+    ...
+
 Edbrowse and mpg123 can play nicely together via the pb or pb.mp3 commands
 if this is in your .ebrc file.
 

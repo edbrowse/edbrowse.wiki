@@ -252,3 +252,7 @@ Type s to stop reading that folder, then go back into a folder,
 or type rf to refresh and see all the folders again.
 I hope to handle this error condition more gracefully in the future.
 
+If you are happily stepping through envelopes, and delete an email that you wish you hadn't,
+type q to quit the imap session.
+Emails are not actually deleted until you come to the end of the folder, so if you just abort, they will still be there.
+
