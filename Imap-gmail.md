@@ -238,10 +238,11 @@ If imap.something.com is giving you trouble, put this in .ebrc.
 Imap works great on comcast.net.
 This is rather necessary, because in August 2020 comcast started flagging real emails as spam,
 and you'd never see them through pop3.
+Even some of the inbuilt imap clients in phones and tablets don't access the junk folder.
 One of these "flagged" emails was real money for me.
 Log in by imap at least once a week and check your junk folder.
-They clear out the junk folder from time to time, unlike gmail, which lets your spam sit forever,
-so you do need to check comcast junk periodically.
+They clear out the junk folder from time to time, as does gmail, and probably every other mail server,
+so you do need to check junk periodically.
 
 An imap session has internal time limits.
 You can't leave a session sit open indefinitely, like you're looking at a web page.
