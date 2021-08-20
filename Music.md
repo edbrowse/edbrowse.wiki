@@ -87,6 +87,13 @@ This assumes bash is processing the program script.
     }
 
 There's a problem with this plugin.
+On the raspberry pi, and perhaps other machines, system(3) uses sh, and ignores the SHELL environment variable.
+You can't invoke bash, and the inline substitution doesn't work.
+Here's a safer invokation.
+
+    program = f4=%i; f3=`echo $f4 | sed 's/\....$/.mp3/'`; ffmpeg -loglevel warning -i $f4 $f3; mpg123 -q -C $f3; rm $f3
+
+There's another problem with this plugin.
 An mp4 url on the internet could be a file or a stream.
 If it's an mp3 stream then you can't download it into a temp file and play it from there.
 You have to pass it to a music player as a url.
