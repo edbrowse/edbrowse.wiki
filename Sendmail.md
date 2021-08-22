@@ -1,0 +1,165 @@
+#Edbrowse as a sendmail client
+
+Edbrowse can send email by smtp, or secure smtps.
+Most mail servers now require secure connections for incoming and outgoing mail,
+so you probably want the word secure in your mail descriptors.
+If you have read the chapter on fetching your email by imap or pop3,
+then you've seen these sample mail blocks before.
+Here they are again for review.
+If these are at the top of your .ebrc config file, you can use either one
+to send email. They fetch email in different ways, iimap or pop3, but they both send email the same way.
+
+    #  google mail pop3
+    mail {
+    default
+    inserver = pop.gmail.com
+    outserver = smtp.gmail.com
+    secure
+    login = fflintstone
+    password = Pebbles276
+    reply = fflintstone@gmail.com
+    from = Fred Flintstone
+    }
+
+    #  google mail imap
+    mail {
+    imap
+    inserver = imap.gmail.com
+    outserver = smtp.gmail.com
+    secure
+    login = fflintstone@gmail.com
+    password = Pebbles276
+    from = Fred Flintstone
+    reply = fflintstone@gmail.com
+    }
+
+You can send email from the command line, or from within an edbrowse session.
+I usually send mail interactively, however, a script would probably send mail via command line arguments.
+Let's explore that first.
+
+Suppose fred and barney are in your address book, thus you can use their names as shorthand.
+Naturally you could use their email addresses instead.
+In this example, hollyrock-notice is a file containing the email you want to send.
+The first line of the file has to be a subject line, e.g. subject: How to win a Trip to Hollyrock!
+
+    edbrowse -m1 fred ^barney hollyrock-notice +hollyrock-brochure.pdf
+
+-m1 means send mail through account 1.
+fred and barney are the recipients.
+The ^ in front of barney means he is a CC recipient.
+Use ?barney for BCC.
+The email, contained in the file hollyrock-notice, will be mailed to fred and barney.
+Files with a leading + are assumed to be attachments.
+In this case, the attachment is a brochure describing all the cool things you can do in Hollyrock, as a pdf.
+
+A leading - indicates an alternate format, like this.
+
+    edbrowse -m1 fred ^barney hollyrock-notice -hollyrock-graphical.html
+
+html is the only alternate format that is recognized at this time.
+Both files are sent as an email, but when Fred receives it, his mail client will present the html version,
+with links to click on, forms to fill out, etc.
+This is practically the industry standard for email now adays.
+Probably 90% of the emails you receive include an html format, even if you don't need to interact with them at all.
+They present graphics and images, and it's good for advertising.
+However, for me personally, I can probably count on one hand the number of times I've sent out an email in html format.
+
+Now let's send mail from within an edbrowse session.
+As before, your buffer must contain a subject line, indicated by the keyword subject, case insensitive, followed by a colon.
+It must also contain a to: line, to specify a recipient.
+You can specify many recipients, one per line.
+Use cc for carbon copy, and bcc for blind carbon copy.
+attach: indicates an attachment.
+Here is a simple example.
+
+    To: fred.flintstone@bedrock.us
+    CC: barney.rubble@bedrock.us
+    attach: hollyrock-brochure.pdf
+    Subject: Hollyrock Vacation
+    Come visit Hollyrock.
+    It's fun, and you don't even need Gazoo.
+    Brochure attached.
+    Sincerely,
+    Rock studios incorporated.
+
+If your buffer looks like this, then type sm to send mail.
+The default account is used to send the mail, which is the first account in our example.
+You can specify the second account by typing sm2, however the result will be exactly the same.
+If your third account is with comcast, then sm3 will send mail through your comcast account, and replies will come back to you via comcast.
+
+alt: hollyrock-graphical.html specifies an alternate html format, using the file hollyrock-graphical.html.
+You can also use another edbrowse buffer.
+alt:4 assumes the html version of your email is in buffer 4.
+This works for attachments as well, e.g. attach:7 for buffer 7.
+In this case the attachment has no filename.
+The recipient will have to give it a filename if he wants to save it.
+
+If you have a .signature file in your home directory, edbrowse apends it to your outgoing email.
+Unix-like mail clients have been doing this since 1980, so there is a precedent.
+Signature files can be tailored to the account.
+sm9 uses .signature9 in your home directory, if it exists; else it defaults back to .signature.
+
+Let's reply to an email. First you must save it, through imap or pop3. You can only reply to a local file.
+There are two pathways, formatted and unformatted.
+An unformatted email still has all the headers that you will need to reply.
+Type b to browse, then re to reply, or rea to reply all.
+In the case of rea, all the recipients will appear at the top of your file.
+Some will be indicated by cc, if they were carbon copied.
+You can delete any of these recipients before sending your response.
+Of course you probably don't want to delete the first line,
+as that is the actual reply to address.
+the re command takes the file out of browse mode and turns it into a plain text file.
+It implicitly includes the et (edit as text) command.
+This supports text editing, to write your reply in the body of the message.
+If you want to start over from scratch,
+you can't just unbrowse, because it is not in browse mode any more.
+You must re-edit the saved mail message, perhaps by rf,
+browse again, and reply.
+Like everything else in edbrowse, you get use to it once you play with it.
+
+If the email is already formatted, you can still type re or rea.
+This works best if you have retained the last line of the email, which tells edbrowse where to find the headers.
+It looks like Unformatted 86232.60378.
+These headers are stored in a .reply file in your mailbox.
+Once again you will see the recipient at the top, then other recipients if you replied to all, then the subject line.
+You can include parts of the original body, or not, as you wish, and enter your own message in reply.
+
+Whether you reply to a formatted or unformatted email, there should be a references: line just before the subject.
+This is not a line you should edit or delete.
+If you participate in a discussion list, this line is important.
+It tells the server that your reply is indeed a reply
+and that it should be linked to the referenced message.
+Using this information, the server maintains discussion threads.
+If you delete this line before sending your response,
+you will create a new thread, and that will only confuse and annoy
+the other participants.
+So - if you are going to reply to a message on a discussion list,
+make sure the re command inserts the References: line, and then leave it alone.
+Edit the body of the email, add your comments, and send.
+
+Sometimes the references line will have two IDs separated by white space.
+The first is the beginning of the thread, the message that started this topic,
+and the second is the comment that you are replying to directly.
+Again, this helps list servers organize the emails into threads.
+Here is an example, after the rea command.
+
+    Reply to somebody@foo.bar.com
+    cc: another@foo.bar.com
+    references: <4387A55E6AF43C4F9830C74EFECE9132022D0638@foo-bar.net>
+    Subject: What's in a name?
+    Yeah I named my kid petunia.  What's it too nya?
+    I've seen weirder names than that out there.
+
+Keep some of the original email, or don't, and add your thoughts, and send.
+You can add an attachment if you like, to support your response.
+This kind of interactive process is why I usually send emails from within an edbrowse session.
+
+When you save an email formatted, the unformatted (original) version is stored in ~/.trash/rawmail.
+The last line of your formatted email looks like Unformatted 12345.67890.
+This tells you where to find the original, unformatted message:
+$HOME/.Trash/rawmail/12345.
+You can browse the original if it is in html, and you want to follow some of its links.
+Or you can retrieve the original if you accidentally deleted the formatted version and you need to resurrect that email.
+It's a good idea to run a weekly cron job to clean
+out the trash, to make sure raw mail does not accumulate indefinitely.
+

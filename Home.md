@@ -29,6 +29,8 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Imap Client, gmail in particular](Imap-gmail.md)
 
+* [Sending email through edbrowse](Sendmail.md)
+
 * [Dictionary Lookup](Dictionary.md)
 
 * [Traversing the directories and files in a zip archive](Zip.md)
