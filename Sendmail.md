@@ -40,15 +40,22 @@ Let's explore that first.
 Suppose fred and barney are in your address book, thus you can use their names as shorthand.
 Naturally you could use their email addresses instead.
 In this example, hollyrock-notice is a file containing the email you want to send.
-The first line of the file has to be a subject line, e.g. subject: How to win a Trip to Hollyrock!
 
     edbrowse -m1 fred ^barney hollyrock-notice +hollyrock-brochure.pdf
 
 -m1 means send mail through account 1.
 fred and barney are the recipients.
+In this example they must be in your address book, perhaps like this.
+
+    fred:fred.flintstone@cartoonland.com:226 Cobblestone Way, Bedrock:67-345
+    fredwork:fwflintstone@SlateConstruction.com
+    barney:barney.rubble@cartoonland.com
+
 The ^ in front of barney means he is a CC recipient.
 Use ?barney for BCC.
 The email, contained in the file hollyrock-notice, will be mailed to fred and barney.
+The first line of the file has to be a subject line, e.g. subject: How to win a Trip to Hollyrock!
+
 Files with a leading + are assumed to be attachments.
 In this case, the attachment is a brochure describing all the cool things you can do in Hollyrock, as a pdf.
 
@@ -56,8 +63,9 @@ A leading - indicates an alternate format, like this.
 
     edbrowse -m1 fred ^barney hollyrock-notice -hollyrock-graphical.html
 
-html is the only alternate format that is recognized at this time.
-Both files are sent as an email, but when Fred receives it, his mail client will present the html version,
+html and rtf are the alternate formats that are recognized at this time.
+The alternate file should have the appropriate suffix.
+The basic file and the alternate file are sent together in one email, but when Fred receives it, his mail client will present the html version,
 with links to click on, forms to fill out, etc.
 This is practically the industry standard for email now adays.
 Probably 90% of the emails you receive include an html format, even if you don't need to interact with them at all.
@@ -99,7 +107,11 @@ Unix-like mail clients have been doing this since 1980, so there is a precedent.
 Signature files can be tailored to the account.
 sm9 uses .signature9 in your home directory, if it exists; else it defaults back to .signature.
 
-Let's reply to an email. First you must save it, through imap or pop3. You can only reply to a local file.
+Signature files are not appended to alternate presentations.
+After all, your signature file is plain ascii, while the alternate format is html or rtf, and it isn't meaningful to paste those two together.
+If you want a signature paragraph at the end of your html email, you have to fold it in, with the proper html tags around it.
+
+Now let's reply to an email. First you must save it, through imap or pop3. You can only reply to a local file.
 There are two pathways, formatted and unformatted.
 An unformatted email still has all the headers that you will need to reply.
 Type b to browse, then re to reply, or rea to reply all.
@@ -162,4 +174,27 @@ You can browse the original if it is in html, and you want to follow some of its
 Or you can retrieve the original if you accidentally deleted the formatted version and you need to resurrect that email.
 It's a good idea to run a weekly cron job to clean
 out the trash, to make sure raw mail does not accumulate indefinitely.
+
+A mail descriptor can include any of these directives, to establish a default behavior.
+
+    to = address
+    cc = address
+    bcc = address
+    attach = file
+
+If a recipient is specified, every mail you send through this account is copied to that designated recipient.
+Why would you want to do this?
+gmail keeps an archive of all the email you send, but most mail servers don't do that.
+You can use this feature to replicate this behavior.
+cc to yourself, and everything you send out comes back to you.
+Then, a filter on your mail server can direct emails from you, into a sent folder.
+Thus the sent folder has everything you have sent.
+
+Attachments in the mail descripter are sent with every email.
+This is generally not recommended.
+If the account is a work account, you might want to send an image or logo with every email.
+That is the only practical application I know of for this feature.
+You should use an absolute pathname for the attachment, since you might be sending email from anywhere.
+For security reasons, only the filename is passed through the email,
+so the user will not see your directory structure.
 
