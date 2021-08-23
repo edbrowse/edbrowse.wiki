@@ -171,7 +171,7 @@ The last line of your formatted email looks like Unformatted 12345.67890.
 This tells you where to find the original, unformatted message:
 $HOME/.Trash/rawmail/12345.
 You can browse the original if it is in html, and you want to follow some of its links.
-Or you can retrieve the original if you accidentally deleted the formatted version and you need to resurrect that email.
+Or you can retrieve the original if you accidentally deleted the formatted version and you need to resurrect it.
 It's a good idea to run a weekly cron job to clean
 out the trash, to make sure raw mail does not accumulate indefinitely.
 
@@ -183,12 +183,15 @@ A mail descriptor can include any of these directives, to establish a default be
     attach = file
 
 If a recipient is specified, every mail you send through this account is copied to that designated recipient.
-Why would you want to do this?
+Why would you want to do that?
 gmail keeps an archive of all the email you send, but most mail servers don't do that.
-You can use this feature to replicate this behavior.
+You can use this feature to replicate that behavior.
 cc to yourself, and everything you send out comes back to you.
 Then, a filter on your mail server can direct emails from you, into a sent folder.
-Thus the sent folder has everything you have sent.
+Thus the sent folder contains everything you have sent.
+
+Annoyingly, you might get a reply twice, if somebody replies to all.
+Guard against this by using bcc.
 
 Attachments in the mail descripter are sent with every email.
 This is generally not recommended.
@@ -197,4 +200,25 @@ That is the only practical application I know of for this feature.
 You should use an absolute pathname for the attachment, since you might be sending email from anywhere.
 For security reasons, only the filename is passed through the email,
 so the user will not see your directory structure.
+
+There is no way to suppress this behavior, however, you can bypass it using a different account.
+Recall that there are typically two descriptors for your primary email account: one for pop3 and one for imap.
+Place default recipients or attachments in one of the descriptors, and not in the other.
+As mentioned earlier, they both send email, via smtps, in the same way;
+however, one applies the copy or attach directives in its descriptor, while the other does not.
+
+If you have a lot of accounts in your config file, to send mail in different ways, with different .signatures, and different pseudo addresses like my_name+work@google.com,
+you can write helpful functions, so you don't have to remember all the account numbers.
+
+    # Send from my work account, with corporate .signature and logo.
+    function:smwork {
+    sm7
+    }
+
+Compose your email, then send via &lt;smwork, and it vectors through your work account.
+Replies will come back to you through your work account.
+
+On the shell side, various aliases can make it easy to fetch or access mail from different accounts.
+
+    alias workimap="edbrowse -f7"
 
