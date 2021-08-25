@@ -72,7 +72,7 @@ Check whether the build process uses the atomic library:
 
 `$ grep "^LIBS=.*-latomic" Makefile`
 
-If this command gives no output, make the build process use the atomic library by adding " -latomic" to the end of the line that starts "LIBS=":
+If this command gives no output, make the build process use the atomic library by adding " -latomic" to the end of the line that starts "LIBS=" in the file "Makefile":
 
 `$ sed -i '/^LIBS=/s/$/ -latomic/' Makefile`
 
