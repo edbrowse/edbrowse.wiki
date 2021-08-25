@@ -108,8 +108,7 @@ Start edbrowse:
 
 `$ edbrowse`
 
-If this evokes  a library linking error, then run the following command.
-You shouldn't have to do this, but sometimes you do.
+If this gives a library linking error, reconfigure the dynamic linker run time bindings (you should not need to do this often):
 
 `$ sudo ldconfig`
 
