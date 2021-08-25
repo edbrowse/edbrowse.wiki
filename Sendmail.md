@@ -102,7 +102,7 @@ This works for attachments as well, e.g. attach:7 for buffer 7.
 In this case the attachment has no filename.
 The recipient will have to give it a filename if he wants to save it.
 
-If you have a .signature file in your home directory, edbrowse apends it to your outgoing email.
+If you have a .signature file in your home directory, edbrowse appends it to your outgoing email.
 Unix-like mail clients have been doing this since 1980, so there is a precedent.
 Signature files can be tailored to the account.
 sm9 uses .signature9 in your home directory, if it exists; else it defaults back to .signature.
@@ -221,4 +221,3 @@ On the shell side, aliases can make it easy to fetch or access mail from differe
 
     alias workpop="edbrowse -f6"
     alias workimap="edbrowse -f7"
-
