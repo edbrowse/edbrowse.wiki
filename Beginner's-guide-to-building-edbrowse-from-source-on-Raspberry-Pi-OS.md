@@ -72,19 +72,9 @@ Check whether the build process uses the atomic library:
 
 `$ grep "^LIBS=.*-latomic" Makefile`
 
-If this command gives no output, make the build process use the atomic library:
+If this command gives no output, make the build process use the atomic library by adding " -latomic" to the end of the line that starts "LIBS=":
 
-`$ ed Makefile`
-
-`$ /^LIBS=/`
-
-`$ s/$/ -latomic/`
-
-`$ w`
-
-`$ q`
-
-(This opens the file "Makefile" in ed, finds the line that begins with "LIBS=", adds " -latomic" to the end of the line, writes the file, and quits ed.)
+`$ sed -i '/^LIBS=/s/$/ -latomic/' Makefile`
 
 Build quickjs:
 
@@ -124,8 +114,7 @@ Start edbrowse:
 
 `$ edbrowse`
 
-If this evokes  a library linking error, then run the following command.
-You shouldn't have to do this, but sometimes you do.
+If this gives a library linking error, reconfigure the dynamic linker run time bindings (you should not need to do this often):
 
 `$ sudo ldconfig`
 
