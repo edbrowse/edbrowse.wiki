@@ -51,7 +51,7 @@ In this example they must be in your address book, perhaps like this.
     fredwork:fwflintstone@SlateConstruction.com
     barney:barney.rubble@cartoonland.com
 
-The ^ in front of barney means he is a CC recipient.
+The ^ in front of barney, on the edbrowse sendmail command line, means he is a CC recipient.
 Use ?barney for BCC.
 The email, contained in the file hollyrock-notice, will be mailed to fred and barney.
 The first line of the file has to be a subject line, e.g. subject: How to win a Trip to Hollyrock!
@@ -134,7 +134,7 @@ This works best if you have retained the last line of the email, which tells edb
 It looks like Unformatted 86232.60378.
 These headers are stored in a .reply file in your mailbox.
 Once again you will see the recipient at the top, then other recipients if you replied to all, then the subject line.
-You can include parts of the original body, or not, as you wish, and enter your own message in reply.
+You can include parts of the original body, or not, as you wish, and enter your own thoughts in reply.
 
 Whether you reply to a formatted or unformatted email, there should be a references: line just before the subject.
 This is not a line you should edit or delete.
@@ -143,8 +143,7 @@ It tells the server that your reply is indeed a reply
 and that it should be linked to the referenced message.
 Using this information, the server maintains discussion threads.
 If you delete this line before sending your response,
-you will create a new thread, and that will only confuse and annoy
-the other participants.
+you will create a new thread, and that will confuse and annoy the other participants.
 So - if you are going to reply to a message on a discussion list,
 make sure the re command inserts the References: line, and then leave it alone.
 Edit the body of the email, add your comments, and send.
@@ -195,7 +194,7 @@ Guard against this by using bcc.
 
 Attachments in the mail descripter are sent with every email.
 This is generally not recommended.
-If the account is a work account, you might want to send an image or logo with every email.
+However, if the account is a work account, you might want to send an image or logo with every email.
 That is the only practical application I know of for this feature.
 You should use an absolute pathname for the attachment, since you might be sending email from anywhere.
 For security reasons, only the filename is passed through the email,
@@ -205,7 +204,7 @@ There is no way to suppress this behavior, however, you can bypass it using a di
 Recall that there are typically two descriptors for your primary email account: one for pop3 and one for imap.
 Place default recipients or attachments in one of the descriptors, and not in the other.
 As mentioned earlier, they both send email, via smtps, in the same way;
-however, one applies the copy or attach directives in its descriptor, while the other does not.
+however, one applies the bcc or attach directives in its descriptor, while the other does not.
 
 If you have a lot of accounts in your config file, to send mail in different ways, with different .signatures, and different pseudo addresses like my_name+work@google.com,
 you can write helpful functions, so you don't have to remember all the account numbers.
@@ -218,7 +217,8 @@ you can write helpful functions, so you don't have to remember all the account n
 Compose your email, then send via &lt;smwork, and it vectors through your work account.
 Replies will come back to you through your work account.
 
-On the shell side, various aliases can make it easy to fetch or access mail from different accounts.
+On the shell side, aliases can make it easy to fetch or access mail from different accounts.
 
+    alias workpop="edbrowse -f6"
     alias workimap="edbrowse -f7"
 
