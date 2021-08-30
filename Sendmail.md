@@ -47,12 +47,15 @@ In this example, hollyrock-notice is a file containing the email you want to sen
 fred and barney are the recipients.
 In this example they must be in your address book, perhaps like this.
 
-    fred:fred.flintstone@cartoonland.com:226 Cobblestone Way, Bedrock:67-345
-    fredwork:fwflintstone@SlateConstruction.com
-    barney:barney.rubble@cartoonland.com
+    fred : fred.flintstone@cartoonland.com>Fred W. Flintstone : 226 Cobblestone Way, Bedrock : 67-345
+    fredwork : fwflintstone@SlateConstruction.com>Mr. Flintstone
+    barney : barney.rubble@cartoonland.com
+
+Note: there is some controversy surrounding Fred's middle initial.
 
 The ^ in front of barney, on the edbrowse sendmail command line, means he is a CC recipient.
 Use ?barney for BCC.
+Since Fred's name is specified in the addressbook, indicated by a greater than sign, his name will also be included as the recipient.
 The email, contained in the file hollyrock-notice, will be mailed to fred and barney.
 The first line of the file has to be a subject line, e.g. subject: How to win a Trip to Hollyrock!
 
@@ -221,3 +224,4 @@ On the shell side, aliases can make it easy to fetch or access mail from differe
 
     alias workpop="edbrowse -f6"
     alias workimap="edbrowse -f7"
+
