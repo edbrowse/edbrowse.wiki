@@ -88,8 +88,8 @@ and `edbrowse -fm1` does both in one go.
      6 [Gmail]/Spam, 41 messages
      7 [Gmail]/Starred, 0 messages
      8 [Gmail]/Trash, 21 messages
-    Select a folder by number or by substring.
-    q to quit, rf to refresh, l to change fetch limit.
+    Select a folder by number or by substring.     q to quit,
+rf to refresh, l number to change fetch limit, e string to set envelope format.
 
 You can create other folders, but these are the default under gmail.
 Type "create foo" to create a new folder, "rename foo bar" to rename it, and "delete bar" to remove it.
@@ -106,17 +106,17 @@ as I did when I saw the Discover card notice, leaving the rest of the emails in 
 
     trash
     21 messages
-    Lifeboat Foundation: is now following you on Twitter! Dec 13 2015 26K
+    Lifeboat Foundation | is now following you on Twitter! Dec 13 2015 26K
     delete
-    Indeed Job Alert: 1 new DBA opportunity Dec 13 2015 18K
+    Indeed Job Alert | 1 new DBA opportunity Dec 13 2015 18K
     delete
-    Popular in your network: The truth about fetal tissue Dec 13 2015 80K
+    Popular in your network | The truth about fetal tissue Dec 13 2015 80K
     delete
-    MSU Honors College: News & Updates Dec 14 2015 79K
+    MSU Honors College | News & Updates Dec 14 2015 79K
     delete
-    MyDomain Deals: get 20% off domains and web hosting Dec 15 2015 15K
+    MyDomain Deals | get 20% off domains and web hosting Dec 15 2015 15K
     delete
-    Discover Card: Your statement is on its way Dec 17 2015 44K
+    Discover Card | Your statement is on its way Dec 17 2015 44K
     stop
     end of folder
 
@@ -127,13 +127,13 @@ somewhere else, even the inbox, whereupon it is available for pop3 fetch.
 
     spam
     41 messages
-    *Walgreens Notice: Pickup is required Dec 12 2015 5K
+    *Walgreens Notice | Pickup is required Dec 12 2015 5K
     delete
-    *SaveFamilyMemories: Preserve Old 8mm and VHS Films Dec 12 2015 2K
+    *SaveFamilyMemories | Preserve Old 8mm and VHS Films Dec 12 2015 2K
     delete
-    *PET FOOD COUPONS: You Can Save Dec 12 2015 4K
+    *PET FOOD COUPONS | You Can Save Dec 12 2015 4K
     delete
-    *Josh Radonsky: Meet Life Science Investors Dec 14 2015 26K
+    *Josh Radonsky | Meet Life Science Investors Dec 14 2015 26K
     delete
     ...
 
@@ -182,12 +182,17 @@ Consider the following imap help screen, produced by typing h.
     f       from move or delete
     space or g   read and manage this email
     /       search for words in subject, from, or body
-    l       set imap fetch limit
     w       write this email to a file
     W       write this email to a file and delete it
     u       write this email unformatted to a file
     U       write this email unformatted to a file and delete it
     a       scan and save attachments
+    e       envelope format string
+
+The e command, at the main screen or while scanning through a folder, changes the format of an envelope: which fields are displayed and in what order.
+t = to, f = from, s = subject, d = datetime, and z = size.
+The earlier examples are fsdz, from subject date size, however, the default is fs, from and subject.
+This is usually all I need.
 
 The v (view all) command prints all the envelopes for all the emails that have been fetched, all the emails in the current "buffer".
 If you don't see anything untoward in this list, you can use the b (batch) command to act on all of them in one go.

@@ -225,3 +225,10 @@ On the shell side, aliases can make it easy to fetch or access mail from differe
     alias workpop="edbrowse -f6"
     alias workimap="edbrowse -f7"
 
+The sent folder, native to gmail, or perhaps maintained by you, contains mail that always comes from you, so the from field is not very helpful.
+This is the only time I know of where you would want to see the recipient of an email, rather than the sender.
+
+    e tsd
+
+Shows the to field and the subject and date - whom did you send the message to and what was the subject and date?
+
