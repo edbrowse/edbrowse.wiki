@@ -189,7 +189,7 @@ Why would you want to do that?
 gmail keeps an archive of all the email you send, but most mail servers don't do that.
 You can use this feature to replicate that behavior.
 cc to yourself, and everything you send out comes back to you.
-Then, a filter on your mail server can direct emails from you, into a sent folder.
+Then, a filter on your mail server can direct emails from you into a sent folder.
 Thus the sent folder contains everything you have sent.
 
 Annoyingly, you might get a reply twice, if somebody replies to all.
@@ -209,7 +209,7 @@ Place default recipients or attachments in one of the descriptors, and not in th
 As mentioned earlier, they both send email, via smtps, in the same way;
 however, one applies the bcc or attach directives in its descriptor, while the other does not.
 
-If you have a lot of accounts in your config file, to send mail in different ways, with different .signatures, and different pseudo addresses like my_name+work@google.com,
+If you have a lot of accounts in your config file, to send mail in different ways, with different .signatures, and different pseudo addresses like my_name+work@gmail.com,
 you can write helpful functions, so you don't have to remember all the account numbers.
 
     # Send from my work account, with corporate .signature and logo.
@@ -231,4 +231,3 @@ This is the only time I know of where you would want to see the recipient of an 
     e tsd
 
 Shows the to field and the subject and date - whom did you send the message to and what was the subject and date?
-
