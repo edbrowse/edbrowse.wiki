@@ -9,7 +9,6 @@ Here they are again for review.
 If these are at the top of your .ebrc config file, you can use either one
 to send email. They fetch email in different ways, iimap or pop3, but they both send email the same way.
 
-```
     #  google mail pop3
     mail {
     default
@@ -21,7 +20,7 @@ to send email. They fetch email in different ways, iimap or pop3, but they both 
     reply = fflintstone@gmail.com
     from = Fred Flintstone
     }
-
+    
     #  google mail imap
     mail {
     imap
@@ -33,7 +32,6 @@ to send email. They fetch email in different ways, iimap or pop3, but they both 
     from = Fred Flintstone
     reply = fflintstone@gmail.com
     }
-```
 
 You can send email from the command line, or from within an edbrowse session.
 I usually send mail interactively, however, a script would probably send mail via command line arguments.
