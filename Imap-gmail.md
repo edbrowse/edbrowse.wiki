@@ -158,11 +158,15 @@ Again, you can step through them one by one, read them, save attachments,
 delete,
 write formatted or unformatted, or move to another folder.
 Type s to stop reading from this folder, or / for another search.
-Type l to change the fetch limit, the number of emails presented at a time.
 Warning: as of this writing you can only search for ascii words.
 I've tried to make this international using utf8,
 and that works with some imap servers, but not gmail,
 for reasons unknown to me.
+
+These searches are done on the imap server; edbrowse merely initiates the search.
+You might have 50 email envelopes in the edbrowse buffer for review, but the search scans through all the emails in the current folder on the imap server.
+Some people have ten thousand emails in a folder; this capability searches through all of them.
+It can be a powerful tool for finding an email that you might have received years ago.
 
 When saving files to your computer, there is a subtle difference between pop3 and imap.
 w saves the email formatted in both worlds, but it also deletes the email under pop3,
