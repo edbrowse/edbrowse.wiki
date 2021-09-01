@@ -216,6 +216,14 @@ Sign in to Google, and Click Security &gt; Basic settings.
 Under Less secure apps, select any mail client.
 When this is done you should be able to log in.
 
+If you are using 2-factor authentication on your Google account, the steps that you must take are different:
+
+1. Sign into your Google account.
+2. Go to the "security" section.
+3. Go to the "app password" section.
+4. Generate an app password. Use "Mail" for the app and "Other" for the device (if none of the device descriptions are suitable). Google will generate a password for you to use that is different from your main Google account password.
+5. Use this 16-character password in your Edbrowse configuration file.
+
 Warning: you have to specifically allow pop3 access to your gmail, or pop3 won't work.
 
 To see the communications to and from the email server, type edbrowse -d4 -f2
