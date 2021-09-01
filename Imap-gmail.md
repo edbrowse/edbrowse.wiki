@@ -11,7 +11,7 @@ The pop3 interface fetches your emails from one or more pop3 accounts
 and stores them on your computer, deleting them from the server(s) in the process.
 You are presented with each email in turn,
 whereupon you can delete it, or save it to a file.
-Some emails are saved in files for you automatically
+Some emails are saved in files for you automatically,
 based on filters in your .ebrc config file or your address book.
 (See the documentation for more details.)
 Assuming none of these filters applies, edbrowse presents the email to you,
@@ -158,7 +158,7 @@ Again, you can step through them one by one, read them, save attachments,
 delete,
 write formatted or unformatted, or move to another folder.
 Type s to stop reading from this folder, or / for another search.
-Type l to change the fetch limit, how many emails presented at a time.
+Type l to change the fetch limit, the number of emails presented at a time.
 Warning: as of this writing you can only search for ascii words.
 I've tried to make this international using utf8,
 and that works with some imap servers, but not gmail,
@@ -245,4 +245,3 @@ I hope to handle this error condition more gracefully in the future.
 If you are happily stepping through envelopes, and delete an email that you wish you hadn't,
 type q to quit the imap session.
 Emails are not actually deleted until you come to the end of the folder, so if you just abort, they will still be there.
-
