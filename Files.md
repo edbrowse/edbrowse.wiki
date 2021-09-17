@@ -1,0 +1,191 @@
+# edbrowse as a file namager
+
+Every computer provides some sort of file manager, where you can roam around in your directories, jump into files, rename files, run programs on files, check their sizes and timestamps, delete files, etc.
+edbrowse provides this functionality, using the same ed interface that we've seen before, when editing a file, browsing a web page, filling out a form, and so on.
+In other words, edbrowse attempts to be seamless in its user interface, wherein you learn one way of interacting with your computer, and use it over and over again.
+
+The first step is to edit a directory.
+You can do this from the command line, edbrowse dir1, or from within an edbrowse session, e dir1.
+Each line in the buffer contains the name of a file in that directory, and effectively represents that file.
+This is called directory mode.
+If the directory is empty, the buffer is empty.
+If the directory has 1000 files, the buffer has 1000 lines.
+Use the search commands that you already know to find a file.
+/foo finds the next file with the letters foo in its name.
+/foo/i will match foo or FOO.
+All the regular expressions apply.
+When you find the file you want, you can view it, or edit it, with the g command.
+This is similar to g on a web page, that goes to the referenced web page through a hyperlink.
+And like browsing, the ^ command takes you back.
+When you are done viewing or editing the file, type ^ to go back to the directory listing.
+You can then move to another file in that directory.
+
+What if that file is actually a subdirectory.
+g takes you to that directory, just as you might expect.
+A new list of files appears.
+Type ^ to go back to your original directory.
+Thus you can drill down, and go back up, and explore your entire directory tree.
+
+Hidden files do not appear by default, but you can change that with the hf command.
+Type hf, and rf to refresh, and the visible files appear, plus the hidden files.
+These begin with . on a nix filesystem, or they have the hidden attribute set on a vfat-derived filesystem.
+I deliberately omit the file called ., because that is your current directory, and you're already looking at that.
+.. takes you to the parent directory.
+You probably don't want to do this if you got here by typing g on this directory from the parent directory.
+In that case just type ^ to go back.
+But if you jumped into this directory from the command line, whence there is no back key,
+then use .. to go up to the parent directory.
+
+The g command on a file will run a plugin for that file, if one exists.
+For instance, if a file ends in .mp3, and you have set up a plugin for mp3 files, then music will start playing.
+If it is a pdf file, and you have set up a converter, then the converter runs, and you are viewing the pdf.
+This is usually what you want, but if not, you can disable plugins with the pg command.
+
+Directories in a listing end with the slash character, to so indicate.
+This / is not part of their filename, it is an indicator to you that it is a directory.
+Type g, and you descend into that directory, with all its files.
+Other special characters are less common, but could appear.
+| indicates a named pipe, * is block special, &lt; is character special, and ^ is socket.
+This is consistent with ls -1p.
+Again, these characters are not part of the filename.
+You can search for bar at the end via /bar$/, and it will match foobar,
+even if foobar is a directory and presents a / at the end.
+Only the actual filename is considered.
+
+Use the ls command to examine other file attributes at a glance.
+ls is shorthand for lsst, which means list size and time.
+The approximate size and timestamp are printed.
+Size has 2 digits of precision, with units of K, M, G, or T,
+for kilobytes, megabytes, gigabytes, and terabytes.
+Use lsl for the precise length.
+lsk is the number of hard links, and lsi is the inode.
+lsp is permissions, along with owner and group.
+lsy follows the symbolic link.
+edbrowse prints - if it is not a symbolic link.
+These letters can be combined as you wish, e.g. lsspt, for size, permissions, and time.
+Note, time is modification time, there is no easy way to view access time or create time.
+
+lsx is a special, silent command that succeeds if you are in directory mode.
+It is used by scripts that might do different things on directories and files.
+
+By using the ls= command, attributes can appear along side the filenames automatically.
+ls=s gives the size of each file, on the same line as the filename.
+ls=t prints the time, and so on.
+Again, these attributes are not part of the filename, and have no effect on search and substitute commands.
+After an ls= directive, type rf to refresh, and see the attributes on the files in the current buffer.
+
+When a directory holds thousands of files, order is important.
+edbrowse presents files in alphabetical order, according to your locale.
+This is the same order as /bin/ls, and is determined by the environment variable $LC_COLLATE.
+Set LC_COLLATE=C for traditional ascii order.
+Note: the Raspberry Pi (raspbian) seems to have a bug, wherein LC_ALL trumps LC_COLLATE. It's not supposed to but it does.
+So unset LC_ALL and set the other LC_ variables individually, according to your taste.
+Make sure LC_MESSAGES is set, so you can interact with linux in your language.
+
+Files can be sorted by datetime or by size.
+sort+a, sort+s, and sort+t sort ascending by alphabetical, size, and time respectively.
+sort-a, sort-s, and sort-t sort descending.
+sort-t can be useful, with the newest files at the top.
+Remember to type rf, to apply the sort order to the files in your current buffer.
+
+Some of the ed commands have analogs in directory mode, and some do not.
+The m command does not work; you can't move a line to another place in the buffer.
+Lines are in the sorted order that you specify, and cannot be moved about.
+Nor can you use the t command to copy a line.
+Even if it copied the file, it would have to have a different filename, so would not be two copies of the same line.
+d however, works just fine.
+It deletes the line, and the file.
+Since there are effects outside of edbrowse, there is no undo command, so be careful.
+,d is a powerful weapon, wiping out your entire directory.
+There is a fallback however.
+Edbrowse treats directories as readonly, dr, writable, dw, or write/delete, dx.
+If you have entered dx, at the keyboard or in your init function, then delete means delete. The file is gone.
+dw is a bit safer; a deleted file is moved to your trash, in $HOME/.trash.
+Many operating systems implement something like this.
+Thus an accidental delete can be recovered.
+However, a delete does not free up any disk space.
+If you want to make room on your disk, you need to hard delete the files, in dx mode, or delete them and then go over and empty the trash.
+
+These are important operations, so edbrowse prints its activities along the way,  at any debug level above 0.
+Suppose you want to get rid of your object files.
+g/\.o$/d does the trick.
+
+    foo.o ↓
+    bar.o ↓
+    bas.o ↓
+
+The down arrow icon indicates the file is gone.
+You will see this when in dx mode.
+In dw mode, the file is moved over to the trash, indicated by a right arrow pushing the file into a waste basket.
+The output might look like this.
+
+    foo.o → 🗑
+    bar.o → 🗑
+    bas.o → 🗑
+
+If the file in question is a directory, edbrowse deletes the entire directory tree, or moves it to the trash.
+If the trash is on another filesystem, edbrowse will copy and then delete, thus implementing a move.
+The output looks the same as if it were a regular file.
+Special files are simply deleted; there isn't much point in moving them to the trash.
+
+The m and t commands, move and copy, do have meaning, but it's not what you might expect.
+They move or copy files to other directories.
+From the command line, edbrowse dir1 dir2,
+so that you have two directories available.
+Find foobar in the first directory, and type .m2.
+This moves foobar to the second directory.
+
+    foobar → dir2
+
+You could move all the object files to dir2 by g/\.o$/ .m2
+
+With this in mind, t does what you expect.
+The file is copied, using the same filename.
+
+    foobar ≡ dir2
+
+The equivalence icon is not an arrow, not a move, but rather a copy indicator.
+Whether you move the file or copy it, edbrowse adds the line foobar to the buffer in session 2, but it is at the end, not in position.
+Type rf to make foobar appear where it should in the listing, relative to your sort order.
+
+The s command performs a substitution as usual, and in so doing, renames the file.
+Because this has effects outside of edbrowse, there is no undo command.
+s/.*/snork/ renames the file, whatever it was, to snork.
+If the files are under your control, and you don't want to deal with the confusion of upper and lower case letters, type ,lc to make every filename lower case.
+This is a powerful tool.
+There is a caveat however, on certain operating systems.
+edbrowse will not let you rename a file onto another file that exists.
+s/foo/bar/ will fail if the file bar exists.
+vfat filesystems, and descendants thereof, are case insensitive.
+foo will access the file that is called FOO, and appears as FOO in your directory listing.
+So s/foo/FOO/ looks like it is renaming a file onto a file that exists, and produces an error.
+I don't have a good workaround for this, but edbrowse is rarely used on a case insensitive filesystem, so I'm not too worried about it.
+
+The s command does not print any special message as it renames the file.
+You can always leave off the third slash, and edbrowse prints the new filename, consistent with the ed command.
+In general, follow the substitute with p, just as you would in ed, to see the updated filenames.
+,s/xyz/abc/p
+
+There are some macros that help pass a file to a shell command.
+If not adjacent to letters, '. is replaced with the filename.
+Remember to quote it if the filename contains spaces, or characters significant to the shell.
+You might spellcheck the file like this.
+
+    !spellcheck "'."
+
+Another macro is '_ which stands for the directory you are in.
+Perhaps edbrowse has descended down through several directories, but a shell command still executes at the location of edbrowse when it was launched.
+So you might need a command like this.
+
+    !spellcheck "'_/'."
+
+It is dangerous to mix the cd command with the directory scans.
+From the command line, edbrowse dir1, and then go to a file homework.txt.
+The file is now dir1/homework.txt.
+You might think you are doing yourself a favor by typing cd dir1, thus moving the edbrowse executable into dir1, but that only muddies the waters.
+Type w, to save your homework, and edbrowse writes to dir1/homework.txt.
+However, it is already in dir1, and there is no way to write to dir1/dir1/homework.txt, so it fails.
+If you don't notice the error message, and quit edbrowse, you have lost all your work.
+It is best to leave edbrowse where it is, so that all the filenames are correct relative to the edbrowse launch point.
+Use '_ and '. in combination if you need to pass a file to a shell command.
+

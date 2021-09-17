@@ -19,6 +19,8 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [SMS Messaging (AKA Texting) with Edbrowse](Texting.md)
 
+* [Edbrowse as a File Manager](Files.md)
+
 * [Playing music locally or from the Internet](Music.md)
 
 * [Accessing youtube videos with Edbrowse](Youtube.md)
