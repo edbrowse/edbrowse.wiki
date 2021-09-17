@@ -189,3 +189,13 @@ If you don't notice the error message, and quit edbrowse, you have lost all your
 It is best to leave edbrowse where it is, so that all the filenames are correct relative to the edbrowse launch point.
 Use '_ and '. in combination if you need to pass a file to a shell command.
 
+w dir1listing writes the buffer to the file dir1listing as expected, including any attributes you may have on display.
+w5 writes the listing, as text, to session 5.
+Switch to session 5 with e5, and work with the directory listing as a text file.
+Lines are no longer connected to actual files on your computer.
+You can delete lines without fear, or move them about.
+You can look for the directories with g/\/$/ p.
+The et command does not work in directory mode; if you want a listing as pure text you have to write it to another session.
+
+In an empty buffer, r dir1 reads in dir1 and puts you in directory mode.
+If there is anything at all in the buffer, even a single byte, r dir1 reads the listing in, with attributes, but keeps it as text, since the original buffer was text.
