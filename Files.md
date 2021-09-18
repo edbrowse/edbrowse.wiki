@@ -197,5 +197,8 @@ You can delete lines without fear, or move them about.
 You can look for the directories with g/\/$/ p.
 The et command does not work in directory mode; if you want a listing as pure text you have to write it to another session.
 
+You can write some of the listing to a file, or another edbrowse session, in the usual way.
+27,$w dir1listing
+
 In an empty buffer, r dir1 reads in dir1 and puts you in directory mode.
 If there is anything at all in the buffer, even a single byte, r dir1 reads the listing in, with attributes, but keeps it as text, since the original buffer was text.
