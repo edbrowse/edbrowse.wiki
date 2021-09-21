@@ -33,6 +33,8 @@ Warning: react is a complex js framework used by some websites, and it redefines
 You can use Object.keys instead, but it's longer to type and isn't quite as powerful.
 The alias $ok will work, and is just one keystroke longer than ok.
 
+natok is a native version of ok, and it gives all the properties under an object.
+
 Finding nodes buried somewhere in the tree can be challenging, but querySelectorAll() can help.
 This isn't a debugging tool, it is standard in all browsers, but it can be helpful.
 
@@ -72,7 +74,10 @@ cssSource is an array of objects, similar to \$ss, but each object describes a c
 src holds the url of the css file, and data holds the actual data.
 The url is typically the href attribute in the &lt;link&gt; tag, and the data is the contents of that web page.
 
-    &lt;link href="https://something.com/foobar.min.css"  rel="stylesheet" type="text/css"&gt;
+    <link href="https://something.com/foobar.min.css"  rel="stylesheet" type="text/css">
+
+\$pjobs is an array that holds the Promise jobs, at level 3 or above.
+Thus you can see what functions were executed by Promise.
 
 As you browse and unbrowse, and fill out forms, and push buttons, and move in and out of jdb, there are debug flags beyond the numeric debug level.
 These are toggle flags.
@@ -96,6 +101,7 @@ There can be thousands of selectors and rules; the results are stored in /tmp/cs
 
 dberr shows you all the errors, even those caught in a try catch block.
 Many of these errors are ok, as far as the website is concerned, that's why they are in try blocks; so turning this on can be more distracting than helpful.
+Note - this doesn't work as of our switch to quick js.
 
 timers disables javascript timers, and you often want to do this so that things are frozen while you debug.
 
@@ -112,7 +118,7 @@ This directory is empty.
     db3
     b https://www.nasa.gov
 
-3. Verify you have about 180 lines, you got real stuff. Try to ignore the errors for now.
+3. Verify you have about 100 lines, you got real stuff. Try to ignore the errors for now.
 
 4. jump into jdb and run snapshot().
 This is a special function that creates a local copy of the website as best it can.
@@ -124,7 +130,7 @@ into the current html file just after the &lt;head&gt; tag.
 You may need to cut the first few tags apart if they are all on one line, so you can place the Base tag just after the Head tag and before other tags.
 The from file will look like this.
 
-    &lt;base href="https://www.nasa.gov/"&gt;
+    <base href="https://www.nasa.gov/">
 
 This sets the base tag so the local website looks like it came from the server at nasa.gov.
 Finally, save this to a local file called base, and then quit.
@@ -136,7 +142,7 @@ There are lots of new files.
 db3 to see what is happening, and b to browse.
 Almost all of the javascript files, and certainly the ones we care about, are fetched locally from your directory.
 Also the css files.
-You should get the same errors, and the same 180 lines of stuff.
+You should get the same errors, and the same 100 lines of stuff.
 
 8. You can change the js files, add alert statements, breakpoints, etc, and browse and change and browse again, and otherwise debug.
 
