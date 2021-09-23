@@ -100,7 +100,7 @@ Since there are effects outside of edbrowse, there is no undo command, so be car
 There is a fallback however.
 Edbrowse treats directories as readonly, dr, writable, dw, or write/delete, dx.
 If you have entered dx, at the keyboard or in your init function, then delete means delete. The file is gone.
-dw is a bit safer; a deleted file is moved to your trash, in $HOME/.trash.
+dw is a bit safer; a deleted file is moved to your trash, in $HOME/.Trash.
 Many operating systems implement something like this.
 Thus an accidental delete can be recovered.
 However, a delete does not free up any disk space.
