@@ -202,3 +202,90 @@ You can write some of the listing to a file, or another edbrowse session, in the
 
 In an empty buffer, r dir1 reads in dir1 and puts you in directory mode.
 If there is anything at all in the buffer, even a single byte, r dir1 reads the listing in, with attributes, but keeps it as text, since the original buffer was text.
+
+## Function to move to the parent directory of the current directory
+
+If you used the `g` command to open the current directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current directory in some other way, you can move to the parent directory with the `g` command on the special `..` file. This special file is hidden if you are hiding hidden files. You can use the following function to move to the parent directory using this method.
+
+    #Move to parent directory
+    #usage: <up
+    function+up {
+    db0
+    lsX
+    if(*) {
+    hf+
+    rf
+    /^\.\.$/g
+    hf-
+    rf
+    }
+    db1
+    }
+
+## Add a file to the current directory
+
+If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function attempts to navigate to the new file, but this attempt fails if the new file is in a subdirectory or if you have unsaved changes.
+
+    #Add a file to the current directory or to the directory containing the current file
+    #usage: <a [file name]
+    function+a {
+    db0
+    lsX
+    if(*) {
+    !mkdir -p "$(dirname "'_/~0")"
+    !touch "'_/~0"
+    rf
+    /^~0$/g
+    if(?) {
+    !echo Cannot find the new file in this directory. Please check for it in a subdirectory.
+    }
+    } else {
+    !mkdir -p "$(dirname "$(dirname "'_")/~0")"
+    !touch "$(dirname "'_")/~0"
+    ^
+    if(*) {
+    rf
+    /^~0$/g
+    if(?) {
+    !echo Cannot find the new file in this directory. Please check for it in a subdirectory.
+    }
+    }
+    }
+    db1
+    f
+    }
+
+## Copy the current file
+
+This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function attempts to navigate to the new file, but this attempt fails if the new file is in a subdirectory or if you have unsaved changes.
+
+If you associate "t" with copying and "c" with changing, you might want to rename the function to "t".
+
+    #Copy the current file
+    #usage: <c [relative file name of file to copy to]
+    function+c {
+    db0
+    lsX
+    if(*) {
+    !mkdir -p "$(dirname "'_/~0")"
+    !cp -r "'_/'." "'_/~0"
+    rf
+    /^~0$/g
+    if(?) {
+    !echo Cannot find the copy in this directory. Please check for it in a subdirectory.
+    }
+    } else {
+    !mkdir -p "$(dirname "$(dirname "'_")/~0")"
+    !cp "'_" "$(dirname "'_")/~0"
+    ^
+    if(*) {
+    rf
+    /^~0$/g
+    if(?) {
+    !echo Cannot find the copy in this directory. Please check for it in a subdirectory.
+    }
+    }
+    }
+    db1
+    f
+    }
