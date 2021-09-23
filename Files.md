@@ -222,7 +222,7 @@ If you used the `g` command to open the current directory from its parent direct
     db1
     }
 
-## Add a file to the current directory
+## Function to add a file to the current directory
 
 If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function attempts to navigate to the new file, but this attempt fails if the new file is in a subdirectory or if you have unsaved changes.
 
@@ -255,7 +255,7 @@ If you are editing a directory, you can use this function to add a file to the c
     f
     }
 
-## Copy the current file
+## Function to copy the current file
 
 This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function attempts to navigate to the new file, but this attempt fails if the new file is in a subdirectory or if you have unsaved changes.
 
