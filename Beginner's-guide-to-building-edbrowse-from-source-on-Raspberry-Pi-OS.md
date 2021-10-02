@@ -18,7 +18,7 @@ Install the git version control system:
 
 Install packages that edbrowse uses:
 
-`$ sudo apt install libpcre3-dev -y`
+`$ sudo apt install libpcre2-dev -y`
 
 `$ sudo apt install libcurl4-gnutls-dev -y`
 
@@ -36,7 +36,7 @@ Install the packages that we need to build tidy-html5:
 
 Create a copy of the files in the tidy-html5 repository:
 
-`$ git clone git://github.com/htacg/tidy-html5`
+`$ git clone https://github.com/htacg/tidy-html5`
 
 Change to the tidy-html5/build/cmake subdirectory:
 
