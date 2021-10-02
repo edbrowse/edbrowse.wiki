@@ -1,44 +1,29 @@
-# Welcome
+# Searching Wikipedia
 
-Welcome to the edbrowse wiki!
-This is a place where everyone is welcome to share documentation related
-to edbrowse, the command-line editor browser.
+This function makes it easier to search Wikipedia. If the search terms match a page title, that page opens. If the search terms do not match a page title, the funcion moves to the first search result and stops. To move to the next search result, you can use the `/` command.
 
-#  Philosophy of edbrowse
-
-[The command line philosophy](philosophy.html), why I wrote edbrowse in the first place. Also available [in French](philosophy_fr.html).
-
-# Tips for Performing Common Tasks
-
-This section is a knowledge base, providing links to articles describing
-how to perform various tasks from an edbrowse-centric environment.
-
-* [Reading markdown files, like the ones in this wiki](Markdown.md), also pdf files
-
-* [List the functions in your config file](Listf.md)
-
-* [SMS Messaging (AKA Texting) with Edbrowse](Texting.md)
-
-* [Edbrowse as a File Manager](Files.md)
-
-* [Playing music locally or from the Internet](Music.md)
-
-* [Accessing youtube videos with Edbrowse](Youtube.md)
-
-* [Accessing twitter.com](Twitter.md)
-
-* [Accessing facebook.com](Facebook.md)
-
-* [Imap Client, gmail in particular](Imap-gmail.md)
-
-* [Sending email through edbrowse](Sendmail.md)
-
-* [Dictionary Lookup](Dictionary.md)
-
-* [Traversing the directories and files in a zip archive](Zip.md)
-
-* [Debugging complicated javascript issues](Nasa.md)
-
-* [Beginner's guide to building edbrowse from source on 32-bit Ubuntu Mate 18.04](Beginner's-guide-to-building-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04)
-
-* [Beginner's guide to building edbrowse from source on Raspberry Pi OS](Beginner's-guide-to-building-edbrowse-from-source-on-Raspberry-Pi-OS)
+#Search wikipedia.
+#usage: <wp [article name or search terms]
+function+wp {
+db0
+b https://en.wikipedia.org/wiki/~0
+#Use X at the end of the next line if you want to suppress this output.
+/does not have an article with this exact name/
+if(*) {
+/Search/ g
+#Use X at the end of the next line if you want to suppress this output.
+/results/
+/already covered/X
+if(*) {
+/* {/
+} else {
+/results/
+}
+} else {
+#Use X at the end of the next line if you want to suppress this output.
+/h1/
+/Wikipedia/X
+/^[^{}]*[^}.]$/
+}
+db1
+}
