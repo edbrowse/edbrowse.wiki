@@ -39,7 +39,7 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Debugging complicated javascript issues](Nasa.md)
 
-* [Searching with DuckDuckGo](searching_with_duckduckgo)
+* [Searching with DuckDuckGo](searching-with-duckduckgo)
 
 * [Beginner's guide to building edbrowse from source on 32-bit Ubuntu Mate 18.04](Beginner's-guide-to-building-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04)
 
