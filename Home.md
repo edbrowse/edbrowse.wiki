@@ -39,11 +39,11 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Debugging complicated javascript issues](Nasa.md)
 
-* [Searching with DuckDuckGo](searching-with-duckduckgo)
+* [Search with DuckDuckGo](search-with-duckduckgo)
 
 * [Search Wikipedia](Search-Wikipedia)
 
-* [Searching Wiktionary](Searching-Wiktionary)
+* [Search Wiktionary](Search-Wiktionary)
 
 * [Write the current URL to a buffer or file](Write-the-current-URL-to-a-buffer-or-file)
 
