@@ -1,5 +1,3 @@
-# Beginner's guide to building edbrowse from source on Raspberry Pi OS
-
 Commands to type at the terminal begin "$ ". Do not type "$ ". This is only here to help distinguish between commands and comments.
 
 ## Install packages
