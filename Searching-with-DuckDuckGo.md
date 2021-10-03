@@ -5,6 +5,7 @@ This function makes it easier to search with DuckDuckGo. The function moves to t
         function:ddg {
         db0
         b https://www.duckduckgo.com/
+    sw+
         /<>/ i1=~0
         i2*
         g/h2 Ad/X
