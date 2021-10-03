@@ -5,6 +5,7 @@ This function makes it easier to search Wikipedia. If the search terms match a p
     function+wp {
     db0
     b https://en.wikipedia.org/wiki/~0
+    sw+
     #Use X at the end of the next line if you want to suppress this output.
     /does not have an article with this exact name/
     if(*) {
