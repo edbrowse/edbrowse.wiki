@@ -1,5 +1,3 @@
-# Beginner's guide to building edbrowse from source on 32-bit Ubuntu Mate 18.04
-
 Commands to type at the terminal begin "$ ". Do not type "$ ". This is only here to help distinguish between commands and comments.
 
 ## Install packages
