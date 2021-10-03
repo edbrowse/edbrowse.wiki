@@ -41,6 +41,18 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Searching with DuckDuckGo](searching-with-duckduckgo)
 
+* [Search Wikipedia](Search-Wikipedia)
+
+* [Searching Wiktionary](Searching-Wiktionary)
+
+* [Write the current URL to a buffer or file](Write-the-current-URL-to-a-buffer-or-file)
+
+* [Write the current line to another buffer](Write-the-current-line-to-another-buffer)
+
+* [Send the same email message to each recipient on a list](Send-the-same-email-message-to-each-recipient-on-a-list)
+
+* [Enclose the current line with tags](Enclose-the-current-line-with-tags)
+
 * [Beginner's guide to building edbrowse from source on 32-bit Ubuntu Mate 18.04](Beginner's-guide-to-building-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04)
 
 * [Beginner's guide to building edbrowse from source on Raspberry Pi OS](Beginner's-guide-to-building-edbrowse-from-source-on-Raspberry-Pi-OS)
