@@ -1,5 +1,3 @@
-# Searching Wikipedia
-
 This function makes it easier to search Wikipedia. If the search terms match a page title, that page opens. If the search terms do not match a page title, the funcion moves to the first search result and stops. To move to the next search result, you can use the `/` command.
 
     #Search wikipedia.
