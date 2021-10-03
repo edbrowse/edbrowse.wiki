@@ -49,7 +49,7 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Write the current line to another buffer](Write-the-current-line-to-another-buffer)
 
-* [Send the same email message to each recipient on a list](Send-the-same-email-message-to-each-recipient-on-a-list)
+* [Send the same email message to each recipient in a list](Send-the-same-email-message-to-each-recipient-in-a-list)
 
 * [Enclose the current line with tags](Enclose-the-current-line-with-tags)
 
