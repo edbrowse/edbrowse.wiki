@@ -10,15 +10,15 @@ Suppose that:
 
 1. Buffer 1 contains the message:
 
-      Subject: News update
-      Not much has happened, but they say that no news is good news.
-      Perhaps the next update will be more interesting.
+  > Subject: News update
+  > Not much has happened, but they say that no news is good news.
+  > Perhaps the next update will be more interesting.
 
 2. Buffer 2 contains the address list:
 
-      info@example.com
-      info@example.net
-      info@example.org
+  > info@example.com
+  > info@example.net
+  > info@example.org
 
 3. Buffer 3 is empty.
 
