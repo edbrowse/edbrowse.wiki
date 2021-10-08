@@ -224,7 +224,7 @@ If you used the `g` command to open the current directory from its parent direct
 
 ## Function to add a file to the current directory
 
-If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function attempts to navigate to the new file, but this attempt fails if the new file is in a subdirectory or if you have unsaved changes.
+If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function attempts to navigate to the new file, but this attempt fails if the new file is in another directory or if you have unsaved changes.
 
     #Add a file to the current directory or to the directory containing the current file
     #usage: <a [file name]
@@ -257,7 +257,7 @@ If you are editing a directory, you can use this function to add a file to the c
 
 ## Function to copy the current file
 
-This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function attempts to navigate to the new file, but this attempt fails if the new file is in a subdirectory or if you have unsaved changes.
+This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function attempts to navigate to the new file, but this attempt fails if the new file is in another directory or if you have unsaved changes.
 
 If you associate "t" with copying and "c" with changing, you might want to rename the function to "t".
 
