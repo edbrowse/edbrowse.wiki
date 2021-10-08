@@ -237,7 +237,7 @@ If you are editing a directory, you can use this function to add a file to the c
     rf
     /^~0$/g
     if(?) {
-    !echo Cannot find the new file in this directory. Please check for it in a subdirectory.
+    !echo Cannot find the new file in this directory. Please check for it in another directory.
     }
     } else {
     !mkdir -p "$(dirname "$(dirname "'_")/~0")"
@@ -247,7 +247,7 @@ If you are editing a directory, you can use this function to add a file to the c
     rf
     /^~0$/g
     if(?) {
-    !echo Cannot find the new file in this directory. Please check for it in a subdirectory.
+    !echo Cannot find the new file in this directory. Please check for it in another directory.
     }
     }
     }
@@ -272,7 +272,7 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     rf
     /^~0$/g
     if(?) {
-    !echo Cannot find the copy in this directory. Please check for it in a subdirectory.
+    !echo Cannot find the copy in this directory. Please check for it in another directory.
     }
     } else {
     !mkdir -p "$(dirname "$(dirname "'_")/~0")"
@@ -282,7 +282,7 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     rf
     /^~0$/g
     if(?) {
-    !echo Cannot find the copy in this directory. Please check for it in a subdirectory.
+    !echo Cannot find the copy in this directory. Please check for it in another directory.
     }
     }
     }
