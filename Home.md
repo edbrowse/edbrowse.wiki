@@ -47,7 +47,9 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Write the current URL to a buffer or file](Write-the-current-URL-to-a-buffer-or-file)
 
-* [Write the current line to another buffer](Write-the-current-line-to-another-buffer)
+* [Read from another buffer](Read-from-another-buffer)
+
+* [Write to another buffer](Write-to-another-buffer)
 
 * [Send the same email message to each recipient in a list](Send-the-same-email-message-to-each-recipient-in-a-list)
 
