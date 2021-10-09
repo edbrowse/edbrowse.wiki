@@ -1,4 +1,4 @@
-This simple function writes an address range to another buffer.
+This simple function writes the lines in an address range to another buffer.
 
     #Write to another buffer.
     #usage <w <source address range> <destination buffer number> <destination address>
