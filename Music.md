@@ -58,7 +58,7 @@ if this is in your .ebrc file.
     }
 
 When edbrowse encounters a url that ends in .mp3, or has an http content type of mp3,
-it will simply play the audio passage, just like any other browser with plugin.
+it will play the audio passage, just like any other browser with plugin.
 Of course, not all audio is in mp3.
 Here is another plugin descriptor that handles wav, ogg, etc.
 Edbrowse will play these files locally via the pb command,
@@ -167,4 +167,20 @@ alias playhits='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls
 ```
 alias playxmas='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls?station=181-xmix&style=mp3&description=Christmas%20Mix&jwp=1"'
 ```
+
+There is a slick way to access all of your music, even if it is stored in many directories.
+
+   find YourMusicDirectory/ | sort > songlist
+    edbrowse songlist
+
+You now have in your buffer a sorted list of all your songs.
+Search for the one you want, by artist or title, then type g to play it.
+This isn't directory mode, but edbrowse will go to a file, or play a file,
+if that line contains the filename relative to your current directory.
+This is similar to a line that contains a url, g will take you to that web page.
+But remember, this is not directory mode.
+It's just a file.
+Deleting a line will not delete the file, and changing a line will not rename the file.
+So in some sense it is safer than directory mode.
+
 
