@@ -13,24 +13,20 @@ This simple function writes the URL (or file name) of the current buffer (or the
     ,s///
     ,s/'>$//
     #Replace a character entity reference.
-    g/^\(\(ht\|f\)\)tps?:\/\//s/&amp;/\&/g
+    g/^[a-z]+:\/\//s/&amp;/\&/g
     #Percent encode some reserved characters.
-    g/^\(\(ht\|f\)\)tps?:\/\//s/%\(?![0-9A-Fa-f]{2}\)//g
-    g/^\(\(ht\|f\)\)tps?:\/\//s/!/%21/g
-    g/^\(\(ht\|f\)\)tps?:\/\//s/\$/%24/g
-    g/^\(\(ht\|f\)\)tps?:\/\//s/'/%27/g
-    g/^\(\(ht\|f\)\)tps?:\/\//s/(/%28/g
-    g/^\(\(ht\|f\)\)tps?:\/\//s/)/%29/g
-    g/^\(\(ht\|f\)\)tps?:\/\//s/*/%2A/g
-    g/^\(\(ht\|f\)\)tps?:\/\//s/;/%3B/g
+    g/^[a-z]+:\/\//s/%\(?![0-9A-Fa-f]{2}\)//g
+    g/^[a-z]+:\/\//s/!/%21/g
+    g/^[a-z]+:\/\//s/\$/%24/g
+    g/^[a-z]+:\/\//s/'/%27/g
+    g/^[a-z]+:\/\//s/(/%28/g
+    g/^[a-z]+:\/\//s/)/%29/g
+    g/^[a-z]+:\/\//s/*/%2A/g
+    g/^[a-z]+:\/\//s/;/%3B/g
     e~1
     if(*) {
     eret
-    w999
-    e~1
-    r999
-    q999
-    eret
+    w~1@.
     } else {
     w+ ~0
     }
