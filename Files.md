@@ -149,14 +149,19 @@ Whether you move the file or copy it, edbrowse adds the line foobar to the buffe
 Type rf to make foobar appear where it should in the listing, relative to your sort order.
 
 The s command performs a substitution as usual, and in so doing, renames the file.
-Because this has effects outside of edbrowse, there is no undo command.
 s/.*/snork/ renames the file, whatever it was, to snork.
+This is the only time, in directory mode, that you can use the u (undo) command.
+If you substitute one line, not under g//,
+the u command puts it back.
+It resurrects the old text, and renames the file as it was.
+
 If the files are under your control, and you don't want to deal with the confusion of upper and lower case letters, type ,lc to make every filename lower case.
 This is a powerful tool.
-There is a caveat however, on certain operating systems.
+There is a caveat on certain operating systems.
 edbrowse will not let you rename a file onto another file that exists.
 s/foo/bar/ will fail if the file bar exists.
 vfat filesystems, and descendants thereof, are case insensitive.
+When converting to lower case,
 foo will access the file that is called FOO, and appears as FOO in your directory listing.
 So s/foo/FOO/ looks like it is renaming a file onto a file that exists, and produces an error.
 I don't have a good workaround for this, but edbrowse is rarely used on a case insensitive filesystem, so I'm not too worried about it.
@@ -167,7 +172,7 @@ In general, follow the substitute with p, just as you would in ed, to see the up
 ,s/xyz/abc/p
 
 There are some macros that help pass a file to a shell command.
-If not adjacent to letters, '. is replaced with the filename.
+If not adjacent to letters on either side, '. is replaced with the filename.
 Remember to quote it if the filename contains spaces, or characters significant to the shell.
 You might spellcheck the file like this.
 
