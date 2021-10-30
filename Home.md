@@ -51,6 +51,8 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Enclose the current line with tags](Enclose-the-current-line-with-tags)
 
-* [Beginner's guide to building edbrowse from source on 32-bit Ubuntu Mate 18.04](Beginner's-guide-to-building-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04)
+* [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04)
 
-* [Beginner's guide to building edbrowse from source on Raspberry Pi OS](Beginner's-guide-to-building-edbrowse-from-source-on-Raspberry-Pi-OS)
+* [Build edbrowse from source on Ubuntu 20.04](Build-edbrowse-from-source-on-Ubuntu-20.04)
+
+* [Build edbrowse from source on Raspberry Pi OS](Build-edbrowse-from-source-on-Raspberry-Pi-OS)
