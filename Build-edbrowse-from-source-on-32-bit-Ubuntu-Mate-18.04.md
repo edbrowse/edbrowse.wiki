@@ -16,7 +16,9 @@ Install the git version control system:
 
 Install packages that edbrowse uses:
 
-`$ sudo apt install curl -y`
+`$ sudo apt install pkg-config -y`
+
+`$ sudo apt install libcurl4-openssl-dev -y`
 
 `$ sudo apt install libpcre2-dev -y`
 
