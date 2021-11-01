@@ -16,6 +16,8 @@ Install the git version control system:
 
 Install packages that edbrowse uses:
 
+`$ sudo apt install pkg-config-x86-64-linux-gnux32 -y`
+
 `$ sudo apt install libcurl4-openssl-dev -y`
 
 `$ sudo apt install libpcre2-dev -y`
@@ -23,8 +25,6 @@ Install packages that edbrowse uses:
 `$ sudo apt install libreadline-dev -y`
 
 `$ sudo apt install unixodbc-dev -y`
-
-`$ sudo apt install pkg-config-x86-64-linux-gnux32 -y`
 
 Install the packages that we need to build tidy-html5:
 
