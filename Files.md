@@ -208,9 +208,9 @@ You can write some of the listing to a file, or another edbrowse session, in the
 In an empty buffer, r dir1 reads in dir1 and puts you in directory mode.
 If there is anything at all in the buffer, even a single byte, r dir1 reads the listing in, with attributes, but keeps it as text, since the original buffer was text.
 
-## Function to move to the parent directory of the current directory
+## Function to move to the parent directory
 
-If you used the `g` command to open the current directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current directory in some other way, you can move to the parent directory with the `g` command on the special `..` file. This special file is hidden if you are hiding hidden files. You can use the following function to move to the parent directory using this method.
+If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current file or directory in some other way, you can move to the parent directory with the `g` command on the name of the parent directory (if you are in a file) or on the  `special `..`` file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
 
     #Move to parent directory
     #usage: <up
@@ -223,6 +223,10 @@ If you used the `g` command to open the current directory from its parent direct
     /^\.\.$/g
     hf-
     rf
+    } else {
+    r !dirname "'_"
+    bw
+    g
     }
     db1
     }
