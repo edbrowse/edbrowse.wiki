@@ -21,6 +21,8 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Edbrowse as a File Manager](Files.md)
 
+* [Library of common emojis](Emojis.txt)
+
 * [Playing music locally or from the Internet](Music.md)
 
 * [Accessing youtube videos with Edbrowse](Youtube.md)
