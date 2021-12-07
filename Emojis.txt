@@ -4,91 +4,92 @@
 # include the accented letters that you might use here, n tilde, o umlaut, etc.
 accent {
 109 c Circumflex
-259 shwa
+259 schwa
 261 latin g
 2c8 vertline
 331 low macron
 }
 
-#  I need oleph (cardinality) and greek letters for my math stuff.
-#  You might keep these, just to talk about the delta variant of covid.
-hebrew {
-2135 oleph
-}
-
+#  I need Greek letters for my math stuff.
+#  You might keep these around, just to talk about variants of covid.
 greek {
 391 Alpha
 392 Beta
 393 Gamma
 394 Delta
 395 Epsilon
-396 Zaita
-397 Aita
-398 Thaita
+396 Zeta
+397 Eta
+398 Theta
 399 Iota
 39a Kappa
 39b Lambda
-39c Mew
-39d New
-39e Ksie
-39f Omikrohn
-3a0 Pie
-3a1 Row
+39c Mu
+39d Nu
+39e Xi
+39f Omicron
+3a0 Pi
+3a1 Rho
 3a3 Sigma
-3a4 Toue
+3a4 Tau
 3a5 Upsilon
-3a6 Fie
-3a7 Kie
-3a8 Psie
+3a6 Phi
+3a7 Chi
+3a8 Psi
 3a9 Omega
 3b1 alpha
 3b2 beta
 3b3 gamma
 3b4 delta
 3b5 epsilon
-3b6 zaita
-3b7 aita
-3b8 thaita
+3b6 zeta
+3b7 eta
+3b8 theta
 3b9 iota
 3ba kappa
 3bb lambda
-3bc mew
-3bd new
-3be ksie
-3bf omikron
-3c0 pie
-3c1 row
-3c2 sigma f
+3bc mu
+3bd nu
+3be xi
+3bf omicron
+3c0 pi
+3c1 rho
+3c2 final sigma
 3c3 sigma
-3c4 toue
+3c4 tau
 3c5 upsilon
-3c6 fie
-3c7 kie
-3c8 psie
+3c6 phi
+3c7 chi
+3c8 psi
 3c9 omega
 }
 
-#  common nonascii punctuations
+#  common non-ASCII punctuations
 punct {
-2019 apostrophe
-201c open quote
-201d close quote
+2018 open single quote
+2019 close single quote
+201c open double quote
+201d close double quote
+2022 bullet
 2026 ellipsis
 2032 prime
+2033 double prime
+2034 triple prime
 203c bang bang
-203d quess bang
-2714 checkmark
-2705 white checkmark
-2122 trademark
+203d interrobang
+2705 white heavy check mark
+2713 check mark
+2714 heavy check mark
+2122 trade mark
 }
 
 shape {
-26aa white circle
-1f534 red circle
-1f535 blue circle
-1f536 orange diamond
-1f539 blue diamond
-1f546 white cross
+26aa medium white circle
+1f534 large red circle
+1f535 large blue circle
+1f536 large orange diamond
+1f539 small blue diamond
+1f546 white latin cross
 }
 
 money {
@@ -96,50 +97,53 @@ a2 cents
 a3 pounds
 a5 yen
 20ac euro
-1f4b0 money bag
-1f4b2 heavy doller sign
-1f4b8 money with wings
 1f3e6 bank
+1f4b0 money bag
+1f4b2 heavy dollar sign
+1f4b8 money with wings
 }
 
-arrows {
+arrow {
 2190 left
 2191 up
 2192 right
 2193 down
-21d4 leftright
-21d5 updown
+21d4 left right double
+21d5 up down double
 }
 
 math {
+d7 times
 2153 one third
 2154 two thirds
-2200 for every
-2203 exists
-2204 not exists
-220d such that
-2202 d
-2207 del
+2200 for all
+2201 complement
+2202 partial differential
+2203 there exists
+2204 there does not exist
 2205 empty set
+2207 del
 2208 member of
 2209 not a member of
-2282 proper subset of
-2283 proper superset of
-2284 not a subset of
-2286 subset of
-2287 superset of
+220d small contains as member
 2211 sum
-222b integral
 221a square root
 221e infinity
 2220 angle
-2229 intersect
+2229 intersection
 222a union
+222b integral
 2245 congruent to
 2260 not equal
 2261 equivalent
 2264 less equal
-2265 grater equal
+2265 greatr equal
+2282 proper subset of
+2283 proper superset of
+2284 not a subset of
+2285 not a superset of
+2286 subset of
+2287 superset of
 22c5 dot product
 }
 
@@ -279,12 +283,12 @@ animal {
 1f42b bactrian
 1f43b bear face
 1f43c panda face
-1f428 kowala
+1f428 koala
 1f43f chipmunk
 1f98a fox face
 1f98c deer
 1f98d gorilla
-1f98f rhinoceris
+1f98f rhinoceros
 1f992 giraffe face
 1f993 zebra face
 1f998 kangaroo
@@ -320,7 +324,7 @@ party {
 1f64c hands up celebration
 1f389 party popper
 1f388 balloon
-1f38a confettee ball
+1f38a confetti ball
 1f381 wrapped present
 1f382 birthday cake
 1f37b clinking beer mugs
@@ -339,9 +343,9 @@ clock {
 1f556 clock face 7 oclock
 1f557 clock face 8 oclock
 1f558 clock face 9 oclock
-1f559 clock face ten oclock
-1f55a clock face eleven oclock
-1f55b clock face twelve oclock
+1f559 clock face 10 oclock
+1f55a clock face 11 oclock
+1f55b clock face 12 oclock
 23f0 alarm clock
 }
 
@@ -407,7 +411,7 @@ face {
 1f62a sleepy
 1f634 sleeping
 1f927 sneezing
-1f62c grimis
+1f62c grimace
 1f62f hushed
 1f632 astonished
 1f633 flushed
@@ -425,7 +429,7 @@ face {
 1f92f shocked face with exploding head
 1f5e3 speaking head in silhouette
 #  faces with extra things on them
-1f607 hailo
+1f607 halo
 1f608 devil horns
 1f60e sunglasses
 1f920 cowboy hat
@@ -511,7 +515,7 @@ fruit {
 1f347 grapes
 1f348 melon
 1f349 watermelon
-1f34a tangereen
+1f34a tangerine
 1f34b lemon
 1f34c banana
 1f34d pineapple
@@ -531,7 +535,7 @@ food {
 1f355 pizza slice
 1f357 chicken leg
 1f356 meat on the bone
-1f32d hotdog
+1f32d hot dog
 1f32e taco
 1f32f burrito
 1f953 bacon
@@ -546,12 +550,12 @@ food {
 1f368 ice cream
 1f366 soft ice cream
 1f369 doughnut
-1f36a cooky
+1f36a cookie
 1f36b chocolate bar
 1f36c candy
 1f37f popcorn
 1f95c peanuts
-1f36d lollypop
+1f36d lollipop
 1f36f honey pot
 1f370 shortcake
 1f967 pie
@@ -587,13 +591,13 @@ plant {
 1f339 rose
 1f33a hibiscus
 1f33b sunflower
-1f33d ear of maise
+1f33d ear of maize
 1f33e ear of rice
 1f340 4 leaf clover
-1f341 mapleleaf
+1f341 maple leaf
 1f342 falling leaf
 1f343 fluttering leaf
-1f331 seed ling
+1f331 seedling
 1f330 chestnut
 1f332 evergreen
 1f333 leaf tree
@@ -616,7 +620,7 @@ sky {
 2605 black star
 2606 white star
 1f303 night with stars
-1f30c milkyway
+1f30c milky way
 1f308 rainbow
 2604 comet
 2601 cloud
@@ -639,7 +643,7 @@ av {
 1f3a4 microphone
 1f3a7 headphone
 1f508 speaker
-1f4e2 loud speaker
+1f4e2 loudspeaker
 1f50a speaker with sound waves
 1f4fb radio
 1f4fa television
@@ -650,6 +654,7 @@ av {
 
 sport {
 26be baseball
+1f3c8 american football
 1f3c8 football
 1f3c9 rugby
 1f3c0 basketball and hoop
@@ -697,7 +702,7 @@ trans {
 1f6ec airplane arriving
 1f680 rocket
 1f682 steam locomotive
-1f690 mini bus
+1f690 minibus
 1f691 ambulance
 1f692 fire engine
 1f693 police car
@@ -705,6 +710,7 @@ trans {
 1f698 automobile front
 26fd fuel pump
 1f699 rv
+1f699 recreational vehicle
 1f6a2 ship
 1f6f3 passenger ship
 1f6a4 speedboat
@@ -715,7 +721,7 @@ myth {
 1f409 dragon
 1f432 dragon face
 1f984 unicorn
-1f479 japanese ohgger
+1f479 japanese ogre
 1f47b ghost
 1f47c baby angel
 1f47d e t alien
@@ -754,7 +760,7 @@ misc {
 1f64a speak no evil
 1f6a8 police light
 1f6ac smoking
-1f6d1 stopsign
+1f6d1 stop sign
 26a0 warning
 26a1 high voltage
 1f923 roll on floor laughing
