@@ -1,8 +1,10 @@
 The `ldc` function sends a command to `dc` for each number on a line.
 
 Suppose that the current line is:
+
     1 2 3 4
 The command `<ldc 1 + 2 ^` changes the line to:
+
     4 9 16 25
 
     # Send each number on a line to dc
