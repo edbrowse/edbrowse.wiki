@@ -10,7 +10,7 @@ Suppose that the current line is:
 
 The command `<dc +*+` changes the line to:
 
-15
+    15
 
     # Send a command to dc
     # usage: <dc [commands]
