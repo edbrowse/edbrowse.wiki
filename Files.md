@@ -40,6 +40,7 @@ The g command on a file will run a plugin for that file, if one exists.
 For instance, if a file ends in .mp3, and you have set up a plugin for mp3 files, then music will start playing.
 If it is a pdf file, and you have set up a converter, then the converter runs, and you are viewing the pdf.
 This is usually what you want, but if not, you can disable plugins with the pg command.
+Or, as a one-time-only command, use g- to go to this file without plugins.
 
 Directories in a listing end with the slash character, to so indicate.
 This / is not part of their filename, it is an indicator to you that it is a directory.
