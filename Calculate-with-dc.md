@@ -113,6 +113,26 @@ The command `<mean 2k` changes the line to:
     <dc ~0 [+2z>b]sb[zSa2z>bLa/]sc1z>c
     }
 
+## Send commands to dc and calculate the precision-controlled product of the numbers on the stack
+
+If the current line contains a number, the `kproduct` function sends the line and the commands to `dc`, replacing the current line with the precision-controlled product of the `dc` stack.
+If the current line does not contain a number, the `kproduct` function sends the commands to `dc`, appending the precision-controlled product of the `dc` stack after the current line.
+
+Suppose that the current line is:
+
+    1.1 2.2 3.3 4.4
+
+The command `<kproduct 2k` changes the line to:
+
+    35.13
+
+    # After executing any dc commands, calculate the precision-controlled product of the numbers on the stack 
+    # usage: <kproduct [commands]
+    # Use a command like 3k to set the precision to 3.
+    function+kproduct {
+    <dc ~0 [*2z>a]sa2z>a
+    }
+
 ## Send commands to dc and calculate the product of the numbers on the stack
 
 If the current line contains a number, the `product` function sends the line and the commands to `dc`, replacing the current line with the product of the `dc` stack.
@@ -120,17 +140,16 @@ If the current line does not contain a number, the `product` function sends the 
 
 Suppose that the current line is:
 
-    1 2 3 4
+    1.1 2.2 3.3 4.4
 
 The command `<product` changes the line to:
 
-    24
+    35.1384
 
     # After executing any dc commands, calculate the product of the numbers on the stack 
     # usage: <product [commands]
-    # Use a command like 3k to set the precision to 3.
     function+product {
-    <dc ~0 [*2z>a]sa2z>a
+<dc ~0 [SadXlaX+kLa*2z>b]sb2z>b
     }
 
 ## Send commands to dc and calculate the maximum of the numbers on the stack
