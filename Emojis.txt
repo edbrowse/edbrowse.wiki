@@ -99,6 +99,7 @@ a5 yen
 20ac euro
 1f3e6 bank
 1f4b0 money bag
+1fa99 coin
 1f4b2 heavy dollar sign
 1f4b8 money with wings
 }
@@ -326,6 +327,7 @@ party {
 1f388 balloon
 1f38a confetti ball
 1f381 wrapped present
+2728 sparkles
 1f382 birthday cake
 1f37b clinking beer mugs
 1f942 clinking glasses
@@ -507,6 +509,7 @@ mail {
 1f4e9 arrow pointing down to envelope
 1f4e6 package
 1f4ea mailbox with lowered flag
+1f4eb mailbox with raised flag
 1f4ec open mailbox with raised flag
 1f4f0 newspaper
 }
@@ -683,6 +686,7 @@ xmas {
 2744 snowflake
 1f381 wrapped present
 1f31f glowing star
+2728 sparkles
 }
 
 wedding {
