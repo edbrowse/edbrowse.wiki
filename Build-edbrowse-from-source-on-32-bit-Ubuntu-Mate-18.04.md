@@ -34,11 +34,21 @@ Install the packages that we need to build tidy-html5:
 
 `$ sudo apt install xsltproc -y`
 
-## Build and install tidy-html5
+## Copy the source files for tidy-html5, quickjs, and edbrowse
 
 Create a copy of the files in the tidy-html5 repository:
 
 `$ git clone https://github.com/htacg/tidy-html5`
+
+Create a copy of the files in the quickjs repository:
+
+`$ git clone https://github.com/bellard/quickjs`
+
+Create a copy of the files in the edbrowse repository:
+
+`$ git clone https://github.com/CMB/edbrowse`
+
+## Build and install tidy-html5
 
 Change to the tidy-html5/build/cmake subdirectory:
 
@@ -60,11 +70,17 @@ Return to the parent directory:
 
 `$ cd ../../..`
 
+## Prepare quickjs to work with edbrowse
+
+Change to the edbrowse subdirectory:
+
+`$ cd edbrowse`
+
+Run a Bash script to change a quickjs source file:
+
+`$ tools/quickjobfixup`
+
 ## Build and install quickjs
-
-Create a copy of the files in the quickjs repository:
-
-`$ git clone https://github.com/bellard/quickjs`
 
 Change to the quickjs subdirectory:
 
@@ -83,10 +99,6 @@ Return to the parent directory:
 `$ cd ..`
 
 ## Build and install edbrowse
-
-Create a copy of the files in the edbrowse repository:
-
-`$ git clone https://github.com/CMB/edbrowse`
 
 Change to the edbrowse/src subdirectory:
 
