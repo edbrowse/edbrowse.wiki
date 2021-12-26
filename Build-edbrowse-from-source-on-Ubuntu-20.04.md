@@ -80,6 +80,10 @@ Run a Bash script to change a quickjs source file:
 
 `$ tools/quickjobfixup`
 
+Return to the parent directory:
+
+`$ cd ..`
+
 ## Build and install quickjs
 
 Change to the quickjs subdirectory:
