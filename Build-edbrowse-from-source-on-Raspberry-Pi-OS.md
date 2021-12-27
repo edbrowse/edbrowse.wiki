@@ -82,10 +82,6 @@ Return to the parent directory:
 
 ## Build and install quickjs
 
-Create a copy of the files in the quickjs repository:
-
-`$ git clone https://github.com/bellard/quickjs`
-
 Change to the quickjs subdirectory:
 
 `$ cd quickjs`
@@ -111,10 +107,6 @@ Return to the parent directory:
 `$ cd ..`
 
 ## Build and install edbrowse
-
-Create a copy of the files in the edbrowse repository:
-
-`$ git clone https://github.com/CMB/edbrowse`
 
 Change to the edbrowse/src subdirectory:
 
