@@ -72,6 +72,25 @@ The command `<ldc 1 + 2 ^` changes the line to:
     db1
     }
 
+## Send commands to dc and count the numbers on the stack
+
+If the current line contains a number, the `count` function sends the line and the commands to `dc`, replacing the current line with the count of the `dc` stack.
+If the current line does not contain a number, the `count` function sends the commands to `dc`, appending the count of the `dc` stack after the current line.
+
+Suppose that the current line is:
+
+    1 2 3 4
+
+The command `<count` changes the line to:
+
+    4
+
+# After executing any dc commands, count the numbers on the stack 
+# usage: <count [commands]
+function+count {
+<dc ~0 zSacLa
+}
+
 ## Send commands to dc and calculate the sum of the numbers on the stack
 
 If the current line contains a number, the `sum` function sends the line and the commands to `dc`, replacing the current line with the sum of the `dc` stack.
