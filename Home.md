@@ -53,6 +53,8 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Enclose the current line with tags](Enclose-the-current-line-with-tags)
 
+* [Add or remove a trailing newline](Add-or-remove-a-trailing-newline)
+
 * [Calculate with dc](Calculate-with-dc)
 
 * [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04)
