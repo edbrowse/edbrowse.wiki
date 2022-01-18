@@ -84,6 +84,8 @@ punct {
 }
 
 shape {
+25a0 black square
+25a1 white square
 26aa medium white circle
 1f534 large red circle
 1f535 large blue circle
@@ -102,6 +104,7 @@ a5 yen
 1fa99 coin
 1f4b2 heavy dollar sign
 1f4b8 money with wings
+1f911 money mouth
 }
 
 arrow {
@@ -304,6 +307,7 @@ animal {
 1f980 crab
 1f98e lizard
 1f996 t rex
+1f43e paw prints
 }
 
 music {
@@ -542,6 +546,7 @@ food {
 1f32e taco
 1f32f burrito
 1f953 bacon
+1f95a egg
 1f35a bowl of rice
 1f35b rice with curry
 1f35c steaming bowl
@@ -635,9 +640,10 @@ sky {
 }
 
 earth {
-1f30d globe europe
+1f30d globe europe africa
 1f30e globe americas
 1f30f globe asia australia
+1f310 globe with meridians
 1f5fa world map
 }
 
@@ -680,11 +686,13 @@ sport {
 
 xmas {
 1f384 christmas tree
+1f332 evergreen
 1f385 father christmas
 1f936 mother christmas
 2603 snowman
 2744 snowflake
 1f381 wrapped present
+2763 heart bang ornament
 1f31f glowing star
 2728 sparkles
 }
@@ -714,7 +722,7 @@ trans {
 1f698 automobile front
 26fd fuel pump
 1f699 rv
-1f699 recreational vehicle
+1f6b2 bicycle
 1f6a2 ship
 1f6f3 passenger ship
 1f6a4 speedboat
