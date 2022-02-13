@@ -40,11 +40,9 @@ Then, we can send the message to each recipient in the list with:
     }
     1w~1@0
     while(*) {
-    db1
     d
-    db0
     e~1
-    s/^/to: /
+    s/^/to: /f
     #Change the next line to send from a specific mail account.
     sm
     #Uncomment and edit the next line if you want to wait between sending messages, perhaps because your mail provider limits the number of messages that you can send during a period.
