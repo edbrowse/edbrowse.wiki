@@ -221,7 +221,7 @@ If you used the `g` command to open the current file or directory from its paren
     if(*) {
     hf+
     rf
-    /^\.\.$/g
+    /^\.\.$/f g
     hf-
     rf
     } else {
@@ -229,7 +229,6 @@ If you used the `g` command to open the current file or directory from its paren
     bw
     g
     }
-    db1
     }
 
 ## Function to add a file to the current directory
@@ -245,7 +244,7 @@ If you are editing a directory, you can use this function to add a file to the c
     !mkdir -p "$(dirname "'_/~0")"
     !touch "'_/~0"
     rf
-    /^~0$/g
+    /^~0$/f g
     if(?) {
     !echo Cannot find the new file in this directory. Please check for it in another directory.
     }
@@ -255,13 +254,12 @@ If you are editing a directory, you can use this function to add a file to the c
     ^
     if(*) {
     rf
-    /^~0$/g
+    /^~0$/f g
     if(?) {
     !echo Cannot find the new file in this directory. Please check for it in another directory.
     }
     }
     }
-    db1
     f
     }
 
@@ -280,7 +278,7 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     !mkdir -p "$(dirname "'_/~0")"
     !cp -r "'_/'." "'_/~0"
     rf
-    /^~0$/g
+    /^~0$/f g
     if(?) {
     !echo Cannot find the copy in this directory. Please check for it in another directory.
     }
@@ -290,12 +288,11 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     ^
     if(*) {
     rf
-    /^~0$/g
+    /^~0$/f g
     if(?) {
     !echo Cannot find the copy in this directory. Please check for it in another directory.
     }
     }
     }
-    db1
     f
     }
