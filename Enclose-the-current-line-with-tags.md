@@ -3,5 +3,5 @@ Pass this function an element name and, optionally, some attributes. The functio
     #Enclose the current line with tags.
     #usage: <tag element [attributes]
     function+tag {
-    s/.*/<~0>&<\/~1>/
+    s/.*/<~0>&<\/~1>/f
     }
