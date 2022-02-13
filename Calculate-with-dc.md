@@ -18,17 +18,16 @@ The command `<dc +*+` changes the line to:
     function:dc {
     db0
     # Check whether the current line contains a number.
-    s/\d/&/
+    s/\d/&/f
     if(*) {
     # Prepare negative numbers for dc.
-    s/^-\(\d+\(\.\d*\)?\)/_$1/
-    s/\(\s+\)-\(\d+\(\.\d*\)?\)/$1_$2/g
+    s/^-\(\d+\(\.\d*\)?\)/_$1/f
+    s/\(\s+\)-\(\d+\(\.\d*\)?\)/$1_$2/gf
     r !dc -e "'. ~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
     -d
     } else {
     r !dc -e "~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
     }
-    db1
     }
 
 ## Send each number on a line to `dc` separately
@@ -51,25 +50,24 @@ The command `<ldc 1 + 2 ^` changes the line to:
     function+ldc {
     db0
     # Check whether the current line contains a number.
-    s/\d/&/
+    s/\d/&/f
     if(*) {
     -ky
     if(*) {
-    s/-?\d+\(\.\d*\)?/\n&\n/g
+    s/-?\d+\(\.\d*\)?/\n&\n/gf
     kz
-    'y+,'zg/^-?\d+\(\.\d*\)?$/<dc ~0
+    'y+,'zg/^-?\d+\(\.\d*\)?$/f <dc ~0
     'y+,'zj
     } else {
-    s/-?\d+\(\.\d*\)?/\n&\n/g
+    s/-?\d+\(\.\d*\)?/\n&\n/gf
     kz
-    1,'zg/^-?\d+\(\.\d*\)?$/<dc ~0
+    1,'zg/^-?\d+\(\.\d*\)?$/f <dc ~0
     1,'zj
     }
     } else {
     r !dc -e "~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
     }
     p
-    db1
     }
 
 ## Send commands to dc and count the numbers on the stack
