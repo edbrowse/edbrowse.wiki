@@ -5,8 +5,8 @@ Lines usually end with a newline character. So a text file usually ends with a n
     # Add a trailing newline to the end of a buffer
     # usage: <at
     function:at {
-    $s/$/\n/
-    $g/^$/d
+    $s/$/\n/f
+    $g/^$/f d
     }
 
 # Remove a trailing newline from the end of a buffer
@@ -15,9 +15,9 @@ Lines usually end with a newline character. So a text file usually ends with a n
     # usage: <rt
     function:rt {
     db0
+    $X
     # Separately quote any apostrophes on the last line of the buffer.
-    $s/'/'"'"'/g
+    s/'/'"'"'/gf
     r !printf ''.'
     -d
-    db1
     }
