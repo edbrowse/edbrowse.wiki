@@ -22,6 +22,7 @@ This function makes it easier to search Wikipedia. If the search terms match a p
     } else {
     #Use X at the end of the next line if you want to suppress this output.
     /h1/f
-    /^{Jump to navigation}/f+
+    /^{Jump to navigation}/fX
+    /./f
     }
     }
