@@ -21,7 +21,11 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Edbrowse as a File Manager](Files.md)
 
+* [Traversing the directories and files in a zip archive](Zip.md)
+
 * [Library of common emojis](Emojis.txt)
+
+* [Gemini Space](Gemini.md)
 
 * [Playing music locally or from the Internet](Music.md)
 
@@ -35,30 +39,28 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Sending email through edbrowse](Sendmail.md)
 
-* [Dictionary Lookup](Dictionary.md)
-
-* [Traversing the directories and files in a zip archive](Zip.md)
-
 * [Debugging complicated javascript issues](Nasa.md)
 
-* [Search with DuckDuckGo](search-with-duckduckgo)
+* [Search with DuckDuckGo](search-with-duckduckgo.md)
 
-* [Search Wikipedia](Search-Wikipedia)
+* [Search Wikipedia](Search-Wikipedia.md)
 
-* [Search Wiktionary](Search-Wiktionary)
+* [Search Wiktionary](Search-Wiktionary.md)
 
-* [Write the current URL to a buffer or file](Write-the-current-URL-to-a-buffer-or-file)
+* [Dictionary Lookup](Dictionary.md)
 
-* [Send the same email message to each recipient in a list](Send-the-same-email-message-to-each-recipient-in-a-list)
+* [Write the current URL to a buffer or file](Write-the-current-URL-to-a-buffer-or-file.md)
 
-* [Enclose the current line with tags](Enclose-the-current-line-with-tags)
+* [Send the same email message to each recipient in a list](Send-the-same-email-message-to-each-recipient-in-a-list.md)
 
-* [Add or remove a trailing newline](Add-or-remove-a-trailing-newline)
+* [Enclose the current line with tags](Enclose-the-current-line-with-tags.md)
 
-* [Calculate with dc](Calculate-with-dc)
+* [Add or remove a trailing newline](Add-or-remove-a-trailing-newline.md)
 
-* [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04)
+* [Calculate with dc](Calculate-with-dc.md)
 
-* [Build edbrowse from source on Ubuntu 20.04](Build-edbrowse-from-source-on-Ubuntu-20.04)
+* [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04.md)
 
-* [Build edbrowse from source on Raspberry Pi OS](Build-edbrowse-from-source-on-Raspberry-Pi-OS)
+* [Build edbrowse from source on Ubuntu 20.04](Build-edbrowse-from-source-on-Ubuntu-20.04.md)
+
+* [Build edbrowse from source on Raspberry Pi OS](Build-edbrowse-from-source-on-Raspberry-Pi-OS.md)

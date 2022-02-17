@@ -554,6 +554,7 @@ food {
 1f35e bread
 1f360 roasted sweet potato
 1f954 potato
+1f955 carrot
 1f363 sushi
 1f368 ice cream
 1f366 soft ice cream
@@ -577,7 +578,9 @@ food {
 drink {
 2615 hot beverage
 1f95b glass of milk
+1f37c baby bottle
 1f375 teacup without handle
+1f964 cup with straw
 1f377 wine glass
 1f378 cocktail glass
 1f942 clinking glasses
@@ -586,7 +589,6 @@ drink {
 1f37b clinking beer mugs
 1f37e bottle with popping cork
 1f943 tumbler glass
-1f37c baby bottle
 }
 
 plant {
