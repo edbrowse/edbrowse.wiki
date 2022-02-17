@@ -9,7 +9,7 @@ pip3 install ignition-gemini
 ```
 
 First, you will need to download [ebgmni.py](https://gist.github.com/n0ot/b257e44a414732ef97ca08c00b5a7a93/raw/695f21a61f065e17ab122b5ebe14e84bac2022d2/ebgmni.py) and [ebgmni.sh](https://gist.github.com/n0ot/b257e44a414732ef97ca08c00b5a7a93/raw/695f21a61f065e17ab122b5ebe14e84bac2022d2/ebgmni.sh), and
-them into a directory. I dumped them into
+put them into a directory. I dumped them into
 `~/.config/edbrowse/plugins/`, and this is what the rest of this guide assumes
 you did. Next, copy the following plugin block into your edbrowse
 configuration:
