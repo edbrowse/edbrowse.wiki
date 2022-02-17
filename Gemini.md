@@ -35,7 +35,7 @@ Some Gemini sites require you to provide a client certificate, either for authen
 openssl req -x509 -newkey rsa:4096 -keyout ebgmni-client.key -out ebgmni-client.crt -days 3653 -sha256 -nodes
 ```
 
-You can leave the various fields blank when prompted, though you will want to provide a common name, as some sites will identify you by this.
+You can leave the various fields blank when prompted, though you will want to provide a common name, as some sites will identify you by this. The resulting certificate will expire in 10 years.
 
 Finally, add these functions to your edbrowse config to enable and disable the client certificate. For a bit of privacy, you might want to turn it on with `<gmniccon` only when you need it, and then turn it off with `<gmniccoff` afterwards:
 
@@ -56,7 +56,7 @@ function:gmniccoff {
 Rather than relying on certificate authorities, Gemini relies on a
 trust-on-first-use (TOFU) model to authenticate servers. When edbrowse connects
 to a gemini server for the first time, the server will be trusted, but its
-server fingerprint will be added to ~/.ebgmni_known_hosts. If the server's
+server fingerprint will be added to `~/.ebgmni_known_hosts`. If the server's
 certificate fingerprint changes for any reason, edbrowse will not connect to
 it. Currently, you cannot see the fingerprint of the server you've just
 visited, except by opening up this file and looking for it manually.
