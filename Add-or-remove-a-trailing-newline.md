@@ -16,8 +16,6 @@ Lines usually end with a newline character. So a text file usually ends with a n
     function:rt {
     db0
     $X
-    # Separately quote any apostrophes on the last line of the buffer.
-    s/'/'"'"'/gf
-    r !printf ''.'
+    r !echo -n "$EB_DOT"
     -d
     }

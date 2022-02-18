@@ -172,18 +172,20 @@ You can always leave off the third slash, and edbrowse prints the new filename, 
 In general, follow the substitute with p, just as you would in ed, to see the updated filenames.
 ,s/xyz/abc/p
 
-There are some macros that help pass a file to a shell command.
-If not adjacent to letters on either side, '. is replaced with the filename.
+There are some conventions that help pass a file to a shell command.
+The environment variable EB_DOT holds the filename.
 Remember to quote it if the filename contains spaces, or characters significant to the shell.
 You might spellcheck the file like this.
 
-    !spellcheck "'."
+    !spellcheck "$EB_DOT"
 
-Another macro is '_ which stands for the directory you are in.
+EB_PLUS holds the contents of the next line; EB_MINUS holds the contents of the previous line.
+
+Another variable is EB_FILE, which holds the filename, in this case the directory you are in.
 Perhaps edbrowse has descended down through several directories, but a shell command still executes at the location of edbrowse when it was launched.
 So you might need a command like this.
 
-    !spellcheck "'_/'."
+    !spellcheck "$EB_FILE/$EB_DOT"
 
 It is dangerous to mix the cd command with the directory scans.
 From the command line, edbrowse dir1, and then go to a file homework.txt.
@@ -193,7 +195,7 @@ Type w, to save your homework, and edbrowse writes to dir1/homework.txt.
 However, it is already in dir1, and there is no way to write to dir1/dir1/homework.txt, so it fails.
 If you don't notice the error message, and quit edbrowse, you have lost all your work.
 It is best to leave edbrowse where it is, so that all the filenames are correct relative to the edbrowse launch point.
-Use '_ and '. in combination if you need to pass a file to a shell command.
+Use EB_FILE and EB_DOT in combination if you need to pass a file to a shell command.
 
 w dir1listing writes the buffer to the file dir1listing as expected, including any attributes you may have on display.
 w5 writes the listing, as text, to session 5.
@@ -225,7 +227,7 @@ If you used the `g` command to open the current file or directory from its paren
     hf-
     rf
     } else {
-    r !dirname "'_"
+    r !dirname "$EB_FILE"
     bw
     g
     }
@@ -241,16 +243,16 @@ If you are editing a directory, you can use this function to add a file to the c
     db0
     lsX
     if(*) {
-    !mkdir -p "$(dirname "'_/~0")"
-    !touch "'_/~0"
+    !mkdir -p "$(dirname "$EB_FILE/~0")"
+    !touch "$EB_FILE/~0"
     rf
     /^~0$/f g
     if(?) {
     !echo Cannot find the new file in this directory. Please check for it in another directory.
     }
     } else {
-    !mkdir -p "$(dirname "$(dirname "'_")/~0")"
-    !touch "$(dirname "'_")/~0"
+    !mkdir -p "$(dirname "$(dirname "$EB_FILE")/~0")"
+    !touch "$(dirname "$EB_FILE")/~0"
     ^
     if(*) {
     rf
@@ -275,16 +277,16 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     db0
     lsX
     if(*) {
-    !mkdir -p "$(dirname "'_/~0")"
-    !cp -r "'_/'." "'_/~0"
+    !mkdir -p "$(dirname "$EB_FILE/~0")"
+    !cp -r "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
     rf
     /^~0$/f g
     if(?) {
     !echo Cannot find the copy in this directory. Please check for it in another directory.
     }
     } else {
-    !mkdir -p "$(dirname "$(dirname "'_")/~0")"
-    !cp "'_" "$(dirname "'_")/~0"
+    !mkdir -p "$(dirname "$(dirname "$EB_FILE")/~0")"
+    !cp "$EB_FILE" "$(dirname "$EB_FILE")/~0"
     ^
     if(*) {
     rf

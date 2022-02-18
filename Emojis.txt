@@ -683,6 +683,7 @@ sport {
 1f3c7 running horse
 1f3cd racing motorcycle
 1f3c5 sports medal
+1f947 first place medal
 1f3c6 trophy
 }
 

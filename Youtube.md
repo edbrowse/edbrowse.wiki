@@ -34,7 +34,7 @@ If the download is successful you can listen to it, or keep it for your archive.
         A
         1s/^.*?href=//
         s/>$//
-        !cclive "'."
+        !cclive "$EB_DOT"
         bw
         ^
     }
@@ -44,7 +44,7 @@ If the download is successful you can listen to it, or keep it for your archive.
         A
         1s/^.*?href=//
         s/>$//
-        !mpv --really-quiet "'."
+        !mpv --really-quiet "$EB_DOT"
         bw
         ^
     }
@@ -54,7 +54,7 @@ If the download is successful you can listen to it, or keep it for your archive.
         A
         4s/^.*?href=//
         s/>$//
-        !mpv --really-quiet "'."
+        !mpv --really-quiet "$EB_DOT"
         bw
         ^
     }

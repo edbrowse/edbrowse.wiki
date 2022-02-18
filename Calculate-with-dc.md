@@ -23,7 +23,7 @@ The command `<dc +*+` changes the line to:
     # Prepare negative numbers for dc.
     s/^-\(\d+\(\.\d*\)?\)/_$1/f
     s/\(\s+\)-\(\d+\(\.\d*\)?\)/$1_$2/gf
-    r !dc -e "'. ~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
+    r !dc -e "$EB_DOT ~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
     -d
     } else {
     r !dc -e "~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
