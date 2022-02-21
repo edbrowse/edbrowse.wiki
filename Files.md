@@ -221,15 +221,26 @@ If you used the `g` command to open the current file or directory from its paren
     db0
     lsX
     if(*) {
+    /^\.\.$/fX
+    if(*) {
+    g
+    } else {
     hf+
     rf
     /^\.\.$/f g
     hf-
     rf
+    }
     } else {
+    ub
+    if(?) {
+    }
     r !dirname "$EB_FILE"
     bw
     g
+    if(?) {
+    rf
+    }
     }
     }
 
