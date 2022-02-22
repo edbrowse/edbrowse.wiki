@@ -215,8 +215,9 @@ If there is anything at all in the buffer, even a single byte, r dir1 reads the 
 
 If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current file or directory in some other way, you can move to the parent directory with the `g` command on the name of the parent directory (if you are in a file) or on the  `special .. file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
 
-    #Move to parent directory
+    #Move to the parent directory
     #usage: <up
+    #This function uses buffer 999 for temporary storage.
     function+up {
     db0
     lsX
@@ -227,29 +228,46 @@ If you used the `g` command to open the current file or directory from its paren
     } else {
     hf+
     rf
-    /^\.\.$/f g
     hf-
-    rf
+    /^\.\.$/f g
     }
     } else {
     ub
-    if(?) {
-    }
+    if(*) {
     r !dirname "$EB_FILE"
+    .w999
+    d
     bw
-    g
+    enew
+    r999
+    q999
+    bw
+    nostack g
     if(?) {
-    rf
+    ^
+    b
+    }
+    } else {
+    r !dirname "$EB_FILE"
+    .w999
+    d
+    bw
+    enew
+    r999
+    q999
+    bw
+    nostack g
     }
     }
     }
 
 ## Function to add a file to the current directory
 
-If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function attempts to navigate to the new file, but this attempt fails if the new file is in another directory or if you have unsaved changes.
+If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function navigates to the new file.
 
     #Add a file to the current directory or to the directory containing the current file
-    #usage: <a [file name]
+    #usage: <a <file name>
+    #This function uses buffer 999 for temporary storage.
     function+a {
     db0
     lsX
@@ -259,31 +277,33 @@ If you are editing a directory, you can use this function to add a file to the c
     rf
     /^~0$/f g
     if(?) {
-    !echo Cannot find the new file in this directory. Please check for it in another directory.
+    e $EB_FILE/~0
     }
     } else {
     !mkdir -p "$(dirname "$(dirname "$EB_FILE")/~0")"
     !touch "$(dirname "$EB_FILE")/~0"
-    ^
-    if(*) {
-    rf
-    /^~0$/f g
-    if(?) {
-    !echo Cannot find the new file in this directory. Please check for it in another directory.
-    }
-    }
+    r !echo "$(dirname "$EB_FILE")/~0"
+    .w999
+    d
+    bw
+    enew
+    r999
+    q999
+    bw
+    nostack g
     }
     f
     }
 
 ## Function to copy the current file
 
-This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function attempts to navigate to the new file, but this attempt fails if the new file is in another directory or if you have unsaved changes.
+This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function navigates to the new file.
 
 If you associate "t" with copying and "c" with changing, you might want to rename the function to "t".
 
     #Copy the current file
-    #usage: <c [relative file name of file to copy to]
+    #usage: <c <relative file name of file to copy to>
+    #This function uses buffer 999 for temporary storage.
     function+c {
     db0
     lsX
@@ -293,19 +313,21 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     rf
     /^~0$/f g
     if(?) {
-    !echo Cannot find the copy in this directory. Please check for it in another directory.
+    e $EB_FILE/~0
     }
     } else {
     !mkdir -p "$(dirname "$(dirname "$EB_FILE")/~0")"
     !cp "$EB_FILE" "$(dirname "$EB_FILE")/~0"
-    ^
-    if(*) {
-    rf
-    /^~0$/f g
-    if(?) {
-    !echo Cannot find the copy in this directory. Please check for it in another directory.
-    }
-    }
+    r !echo "$(dirname "$EB_FILE")/~0"
+    .w999
+    d
+    bw
+    enew
+    r999
+    q999
+    bw
+    nostack g
     }
     f
     }
+    
