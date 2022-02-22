@@ -302,7 +302,7 @@ This function copies the current file. If you are editing the file, the function
 If you associate "t" with copying and "c" with changing, you might want to rename the function to "t".
 
     #Copy the current file
-    #usage: <c <relative file name of file to copy to>
+    #usage: <c <relative file name of file>
     #This function uses buffer 999 for temporary storage.
     function+c {
     db0
@@ -330,4 +330,38 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     }
     f
     }
-    
+
+## Function to edit a file or directory
+
+This function opens a file or directory using a file reference that is relative to the current file or directory.
+
+    #Edit a file or directory
+    #usage: <e <relative file name of file or directory>
+    #This function uses buffer 999 for temporary storage.
+    function+e {
+    db0
+    lsX
+    if(*) {
+    /^~0$/f g
+    if(?) {
+    !mkdir -p "$(dirname "$EB_FILE/~0")"
+    e $EB_FILE/~0
+    }
+    } else {
+    r !echo "$(dirname "$EB_FILE")/~0"
+    .w999
+    d
+    bw
+    enew
+    r999
+    q999
+    bw
+    nostack g
+    if(?) {
+    !mkdir -p "$(dirname "$EB_DOT")"
+    !touch "$EB_DOT"
+    nostack g
+    }
+    }
+    f
+    }
