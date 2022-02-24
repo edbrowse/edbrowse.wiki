@@ -59,6 +59,8 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Calculate with dc](Calculate-with-dc.md)
 
+* [Compare with saved file](Compare-with-saved-file.md)
+
 * [Count matches](Count-matches.md)
 
 * [Timer](Timer.md)
