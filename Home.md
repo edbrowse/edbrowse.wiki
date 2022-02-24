@@ -61,6 +61,8 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Count matches](Count-matches.md)
 
+* [Timer](Timer.md)
+
 * [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04.md)
 
 * [Build edbrowse from source on Ubuntu 20.04](Build-edbrowse-from-source-on-Ubuntu-20.04.md)
