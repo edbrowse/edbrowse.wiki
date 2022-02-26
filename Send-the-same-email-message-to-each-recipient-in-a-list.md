@@ -10,17 +10,13 @@ Suppose that:
 1. Buffer 1 contains the message:
 
       Subject: News update
-
       Not much has happened, but they say that no news is good news.
-
       Perhaps the next update will be more interesting.
 
 2. Buffer 2 contains the address list:
 
       info@example.com
-
       info@example.net
-
       info@example.org
 
 Then, we can send the message to each recipient in the list with:
@@ -40,7 +36,7 @@ Then, we can send the message to each recipient in the list with:
     }
     1w~1@0
     while(*) {
-    d
+    1d
     e~1
     s/^/to: /f
     #Change the next line to send from a specific mail account.
