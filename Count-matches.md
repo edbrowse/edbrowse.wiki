@@ -1,4 +1,4 @@
-These functions count the matches for a regular expression in the current buffer.
+These functions count the matches for a regular expression in the current buffer. The functions `match` and `matchi` count all matches. The functions `lmatch` and `lmatchi` count the lines with at least 1 match. The functions `match` and `lmatch` are case sensitive. The functions `matchi` and `lmatchi` are case insensitive.
 
     #Count matches
     #usage: <match <regular expression>
@@ -10,7 +10,7 @@ These functions count the matches for a regular expression in the current buffer
     w999
     e999
     ,s/~0/&\n/gf
-    v/~0/d
+    v/~0/fd
     =
     bw
     eret
@@ -18,16 +18,48 @@ These functions count the matches for a regular expression in the current buffer
     }
 
     #Count case-insensitive matches
-    #usage: <imatch <regular expression>
+    #usage: <matchi <regular expression>
     #This function uses buffer 999 for temporary storage.
-    function:imatch {
+    function:matchi {
     db0
     #Use global substitutions so that we can call the function with no arguments to count the matches of the remembered search string.
     sg+
     w999
     e999
     ,s/~0/&\n/igf
-    v/~0/id
+    v/~0/ifd
+    =
+    bw
+    eret
+    q999
+    }
+
+    #Count lines that match
+    #usage: <lmatch <regular expression>
+    #This function uses buffer 999 for temporary storage.
+    function:lmatch {
+    db0
+    #Use global substitutions so that we can call the function with no arguments to count the lines that match the remembered search string.
+    sg+
+    w999
+    e999
+    v/~0/fd
+    =
+    bw
+    eret
+    q999
+    }
+
+    #Count lines that match case insensitively
+    #usage: <lmatchi <regular expression>
+    #This function uses buffer 999 for temporary storage.
+    function:lmatchi {
+    db0
+    #Use global substitutions so that we can call the function with no arguments to count the lines that match the remembered search string.
+    sg+
+    w999
+    e999
+    v/~0/ifd
     =
     bw
     eret
