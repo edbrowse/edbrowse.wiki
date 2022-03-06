@@ -213,11 +213,12 @@ If there is anything at all in the buffer, even a single byte, r dir1 reads the 
 
 ## Function to move to the parent directory
 
-If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current file or directory in some other way, you can move to the parent directory with the `g` command on the name of the parent directory (if you are in a file) or on the  `special .. file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
+If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command.
+If you reached the current file or directory in some other way,
+you can move to the parent directory with the `e $EB_DIR` command or with the `g` command on the  `special .. file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
 
     #Move to the parent directory
     #usage: <up
-    #This function uses buffer 999 for temporary storage.
     function+up {
     db0
     lsX
@@ -234,40 +235,22 @@ If you used the `g` command to open the current file or directory from its paren
     } else {
     ub
     if(*) {
-    r !dirname "$EB_FILE"
-    .w999
-    d
-    bw
-    enew
-    r999
-    q999
-    bw
-    nostack g
-    if(?) {
-    ^
+    !true
+    e $EB_DIR
     b
-    }
     } else {
-    r !dirname "$EB_FILE"
-    .w999
-    d
-    bw
-    enew
-    r999
-    q999
-    bw
-    nostack g
+    !true
+    e $EB_DIR
     }
     }
     }
 
 ## Function to add a file to the current directory
 
-If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function navigates to the new file.
+If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function opens the new file.
 
     #Add a file to the current directory or to the directory containing the current file
     #usage: <a <file name>
-    #This function uses buffer 999 for temporary storage.
     function+a {
     db0
     lsX
@@ -280,30 +263,21 @@ If you are editing a directory, you can use this function to add a file to the c
     e $EB_FILE/~0
     }
     } else {
-    !mkdir -p "$(dirname "$(dirname "$EB_FILE")/~0")"
-    !touch "$(dirname "$EB_FILE")/~0"
-    r !echo "$(dirname "$EB_FILE")/~0"
-    .w999
-    d
-    bw
-    enew
-    r999
-    q999
-    bw
-    nostack g
+    !mkdir -p "$(dirname "$EB_DIR/~0")"
+    !touch "$EB_DIR/~0"
+    e $EB_DIR/~0
     }
     f
     }
 
 ## Function to copy the current file
 
-This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function navigates to the new file.
+This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function opens the new file.
 
 If you associate "t" with copying and "c" with changing, you might want to rename the function to "t".
 
     #Copy the current file
     #usage: <c <relative file name of file>
-    #This function uses buffer 999 for temporary storage.
     function+c {
     db0
     lsX
@@ -316,17 +290,30 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     e $EB_FILE/~0
     }
     } else {
-    !mkdir -p "$(dirname "$(dirname "$EB_FILE")/~0")"
-    !cp "$EB_FILE" "$(dirname "$EB_FILE")/~0"
-    r !echo "$(dirname "$EB_FILE")/~0"
-    .w999
-    d
-    bw
-    enew
-    r999
-    q999
-    bw
-    nostack g
+    !mkdir -p "$(dirname "$EB_DIR/~0")"
+    !cp "$EB_FILE" "$EB_DIR/~0"
+    e $EB_DIR/~0
+    }
+    f
+    }
+
+    #Copy the current file
+    #usage: <c <relative file name of file>
+    function+c {
+    db0
+    lsX
+    if(*) {
+    !mkdir -p "$(dirname "$EB_FILE/~0")"
+    !cp -r "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
+    rf
+    /^~0$/f g
+    if(?) {
+    e $EB_FILE/~0
+    }
+    } else {
+    !mkdir -p "$(dirname "$EB_DIR/~0")"
+    !cp "$EB_FILE" "$EB_DIR/~0"
+    e $EB_DIR/~0
     }
     f
     }
@@ -337,7 +324,6 @@ This function opens a file or directory using a file reference that is relative 
 
     #Edit a file or directory
     #usage: <e <relative file name of file or directory>
-    #This function uses buffer 999 for temporary storage.
     function+e {
     db0
     lsX
@@ -348,20 +334,29 @@ This function opens a file or directory using a file reference that is relative 
     e $EB_FILE/~0
     }
     } else {
-    r !echo "$(dirname "$EB_FILE")/~0"
-    .w999
-    d
-    bw
-    enew
-    r999
-    q999
-    bw
-    nostack g
+    !true
+    e $EB_DIR/~0
     if(?) {
-    !mkdir -p "$(dirname "$EB_DOT")"
-    !touch "$EB_DOT"
-    nostack g
+    !mkdir -p "$(dirname "$EB_DIR/~0")"
     }
     }
     f
+    }
+
+## Function to move a file
+
+This function moves a file with a reference that is  relative to the current file or directory.
+
+    #Move a file
+    #usage: <m <file name>
+    function+m {
+    db0
+    lsX
+    if(*) {
+    !mv "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
+    e $EB_FILE/~0
+    } else {
+    !mv "$EB_FILE" "$EB_DIR/~0"
+    e $EB_DIR/~0
+    }
     }
