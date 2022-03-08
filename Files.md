@@ -213,9 +213,7 @@ If there is anything at all in the buffer, even a single byte, r dir1 reads the 
 
 ## Function to move to the parent directory
 
-If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command.
-If you reached the current file or directory in some other way,
-you can move to the parent directory with the `e $EB_DIR` command or with the `g` command on the  `special .. file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
+If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command (after asking Edbrowse to set the environment variables) or with the `g` command on the  `special .. file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
 
     #Move to the parent directory
     #usage: <up
@@ -354,6 +352,7 @@ This function moves a file with a reference that is  relative to the current fil
     lsX
     if(*) {
     !mv "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
+    rf
     e $EB_FILE/~0
     } else {
     !mv "$EB_FILE" "$EB_DIR/~0"
