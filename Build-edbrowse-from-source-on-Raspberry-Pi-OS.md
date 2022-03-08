@@ -80,7 +80,7 @@ Return to the parent directory:
 
 `$ cd ..`
 
-## Build and install quickjs
+## Build quickjs
 
 Change to the quickjs subdirectory:
 
@@ -97,10 +97,6 @@ If this command gives no output, make the build process use the atomic library b
 Build quickjs:
 
 `$ make`
-
-Install quickjs:
-
-`$ sudo make install`
 
 Return to the parent directory:
 
@@ -176,13 +172,11 @@ Get the latest files from the quickjs repository:
 
 `$ git pull`
 
-If no files have changed, you need not build and install quickjs again.
+If no files have changed, you need not build  quickjs again.
 
-If files have changed, build and install quickjs:
+If files have changed, build  quickjs:
 
 `$ make`
-
-`$ sudo make install`
 
 Return to the parent directory:
 
