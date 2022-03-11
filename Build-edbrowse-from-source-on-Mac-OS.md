@@ -37,7 +37,7 @@ Finally, you can change to the src directory and build it:
 
 ```shell
 cd edbrowse/src
-make EBODBC=on
+make
 ```
 
 The `make install` target doesn't currently work on Macs, but you can simply

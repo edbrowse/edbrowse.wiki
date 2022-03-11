@@ -106,7 +106,7 @@ Change to the edbrowse/src subdirectory:
 
 Build edbrowse:
 
-`$ make EBODBC=on`
+`$ make`
 
 Install edbrowse:
 
@@ -192,7 +192,7 @@ If files have changed, build and install edbrowse:
 
 `$ cd src`
 
-`$ make EBODBC=on`
+`$ make`
 
 `$ sudo make install`
 
