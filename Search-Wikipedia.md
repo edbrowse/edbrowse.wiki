@@ -4,6 +4,7 @@ This function makes it easier to search Wikipedia. If the search terms match a p
     #usage: <wp <article name or search terms>
     function+wp {
     db0
+    H-
     js-
     b https://en.wikipedia.org/wiki/~0
     sw+
