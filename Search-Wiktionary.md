@@ -4,6 +4,7 @@ This function makes it easier to search Wiktionary.
     #usage: <wt <search terms>
     function+wt {
     db0
+    H-
     js-
     b en.wiktionary.org/wiki/~0
     sw+
