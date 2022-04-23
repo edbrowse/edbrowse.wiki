@@ -4,6 +4,7 @@ This function makes it easier to search with DuckDuckGo. The function moves to t
     #usage: <ddg <search terms>
     function:ddg {
     db0
+    H-
     js-
     b https://www.duckduckgo.com/
     sw+
