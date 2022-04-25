@@ -41,8 +41,6 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Debugging complicated javascript issues](Nasa.md)
 
-* [Save blog posts to a file](save-blog-posts-to-a-file.md)
-
 * [Search with DuckDuckGo](search-with-duckduckgo.md)
 
 * [Search Wikipedia](Search-Wikipedia.md)
@@ -50,6 +48,8 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Search Wiktionary](Search-Wiktionary.md)
 
 * [Dictionary Lookup](Dictionary.md)
+
+* [Write blog posts to a file](write-blog-posts-to-a-file.md)
 
 * [Write the current URL to a buffer or file](Write-the-current-URL-to-a-buffer-or-file.md)
 
