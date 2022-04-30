@@ -219,6 +219,8 @@ If you used the `g` command to open the current file or directory from its paren
     # usage: <up
     function+up {
     db0
+    H-
+    sw+
     lsX
     if(*) {
     /^\.\.$/fX
@@ -251,6 +253,8 @@ If you are editing a directory, you can use this function to add a file to the c
     # usage: <a <file name>
     function+a {
     db0
+    H-
+    sw+
     lsX
     if(*) {
     !mkdir -p "$(dirname "$EB_FILE/~0")"
@@ -265,7 +269,6 @@ If you are editing a directory, you can use this function to add a file to the c
     !touch "$EB_DIR/~0"
     e $EB_DIR/~0
     }
-    f
     }
 
 ## Function to copy the current file
@@ -278,6 +281,8 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     # usage: <c <relative file name of file>
     function+c {
     db0
+    H-
+    sw+
     lsX
     if(*) {
     !mkdir -p "$(dirname "$EB_FILE/~0")"
@@ -292,28 +297,6 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     !cp "$EB_FILE" "$EB_DIR/~0"
     e $EB_DIR/~0
     }
-    f
-    }
-
-    # Copy the current file
-    # usage: <c <relative file name of file>
-    function+c {
-    db0
-    lsX
-    if(*) {
-    !mkdir -p "$(dirname "$EB_FILE/~0")"
-    !cp -r "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
-    rf
-    /^~0$/f g
-    if(?) {
-    e $EB_FILE/~0
-    }
-    } else {
-    !mkdir -p "$(dirname "$EB_DIR/~0")"
-    !cp "$EB_FILE" "$EB_DIR/~0"
-    e $EB_DIR/~0
-    }
-    f
     }
 
 ## Function to edit a file or directory
@@ -324,6 +307,8 @@ This function opens a file or directory using a file reference that is relative 
     # usage: <e <relative file name of file or directory>
     function+e {
     db0
+    H-
+    sw+
     lsX
     if(*) {
     /^~0$/f g
@@ -338,7 +323,6 @@ This function opens a file or directory using a file reference that is relative 
     !mkdir -p "$(dirname "$EB_DIR/~0")"
     }
     }
-    f
     }
 
 ## Function to move a file
