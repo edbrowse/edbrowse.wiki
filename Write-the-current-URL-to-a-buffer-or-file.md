@@ -16,13 +16,8 @@ This simple function writes the URL (or file name) of the current buffer (or the
     g/^[a-z]+:\/\//fs/&amp;/\&/gf
     g/^[a-z]+:\/\//fs/&apos;/'/gf
     # Percent encode some reserved characters.
-    g/^[a-z]+:\/\//fs/%\(?![0-9A-Fa-f]{2}\)/%25/gf
     g/^[a-z]+:\/\//fs/!/%21/gf
     g/^[a-z]+:\/\//fs/\$/%24/gf
-    g/^[a-z]+:\/\//fs/'/%27/gf
-    g/^[a-z]+:\/\//fs/(/%28/gf
-    g/^[a-z]+:\/\//fs/)/%29/gf
-    g/^[a-z]+:\/\//fs/*/%2A/gf
     g/^[a-z]+:\/\//fs/;/%3B/gf
     bw
     e~1
