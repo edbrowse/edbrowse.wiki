@@ -5,6 +5,7 @@ These functions count the matches for a regular expression in the current buffer
     #This function uses buffer 999 for temporary storage.
     function:match {
     db0
+    H-
     #Use global substitutions so that we can call the function with no arguments to count the matches of the remembered search string.
     sg+
     w999
@@ -22,6 +23,7 @@ These functions count the matches for a regular expression in the current buffer
     #This function uses buffer 999 for temporary storage.
     function:matchi {
     db0
+    H-
     #Use global substitutions so that we can call the function with no arguments to count the matches of the remembered search string.
     sg+
     w999
@@ -39,6 +41,7 @@ These functions count the matches for a regular expression in the current buffer
     #This function uses buffer 999 for temporary storage.
     function:lmatch {
     db0
+    H-
     #Use global substitutions so that we can call the function with no arguments to count the lines that match the remembered search string.
     sg+
     w999
@@ -55,6 +58,7 @@ These functions count the matches for a regular expression in the current buffer
     #This function uses buffer 999 for temporary storage.
     function:lmatchi {
     db0
+    H-
     #Use global substitutions so that we can call the function with no arguments to count the lines that match the remembered search string.
     sg+
     w999
