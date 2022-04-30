@@ -1,4 +1,4 @@
-This function makes it easier to search with DuckDuckGo. The function moves to the first search result and stops. To move to the next search result, you can use the `/` command.
+These functions make it easier to search with DuckDuckGo. The functions move to the first search result and stop. To move to the next search result, you can use the `/` command.
 
         # Search using DuckDuckGo.
     # usage: <ddg <search terms>
@@ -9,6 +9,22 @@ This function makes it easier to search with DuckDuckGo. The function moves to t
     b https://www.duckduckgo.com/
     sw+
     /<>/ i1=~0
+    i2*
+    g/h2 Ad/X
+    /h2 {/
+    }
+
+    # Search for the contents of the current line using DuckDuckGo.
+    # usage: <lddg
+    # This function uses buffer 999 for temporary storage.
+    function:lddg {
+    db0
+    H-
+    .w999
+    b https://www.duckduckgo.com/
+    sw+
+    /<>/ i1<999
+    q999
     i2*
     g/h2 Ad/X
     /h2 {/
