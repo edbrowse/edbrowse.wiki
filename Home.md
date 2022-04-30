@@ -41,6 +41,10 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Debugging complicated javascript issues](Nasa.md)
 
+* [Quit buffers](Quit-buffers.md)
+
+* [Search buffers](Search-buffers.md)
+
 * [Search with DuckDuckGo](search-with-duckduckgo.md)
 
 * [Search Wikipedia](Search-Wikipedia.md)
