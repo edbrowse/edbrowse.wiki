@@ -211,12 +211,12 @@ You can write some of the listing to a file, or another edbrowse session, in the
 In an empty buffer, r dir1 reads in dir1 and puts you in directory mode.
 If there is anything at all in the buffer, even a single byte, r dir1 reads the listing in, with attributes, but keeps it as text, since the original buffer was text.
 
-## Function to move to the parent directory
+# # Function to move to the parent directory
 
 If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command (after asking Edbrowse to set the environment variables) or with the `g` command on the  `special .. file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
 
-    #Move to the parent directory
-    #usage: <up
+    # Move to the parent directory
+    # usage: <up
     function+up {
     db0
     lsX
@@ -243,12 +243,12 @@ If you used the `g` command to open the current file or directory from its paren
     }
     }
 
-## Function to add a file to the current directory
+# # Function to add a file to the current directory
 
 If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function opens the new file.
 
-    #Add a file to the current directory or to the directory containing the current file
-    #usage: <a <file name>
+    # Add a file to the current directory or to the directory containing the current file
+    # usage: <a <file name>
     function+a {
     db0
     lsX
@@ -268,14 +268,14 @@ If you are editing a directory, you can use this function to add a file to the c
     f
     }
 
-## Function to copy the current file
+# # Function to copy the current file
 
 This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function opens the new file.
 
 If you associate "t" with copying and "c" with changing, you might want to rename the function to "t".
 
-    #Copy the current file
-    #usage: <c <relative file name of file>
+    # Copy the current file
+    # usage: <c <relative file name of file>
     function+c {
     db0
     lsX
@@ -295,8 +295,8 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     f
     }
 
-    #Copy the current file
-    #usage: <c <relative file name of file>
+    # Copy the current file
+    # usage: <c <relative file name of file>
     function+c {
     db0
     lsX
@@ -316,12 +316,12 @@ If you associate "t" with copying and "c" with changing, you might want to renam
     f
     }
 
-## Function to edit a file or directory
+# # Function to edit a file or directory
 
 This function opens a file or directory using a file reference that is relative to the current file or directory.
 
-    #Edit a file or directory
-    #usage: <e <relative file name of file or directory>
+    # Edit a file or directory
+    # usage: <e <relative file name of file or directory>
     function+e {
     db0
     lsX
@@ -341,12 +341,12 @@ This function opens a file or directory using a file reference that is relative 
     f
     }
 
-## Function to move a file
+# # Function to move a file
 
 This function moves a file with a reference that is  relative to the current file or directory.
 
-    #Move a file
-    #usage: <m <file name>
+    # Move a file
+    # usage: <m <file name>
     function+m {
     db0
     lsX
