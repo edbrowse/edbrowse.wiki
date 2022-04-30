@@ -3,7 +3,7 @@ This simple function sends the same message separately to each recipient whose e
 1. The number of the buffer containing the message that you want to send to each recipient. This message should include the "Subject" field.
 2. The number of the buffer containing the address list. Each line of the buffer contains an email address or an alias from your address book. The function deletes the lines of this buffer as it processes them. This makes it easier to continue processing the list after an error has occurred.
 
-# # Example
+## Example
 
 Suppose that:
 
@@ -23,7 +23,7 @@ Then, we can send the message to each recipient in the list with:
 
     <sendlist 1 2
 
-# # Function
+## Function
 
     # Send a message separately to each email address in a list.
     # usage: <sendlist <message buffer> <address list buffer>
