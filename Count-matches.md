@@ -1,8 +1,8 @@
-These functions count the matches for a regular expression in the current buffer. The functions `match` and `matchi` count all matches. The functions `lmatch` and `lmatchi` count the lines with at least 1 match. The functions `match` and `lmatch` are case sensitive. The functions `matchi` and `lmatchi` are case insensitive.
+These functions count the matches for a regular expression in the buffer in the current session. The functions `match` and `matchi` count all matches. The functions `lmatch` and `lmatchi` count the lines with at least 1 match. The functions `match` and `lmatch` are case sensitive. The functions `matchi` and `lmatchi` are case insensitive.
 
     # Count matches
     # usage: <match <regular expression>
-    # This function uses buffer 999 for temporary storage.
+    # This function uses session 999.
     function:match {
     db0
     H-
@@ -20,7 +20,7 @@ These functions count the matches for a regular expression in the current buffer
 
     # Count case-insensitive matches
     # usage: <matchi <regular expression>
-    # This function uses buffer 999 for temporary storage.
+    # This function uses session 999.
     function:matchi {
     db0
     H-
@@ -38,7 +38,7 @@ These functions count the matches for a regular expression in the current buffer
 
     # Count lines that match
     # usage: <lmatch <regular expression>
-    # This function uses buffer 999 for temporary storage.
+    # This function uses session 999.
     function:lmatch {
     db0
     H-
@@ -55,7 +55,7 @@ These functions count the matches for a regular expression in the current buffer
 
     # Count lines that match case insensitively
     # usage: <lmatchi <regular expression>
-    # This function uses buffer 999 for temporary storage.
+    # This function uses session 999.
     function:lmatchi {
     db0
     H-
