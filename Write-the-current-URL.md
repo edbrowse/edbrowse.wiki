@@ -1,7 +1,7 @@
-This simple function writes the URL (or file name) of the current buffer (or the URLs of the links on the current line) to a buffer or file. When writing to a buffer, the function writes the URL after the current line. When writing to a file, the function adds the URL to the end of the file.
+This simple function writes the URL (or file name) of the current buffer (or the URLs of the links on the current line) to another buffer or to a file. When writing to a buffer in another session, the function writes the URL after the current line. When writing to a file, the function adds the URL to the end of the file.
 
-    # Write the current URL to a buffer or file.
-    # usage <u [buffer or file]
+    # Write the current URL
+    # usage <u [session or file]
     function:u {
     db0
     A
