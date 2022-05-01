@@ -1,7 +1,7 @@
 This simple function sends the same message separately to each recipient whose email address appears in a list. The function expects 2 arguments:
 
-1. The number of the buffer containing the message that you want to send to each recipient. This message should include the "Subject" field.
-2. The number of the buffer containing the address list. Each line of the buffer contains an email address or an alias from your address book. The function deletes the lines of this buffer as it processes them. This makes it easier to continue processing the list after an error has occurred.
+1. The number of the session containing the message that you want to send to each recipient. This message should include the "Subject" field.
+2. The number of the session containing the address list. Each line of the buffer contains an email address or an alias from your address book. The function deletes the lines of this buffer as it processes them. This makes it easier to continue processing the list after an error.
 
 ## Example
 
@@ -26,13 +26,13 @@ Then, we can send the message to each recipient in the list with:
 ## Function
 
     # Send a message separately to each email address in a list.
-    # usage: <sendlist <message buffer> <address list buffer>
-    # This function deletes the lines in the address list buffer as it processes them.
+    # usage: <sendlist <session containing message> <session containing address list>
+    # This function deletes the lines in the address list as it processes them.
     function+sendlist {
     db0
     e~2
     if(?) {
-    # Already in the address list buffer.
+    # Already in the session containing the address list.
     }
     1w~1@0
     while(*) {
