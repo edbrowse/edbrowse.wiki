@@ -16,7 +16,7 @@ These functions make it easier to search with DuckDuckGo. The functions move to 
 
     # Search for the contents of the current line using DuckDuckGo.
     # usage: <lddg
-    # This function uses buffer 999 for temporary storage.
+    # This function uses session 999.
     function:lddg {
     db0
     H-
