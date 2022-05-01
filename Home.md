@@ -41,9 +41,9 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Debugging complicated javascript issues](Nasa.md)
 
-* [Quit buffers](Quit-buffers.md)
+* [Quit sessions](Quit-sessions.md)
 
-* [Search buffers](Search-buffers.md)
+* [Search across sessions](Search-across-sessions.md)
 
 * [Search with DuckDuckGo](search-with-duckduckgo.md)
 
@@ -55,7 +55,7 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Write blog posts to a file](write-blog-posts-to-a-file.md)
 
-* [Write the current URL to a buffer or file](Write-the-current-URL-to-a-buffer-or-file.md)
+* [Write the current URL](Write-the-current-URL.md)
 
 * [Send the same email message to each recipient in a list](Send-the-same-email-message-to-each-recipient-in-a-list.md)
 
