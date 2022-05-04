@@ -45,7 +45,7 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Search across sessions](Search-across-sessions.md)
 
-* [Search with DuckDuckGo](search-with-duckduckgo.md)
+* [Search with DuckDuckGo](Search-with-DuckDuckGo.md)
 
 * [Search Wikipedia](Search-Wikipedia.md)
 
@@ -53,7 +53,7 @@ how to perform various tasks from an edbrowse-centric environment.
 
 * [Dictionary Lookup](Dictionary.md)
 
-* [Write blog posts to a file](write-blog-posts-to-a-file.md)
+* [Write blog posts to a file](Write-blog-posts-to-a-file.md)
 
 * [Write the current URL](Write-the-current-URL.md)
 
