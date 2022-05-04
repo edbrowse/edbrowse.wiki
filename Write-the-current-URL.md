@@ -9,16 +9,11 @@ This simple function writes the URL (or file name) of the current buffer (or the
     h
     } else {
     # Remove surrounding HTML code.
-    v/^<br><a href='/fd
-    ,s/^<br><a href='//f
-    ,s/'>$//f
+    g/^<br><a href='.*'>$/f +,+2d
+    ,s/^<br><a href='\(.*\)'>$/$1/f
     # Replace character entity references.
-    g/^[a-z]+:\/\//fs/&amp;/\&/gf
-    g/^[a-z]+:\/\//fs/&apos;/'/gf
-    # Percent encode some reserved characters.
-    g/^[a-z]+:\/\//fs/!/%21/gf
-    g/^[a-z]+:\/\//fs/\$/%24/gf
-    g/^[a-z]+:\/\//fs/;/%3B/gf
+    ,s/&apos;/'/gf
+    ,s/&amp;/\&/gf
     bw
     e~1
     if(*) {
