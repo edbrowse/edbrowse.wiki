@@ -30,7 +30,7 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
     outtype = T
     }
 
-## Rich Text Format (RTF)
+### Rich Text Format (RTF)
 
     plugin {
     type = Rich Text Format
