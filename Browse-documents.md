@@ -67,7 +67,7 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
     outtype = H
     }
 
-### Open Document text `.odt`
+### Open Document Format text `.odt`
 
     plugin {
     type = Open Document Format
