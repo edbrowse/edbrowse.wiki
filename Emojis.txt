@@ -601,6 +601,7 @@ plant {
 1f339 rose
 1f33a hibiscus
 1f33b sunflower
+1fab4 potted plant
 1f33d ear of maize
 1f33e ear of rice
 1f340 4 leaf clover
@@ -669,12 +670,15 @@ sport {
 1f3c8 football
 1f3c9 rugby
 1f3c0 basketball and hoop
+1f3d1 hockey stick and ball
+1f3d2 hockey stick and puck
 1f3b3 bowling
 1f3be tennis racket and ball
 1f3bf ski and ski boot
 1f3c2 snowboarder
 26f8 ice skate
 1f3c3 runner
+1f3cc golfer
 1f45f athletic shoe
 1f3c4 surfer
 1f3ca swimmer
@@ -726,6 +730,7 @@ trans {
 26fd fuel pump
 1f699 rv
 1f6b2 bicycle
+26f5 sailboat
 1f6a2 ship
 1f6f3 passenger ship
 1f6a4 speedboat

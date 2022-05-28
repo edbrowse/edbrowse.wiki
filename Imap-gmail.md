@@ -208,21 +208,16 @@ Server-side imap filters can do some of this work for you, but if you haven't se
 
 Warning: you may try to log in for imap or pop3, and google says your login or password is invalid, but you know it's right, it's the same credentials you use to sign in to email over the internet.
 Google insists on a 2 phase app password system for email clients.
-In other words, email clients have to use a separately generated password.
-I don't know how to do this and have it mesh with edbrowse, but for now, there is an easier way.
-Change your google security settings to allow "insecure access", as they call it, for mail clients.
-(I don't see how this is any less secure but that's my opinion.)
-Sign in to Google, and Click Security &gt; Basic settings.
-Under Less secure apps, select any mail client.
-When this is done you should be able to log in.
-
-If you are using 2-factor authentication on your Google account, the steps that you must take are different:
 
 1. Sign into your Google account.
 2. Go to the "security" section.
 3. Go to the "app password" section.
 4. Generate an app password. Use "Mail" for the app and "Other" for the device (if none of the device descriptions are suitable). Google will generate a password for you to use that is different from your main Google account password.
 5. Use this 16-character password in your Edbrowse configuration file.
+
+Warning: you must have two-step verification enabled, or you won't see an app password section at all.
+If you try to go to the apppasswords section directly by a url, it will say this feature is not available.
+You must activate two-step verification first, then you can generate an app password for edbrowse to use.
 
 Warning: you have to specifically allow pop3 access to your gmail, or pop3 won't work.
 
@@ -232,7 +227,7 @@ You can change the debug level during the imap session via the db[n] command at 
 If a mail server requires a secure connection, (most of them do), and edbrowse reports a missing or invalid certificate, there is a way around it.
 As a browser, you could use the vs command to disable verification of ssl connections, but that command is not available in the mail client.
 However, you can use the novs command in your config file.
-If imap.something.com is giving you trouble, put this in .ebrc.
+If imap.something.com is giving you certificate trouble, put this in .ebrc.
 
     novs = imap.something.com
 
