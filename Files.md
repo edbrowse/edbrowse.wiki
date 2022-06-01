@@ -215,7 +215,7 @@ If there is anything at all in the buffer, even a single byte, r dir1 reads the 
 
 If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command (after asking Edbrowse to set the environment variables) or with the `g` command on the  `special .. file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
 
-    # Move to the parent directory
+    # Move to the parent directory.
     # usage: <up
     function+up {
     db0
@@ -249,7 +249,7 @@ If you used the `g` command to open the current file or directory from its paren
 
 If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function opens the new file.
 
-    # Add a file to the current directory or to the directory containing the current file
+    # Add a file to the current directory or to the directory containing the current file.
     # usage: <a <file name>
     function+a {
     db0
@@ -277,7 +277,7 @@ This function copies the current file. If you are editing the file, the function
 
 If you associate "t" with copying and "c" with changing, you might want to rename the function to "t".
 
-    # Copy the current file
+    # Copy the current file.
     # usage: <c <relative file name of file>
     function+c {
     db0
@@ -303,7 +303,7 @@ If you associate "t" with copying and "c" with changing, you might want to renam
 
 This function opens a file or directory using a file reference that is relative to the current file or directory.
 
-    # Edit a file or directory
+    # Edit a file or directory.
     # usage: <e <relative file name of file or directory>
     function+e {
     db0
@@ -329,16 +329,18 @@ This function opens a file or directory using a file reference that is relative 
 
 This function moves a file with a reference that is  relative to the current file or directory.
 
-    # Move a file
+    # Move a file.
     # usage: <m <file name>
     function+m {
     db0
     lsX
     if(*) {
+    !mkdir -p "$(dirname "$EB_FILE/~0")"
     !mv "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
     rf
     e $EB_FILE/~0
     } else {
+    !mkdir -p "$(dirname "$EB_DIR/~0")"
     !mv "$EB_FILE" "$EB_DIR/~0"
     e $EB_DIR/~0
     }
