@@ -42,6 +42,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Add or remove a trailing newline](Add-or-remove-a-trailing-newline.md)
 * [Calculate with dc](Calculate-with-dc.md)
 * [Compare with saved file](Compare-with-saved-file.md)
+* [List unknown words](List-unknown-words.md)
 * [Timer](Timer.md)
 * [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04.md)
 * [Build edbrowse from source on Ubuntu 20.04](Build-edbrowse-from-source-on-Ubuntu-20.04.md)
