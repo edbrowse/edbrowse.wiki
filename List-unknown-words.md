@@ -35,4 +35,3 @@ Suppose that the buffer includes the words "word", "Word", and "WORD". Suppose t
     ^
     }
     }
-    
