@@ -12,7 +12,7 @@ Suppose that the buffer includes the words "word", "Word", and "WORD". Suppose t
     # List the words in the buffer.
     w999
     e999
-    ,s/ +/\n/gf
+    ,s/\s+/\n/gf
     ,s/^[^[:alpha:]]+//gf
     v/^https?:\/\//fs/[^[:alpha:]]+$//gf
     g/^$/fd
@@ -34,4 +34,3 @@ Suppose that the buffer includes the words "word", "Word", and "WORD". Suppose t
     ^
     }
     }
-    
