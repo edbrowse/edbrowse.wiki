@@ -2,20 +2,26 @@ Lines usually end with a newline character. So a text file usually ends with a n
 
 ## Add a trailing newline to the end of a buffer
 
-    # Add a trailing newline to the end of a buffer
-    # usage: <at
-    function:at {
-    $s/$/\n/f
-    $g/^$/f d
-    }
-
-## Remove a trailing newline from the end of a buffer
-
     # Remove a trailing newline from the end of a buffer
     # usage: <rt
     function:rt {
     db0
     $X
-    r !echo -n "$EB_DOT"
+    .v/^$/fr !echo -n "$EB_DOT"
+    if(*) {
     -d
+    }
+    }
+
+## Remove a trailing newline from the end of a buffer
+
+    # Add a trailing newline to the end of a buffer
+    # usage: <at
+    # This function uses the label z.
+    function:at {
+    $X
+    kz
+    s/$/\n\n/f
+    'z+X
+    ;g/^$/fd
     }
