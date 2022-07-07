@@ -12,6 +12,9 @@ These functions make it easier to search with DuckDuckGo. The functions move to 
     i2*
     g/h2 Ad/X
     /h2 {/
+    if(?) {
+    /^No results\.$/f
+    }
     }
 
     # Search for the contents of the current line using DuckDuckGo.
@@ -28,4 +31,7 @@ These functions make it easier to search with DuckDuckGo. The functions move to 
     i2*
     g/h2 Ad/X
     /h2 {/
+    if(?) {
+    /^No results\.$/f
+    }
     }
