@@ -25,7 +25,7 @@ Suppose that the buffer includes the words "linux", "Linux", "LINUX", "word", "W
     q999
     bw
     enew
-    r ~/temporary_file_$PPID.txt
+    r !cat ~/temporary_file_$PPID.txt
     !rm ~/temporary_file_$PPID.txt
     bw
     # Delete the next line if you do not want this feedback.
