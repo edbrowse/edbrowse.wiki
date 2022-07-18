@@ -37,6 +37,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Dictionary Lookup](Dictionary.md)
 * [Combine WordPress blog posts](Combine-WordPress-blog-posts.md)
 * [Write the current URL](Write-the-current-URL.md)
+* [Manage nojs and js entries](Manage-nojs-and-js-entries.md)
 * [Send the same email message to each recipient in a list](Send-the-same-email-message-to-each-recipient-in-a-list.md)
 * [Enclose the current line with tags](Enclose-the-current-line-with-tags.md)
 * [Add or remove a trailing newline](Add-or-remove-a-trailing-newline.md)
