@@ -10,8 +10,8 @@ This function makes it easier to search Wiktionary.
     sw+
     /^1\. /fX
     if(*) {
-    ?^h\d ?
-    /^1\. /f
+    ?^h\d ?f
+    /^\(\d+\. \|h\d \)/
     } else {
     /^</ i3*
     /^-/fX
