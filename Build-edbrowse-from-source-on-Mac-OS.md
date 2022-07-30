@@ -4,7 +4,7 @@ it at [brew.sh](https://brew.sh/).
 Before building edbrowse, you will need to install the following packages:
 
 ```shell
-brew install pcre2 tidy-html5 unixodbc
+brew install pcre2 unixodbc
 ```
 
 Next, clone edbrowse and a patched quickjs:
