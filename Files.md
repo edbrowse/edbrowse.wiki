@@ -1,4 +1,4 @@
-# edbrowse as a file namager
+# edbrowse as a file manager
 
 Every computer provides some sort of file manager, where you can roam around in your directories, jump into files, rename files, run programs on files, check their sizes and timestamps, delete files, etc.
 edbrowse provides this functionality, using the same ed interface that we've seen before, when editing a file, browsing a web page, filling out a form, and so on.
