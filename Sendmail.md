@@ -236,16 +236,13 @@ Shows the to field and the subject and date - whom did you send the message to a
     
     # Go to the unformatted message.
     # usage: <uf
-    # This function uses session 999 and the label z.
+    # This function uses session 999.
     function+uf {
     db0
-    kz
-    -X
+    .g/^Unformatted \d{5}\.\d{5}$/f.w999
     if(?) {
-    }
     /^Unformatted \d{5}\.\d{5}$/fw999
-    if(*) {
-    'zX
+    }
     e999
     s/^Unformatted \(\d{5}\).*/\/.Trash\/rawmail\/$1/f
     0r !echo $HOME
@@ -261,8 +258,5 @@ Shows the to field and the subject and date - whom did you send the message to a
     if(?) {
     ^
     !echo not found
-    }
-    } else {
-    'zX
     }
     }
