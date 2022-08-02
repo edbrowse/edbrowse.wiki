@@ -244,6 +244,7 @@ Shows the to field and the subject and date - whom did you send the message to a
     if(?) {
     }
     /^Unformatted \d{5}\.\d{5}$/fw999
+    if(*) {
     'zX
     e999
     s/^Unformatted \(\d{5}\).*/\/.Trash\/rawmail\/$1/f
@@ -257,4 +258,11 @@ Shows the to field and the subject and date - whom did you send the message to a
     q999
     bw
     nostack g
+    if(?) {
+    ^
+    !echo not found
+    }
+    } else {
+    'zX
+    }
     }
