@@ -260,3 +260,31 @@ Shows the to field and the subject and date - whom did you send the message to a
     !echo not found
     }
     }
+
+## Functions to quote a message when replying.
+
+When you have already used the `re` or `rea` commands to start a reply to a message, you can quote the message with the `qm` function. You can use the `re` function to issue the `re` command and then quote the message. You can use the `rea` function to issue the `rea` command and then quote the message.
+
+    # Quote the message.
+    # usage: <qm
+    function+qm {
+    1X
+    /^$/fX
+    +,$s/^/> /f
+    1X
+    /^$/X
+    }
+
+    # Start a reply and quote the message.
+    # usage: <re
+    function+re {
+    re
+    <qm
+    }
+
+    # Start a reply to all and quote the message.
+    # usage: <rea
+    function+rea {
+    re
+    <qm
+    }
