@@ -232,7 +232,7 @@ This is the only time I know of where you would want to see the recipient of an 
 
 Shows the to field and the subject and date - whom did you send the message to and what was the subject and date?
 
-    ## Function to go to an unformatted message from a formatted message
+## Function to go to an unformatted message from a formatted message
     
     # Go to the unformatted message.
     # usage: <uf
