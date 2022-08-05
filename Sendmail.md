@@ -261,6 +261,26 @@ Shows the to field and the subject and date - whom did you send the message to a
     }
     }
 
+## Function to convert the HTML part of a multipart message to an attachment
+
+When an unformatted message is a  multipart message with plain text and HTML parts, you might want to browse just the plain text part or browse the plain text and HTML parts in separate sessions. You can use this function to treat the HTML part as an attachment. When `edbrowse` prompts you to give the attachment a name, you can use `x` to discard the attachment or `e` to open the attachment in a new session.
+
+    # Convert the HTML part of a message into an attachment.
+    # usage: <ahp
+    function+ahp {
+    ub
+    if(?) {
+    }
+    1X
+    /Content-Type:.* *text\/html/ifX
+    if(*) {
+    /^$/X
+    s/^/Content-Disposition: attachment; filename="message.html"\n/f
+    bw
+    }
+    b
+    }
+
 ## Functions to quote a message when replying
 
 When you have already used the `re` or `rea` commands to start a reply to a message, you can quote the message with the `qm` function. You can use the `re` function to issue the `re` command and then quote the message. You can use the `rea` function to issue the `rea` command and then quote the message.
