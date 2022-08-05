@@ -1,4 +1,4 @@
-You can use this simple function to print the length of the longest line in the buffer.
+You can use this simple function to print the length of the longest line in the buffer. The function uses `awk`. Not all `awk` implementations handle multibyte characters and so give a length in bytes rather than characters. `gawk` can handle multibyte characters.
 
     # Print the maximum line length.
     # usage: <maxll
