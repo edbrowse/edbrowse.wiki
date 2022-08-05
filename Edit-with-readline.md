@@ -4,7 +4,7 @@ You can use this simple function to edit the text of the current line with `read
     # usage: <el
     function+el {
     db0
-    r !bash -c 'read -e -i "$EB_DOT" line; echo $line'
+    r !bash -c 'read -er -i "$EB_DOT" line; echo $line'
     -X
     if(*) {
     d
