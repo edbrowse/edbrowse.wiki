@@ -309,25 +309,34 @@ When you have already used the `re` or `rea` commands to start a reply to a mess
     <qm
     }
 
-## Function to generate the text part of a multipart message from the alternate part
+## Function to generate the text part of a multipart message from the alternative part
 
-When you specify an alternate part for a multipart message in a file on a line beginning "Alt:", you can use this function to generate a text part.
-
-    # Generate the plain text part of a multipart message from the alternate part.
+    # Generate the plain text part of a multipart message from the alternative part.
     # usage: <gtp
     # This function uses session 999.
     function:gtp {
     db0
     H-
     sw+
+    $X
     /^Alt:/ifX
     if(*) {
+    .g/^Alt: *\d{1,3} *$/ifX
+    if(*) {
+    enum
+    w999
+    eret
+    /^Sub\(ject\)?:/ifX
+    e999
+    } else {
     .w999
     /^Sub\(ject\)?:/ifX
     e999
     s/^Alt: *//if
     bw
     g
+    }
+    fll 72
     b
     eret
     r999
