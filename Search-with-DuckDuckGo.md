@@ -6,8 +6,10 @@ These functions make it easier to search with DuckDuckGo. The functions move to 
     db0
     H-
     js-
-    b https://www.duckduckgo.com/~0
-    1X
+    b https://www.duckduckgo.com/
+    sw+
+    /<>/f i1=~0
+    i2*
     /^h2 /
     }
 
@@ -20,10 +22,9 @@ These functions make it easier to search with DuckDuckGo. The functions move to 
     .w999
     b https://www.duckduckgo.com/
     sw+
-    /<>/ i1<999
+    /<>/f i1<999
     i1/$/ ~0/f
     q999
     i2*
-    1X
     /^h2 /
     }
