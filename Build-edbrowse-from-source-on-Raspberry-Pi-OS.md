@@ -98,9 +98,9 @@ Get the latest files from the quickjs repository:
 
 `$ git pull`
 
-If no files have changed, you need not build  quickjs again.
+If no files have changed, you need not build quickjs again.
 
-If files have changed, build  quickjs:
+If files have changed, build quickjs:
 
 `$ make`
 
