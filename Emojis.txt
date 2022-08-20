@@ -719,6 +719,7 @@ trans {
 2708 airplane
 1f6eb airplane leaving
 1f6ec airplane arriving
+1f681 helicopter
 1f680 rocket
 1f682 steam locomotive
 1f690 minibus

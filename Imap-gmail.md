@@ -21,10 +21,19 @@ If you type h for help, the following help screen appears.
     h       print this help message
     q       quit this program
     space   read more of this email
+    g       go to top
+    t       read as plain text
     n       next email
     d       delete this email
     w       write this email to a file and delete it
     u       write this email unformatted to a file and delete it
+
+Most emails come in html format.
+You don't see the tags; edbrowse formats it for you.
+Sometimes there is a plain text version.
+You can access this with the t command.
+However, sometimes there is no plain text version, and sometimes it is supremely unhelpful:
+"This email is in html, please enable html on your mail client."
 
 If an email has been saved in a local file, and you are viewing that file under edbrowse,
 the re command allows you to reply to this email.
@@ -185,6 +194,7 @@ Consider the following imap help screen, produced by typing h.
     b       batch move or delete
     f       from move or delete
     space or g   read and manage this email
+    t   read as plain text
     /       search for words in subject, from, or body
     w       write this email to a file
     W       write this email to a file and delete it
