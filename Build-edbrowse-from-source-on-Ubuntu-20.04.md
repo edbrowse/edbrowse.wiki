@@ -26,31 +26,11 @@ Install packages that edbrowse uses:
 
 `$ sudo apt install unixodbc-dev -y`
 
-## Copy the source files for quickjs and edbrowse
+## Build quickjs
 
 Create a copy of the files in the quickjs repository:
 
 `$ git clone https://github.com/bellard/quickjs`
-
-Create a copy of the files in the edbrowse repository:
-
-`$ git clone https://github.com/CMB/edbrowse`
-
-## Prepare quickjs to work with edbrowse
-
-Change to the edbrowse subdirectory:
-
-`$ cd edbrowse`
-
-Run a Bash script to change a quickjs source file:
-
-`$ tools/quickjobfixup`
-
-Return to the parent directory:
-
-`$ cd ..`
-
-## Build quickjs
 
 Change to the quickjs subdirectory:
 
@@ -65,6 +45,10 @@ Return to the parent directory:
 `$ cd ..`
 
 ## Build and install edbrowse
+
+Create a copy of the files in the edbrowse repository:
+
+`$ git clone https://github.com/CMB/edbrowse`
 
 Change to the edbrowse/src subdirectory:
 
