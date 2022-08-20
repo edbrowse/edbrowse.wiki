@@ -34,17 +34,13 @@ Change to the quickjs subdirectory:
 
 `$ cd quickjs`
 
-Check whether the build process uses the atomic library:
-
-`$ grep "^LIBS=.*-latomic" Makefile`
-
-If this command gives no output, make the build process use the atomic library by adding " -latomic" to the end of the line that starts "LIBS=" in the file "Makefile":
-
-`$ sed -i '/^LIBS=/s/$/ -latomic/' Makefile`
-
 Build quickjs:
 
 `$ make`
+
+If this generates a lot of atomic undefines, and it probably will on the pi:
+
+`$ make EXTRA_LIBS=-latomic`
 
 Return to the parent directory:
 
@@ -102,7 +98,7 @@ If no files have changed, you need not build quickjs again.
 
 If files have changed, build quickjs:
 
-`$ make`
+`$ make EXTRA_LIBS=-latomic`
 
 Return to the parent directory:
 
