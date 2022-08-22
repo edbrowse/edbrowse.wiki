@@ -35,6 +35,21 @@ You can access this with the t command.
 However, sometimes there is no plain text version, and sometimes it is supremely unhelpful:
 "This email is in html, please enable html on your mail client."
 
+If you save an email to a file that already exists, the email is appended, with a line of equal signs as delimiter.
+This can happen when the email is directed to a file by a filter,
+in your config file or implied by your address book.
+For example, consider this line in my .ebrc.
+
+    Scientific American Newsletters > -sciam
+
+Each issue is saved unformatted, as indicated by the minus sign.
+If I don't get around to reading them for a week or two, the sciam file could contain several issues.
+Use the csplit command to separate them, like this.
+
+    csplit --suppress-matched sciam /======================================================================/ '{*}'
+
+Now each issue can be read, clicking on the articles of interest, and then deleted.
+
 If an email has been saved in a local file, and you are viewing that file under edbrowse,
 the re command allows you to reply to this email.
 Use rea to reply all.
@@ -50,7 +65,7 @@ if that is what you wish to do.
 
 It is generally safe to save the mail formatted, via the w command,
 because an unformatted copy is stored in ~/.trash/rawmail,
-just in case you need it in the future.
+in case you need it in the future.
 
 Imap is an entirely different philosophy.
 The server retains your emails, and you can view them from many different devices:
