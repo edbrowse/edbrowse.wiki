@@ -40,6 +40,10 @@ Build quickjs:
 
 `$ make`
 
+If this generates a lot of atomic undefines:
+
+`$ make EXTRA_LIBS=-latomic`
+
 Return to the parent directory:
 
 `$ cd ..`
