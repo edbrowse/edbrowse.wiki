@@ -29,6 +29,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Debugging complicated javascript issues](Nasa.md)
 * [Browse documents](Browse-documents.md)
 * [Quit sessions](Quit-sessions.md)
+* [Write even an empty file](Write-even-an-empty-file.md)
 * [Count matches](Count-matches.md)
 * [Search across sessions](Search-across-sessions.md)
 * [Search with DuckDuckGo](Search-with-DuckDuckGo.md)
