@@ -26,6 +26,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Accessing facebook.com](Facebook.md)
 * [Imap Client, gmail in particular](Imap-gmail.md)
 * [Sending email through edbrowse](Sendmail.md)
+* [IRC Client](Irc.md)
 * [Debugging complicated javascript issues](Nasa.md)
 * [Browse documents](Browse-documents.md)
 * [Quit sessions](Quit-sessions.md)
