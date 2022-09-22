@@ -76,9 +76,9 @@ Here are some examples from my config file.
     function:ebwho {
     # who is on edbrowse chat
     e8
-a
-:names #edbrowse
-.
+    a
+    :names #edbrowse
+    .
     w
     e9
     }
@@ -92,9 +92,9 @@ a
     function:skwho {
     # who is on speakup chat
     e18
-a
-:names #speakup
-.
+    a
+    :names #speakup
+    .
     w
     e19
     }
