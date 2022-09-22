@@ -16,6 +16,8 @@ Use domain:port for a different port; default is 6667.
 The group is optional.
 If you don't specify a group on the irc line,
 You will have to send :j group to the server.
+Note, these groups are also called channels in the irc world.
+I may use these terms interchangeably.
 
 Sessions 8 and 9 are created or commandeered for this irc chat.
 Session 9 is readonly; although you can delete lines if you wish.
@@ -23,8 +25,8 @@ IRC comments are appended to this buffer as they arrive.
 If you are at the end of buffer, just hit return to see if anything new has come in.
 Switch to other sessions, do some work,
 then go back to session 9 and hit return.
-You may want an instance of edbrowse in its own console,
-to run all your irc sessions.
+You may want an instance of edbrowse running in its own console,
+to manage all your irc sessions.
 
 Session 8 is for your input. Create some text, then type w to send.
 The text will go away as it is sent to the server.
@@ -36,13 +38,15 @@ and the other session is no longer in irc mode. It is simply text.
 However, q is not allowed in session 8.
 It is too easy to send some text and then quit by accident,
 typing w and then q out of habit.
+I've done it many times.
+If you wish to quit session 8, and keep session 9,
+retaining a log of the irc chat, type q8 from any session other than 8.
 
 This capability uses sockets directly, and does not go through curl.
 Thus cookies are not involved, nor proxies, nor ssl,
 nor other features of curl.
 
 Edbrowse recognizes some shorthand colon commands when sending to the server.
-
 We already mentioned :j group, which joins a group.
 The file names of sessions 8 and 9 will change when you join a group.
 
@@ -50,9 +54,15 @@ The file names of sessions 8 and 9 will change when you join a group.
 (This is open source software that I borrowed.)
 
 :m nickname text, sends a private message to a person on your chat session.
+Others will not see this message.
 
 :s group, switches to a different group.
-It is possible to join multiple groups in the same irc session.
+It is possible to join multiple groups through the same irc session,
+assuming they are on the same irc server.
+Use :s to switch between these groups,
+so that your messages go out on the correct channels.
+The filename will reflect the active group.
+Type f to see which group you are sending to.
 
 Functions can establish and monitor your irc sessions.
 Here are some examples from my config file.
@@ -66,7 +76,9 @@ Here are some examples from my config file.
     function:ebwho {
     # who is on edbrowse chat
     e8
-    r !echo ":names #edbrowse"
+a
+:names #edbrowse
+.
     w
     e9
     }
@@ -80,7 +92,9 @@ Here are some examples from my config file.
     function:skwho {
     # who is on speakup chat
     e18
-    r !echo ":names #speakup"
+a
+:names #speakup
+.
     w
     e19
     }
@@ -88,11 +102,27 @@ Here are some examples from my config file.
 My nickname on the #speakup channel has a password, my nickname on the #edbrowse channel does not.
 thus ebirc doesn't need a password.
 
-Using the r command to insert some text is temporary, and awkward, because scripts don't admit the a command yet.
-This is a way to inject text into an empty buffer.
-The script takes you to the receiving buffer, but since traffic is asynchronous, you have to hit return to see the members on your chat.
+The ebwho script takes you to the receiving buffer, but since traffic is asynchronous, you have to hit return to see the members on your chat.
 
 You can conect to many irc servers in parallel; performance will not degrade.
 In this example I connect to two servers, using sessions 8 and 9, and sessions 18 and 19.
 I frequent the first group more often, thus the convenient single-digit session numbers.
+
+
+It is possible to multiplex some or all of the output from different irc
+servers into one window. This has the advantage of watching for irc responses in one place.
+Just hit return and see if anyone has commented, from any of your groups.
+However, you have to determine the origin of each comment,
+and move to the correct send buffer, to respond on the corresponding server.
+Some people like to multiplex, some people find it confusing.
+Commands like these will multiplex the output in buffer 9.
+
+    irc 7 9 foo.bar.org nickname group1
+    irc 8 9 hork.snork.net nickname group2
+
+The bflist command will include:
+
+    7: group1 send
+    8: group2 send
+    9: group1 group2 receive
 
