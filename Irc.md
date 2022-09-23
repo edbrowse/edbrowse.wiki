@@ -69,34 +69,34 @@ Here are some examples from my config file.
 
     function+ebirc {
     # set up edbrowse irc
-    irc 8 9 irc.libera.chat eklhad #edbrowse
-    e9
+      irc 8 9 irc.libera.chat eklhad #edbrowse
+      e9
     }
 
     function:ebwho {
     # who is on edbrowse chat
-    e8
-    a
-    :names #edbrowse
-    .
-    w
-    e9
+      e8
+      a
+      :names #edbrowse
+      .
+      w
+      e9
     }
 
     function+skirc {
     # set up skeakup irc
-    irc 18 19 irc.oftc.net eklhad:xxx #speakup
-    e19
+      irc 18 19 irc.oftc.net eklhad:xxx #speakup
+      e19
     }
 
     function:skwho {
     # who is on speakup chat
-    e18
-    a
-    :names #speakup
-    .
-    w
-    e19
+      e18
+      a
+      :names #speakup
+      .
+      w
+      e19
     }
 
 My nickname on the #speakup channel has a password, my nickname on the #edbrowse channel does not.
@@ -126,3 +126,23 @@ The bflist command will include:
     8: group2 send
     9: group1 group2 receive
 
+You can monitor an irc session while doing other work, or simply listening to music.
+This script will notify you when messages come in, however, it locks up this instance of edbrowse.
+That's fine if edbrowse is dedicated to irc.
+Multiplex all your irc channels into one buffer, so that this script watches them all.
+
+    function+monirc {
+    # monitor irc, assumes you are in an irc output session
+      db0
+      $X
+      +p
+      while(?) {
+        sleep 50
+        +p
+      }
+      !some shell command that will notify you
+    }
+
+You must use the internal sleep function here.
+!sleep 50 won't work at all.
+It locks up all of edbrowse, and irc messages do not roll in.
