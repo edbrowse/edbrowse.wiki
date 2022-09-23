@@ -42,7 +42,7 @@ Then, we can send the message to each recipient in the list with:
     # Change the next line to send from a specific mail account.
     sm
     # Uncomment and edit the next line if you want to wait between sending messages, perhaps because your mail provider limits the number of messages that you can send during a period.
-    #!sleep 60
+    #sleep 60
     d
     e~2
     # Remove the next line if you do not want this progress indicator.
