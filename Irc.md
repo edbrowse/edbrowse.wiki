@@ -140,7 +140,11 @@ Multiplex all your irc channels into one buffer, so that this script watches the
         sleep 50
         +p
       }
-      !some shell command that will notify you
+      # some shell command that will notify you
+      # alert
+      !echo '\a'
+      # use espeak to output the new message
+      !espeak "$EB_DOT"
     }
 
 You must use the internal sleep function here.
