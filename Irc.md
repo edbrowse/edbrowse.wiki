@@ -150,3 +150,11 @@ Multiplex all your irc channels into one buffer, so that this script watches the
 You must use the internal sleep function here.
 !sleep 50 won't work at all.
 It locks up all of edbrowse, and irc messages do not roll in.
+
+You can see the channels in a multiplexed buffer by using + on the domain.
+
+    irc 8 9 hork.snork.net+ nickname group2
+
+Each message from this connection begins with group2, thus identifying the source.
+This is ideal when the majority of messages come from group1, and you don't want to hear group1 over and over again, but you want to be aware of sparse messages that come from group2.
+In my case, there are users in both groups, presenting the same nickname, so disambiguation can be helpful.
