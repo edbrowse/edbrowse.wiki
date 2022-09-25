@@ -158,3 +158,17 @@ You can see the channels in a multiplexed buffer by using + on the domain.
 Each message from this connection begins with group2, thus identifying the source.
 This is ideal when the majority of messages come from group1, and you don't want to hear group1 over and over again, but you want to be aware of sparse messages that come from group2.
 In my case, there are users in both groups, presenting the same nickname, so disambiguation can be helpful.
+
+You can use this function to send a message to the edbrowse IRC channel without manually switching sessions.
+
+    # Send to edbrowse IRC.
+    # usage: <seb <message>
+    function+seb {
+    e8
+    a
+    ~0
+    .
+    w
+    e9
+    +
+    }
