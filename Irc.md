@@ -163,12 +163,26 @@ You can use this function to send a message to the edbrowse IRC channel without 
 
     # Send to edbrowse IRC.
     # usage: <seb <message>
-    function+seb {
+    function:seb {
     e8
     a
     ~0
     .
+    fll 400
+    ,bl
     w
     e9
     +
+    }
+
+You can use this function to quit the edbrowse IRC sessions.
+
+    # Quit edbrowse IRC sessions.
+    # usage: <qebirc
+    # This function uses session 999.
+    function+qebirc {
+    e999
+    q8
+    q9
+    q
     }
