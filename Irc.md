@@ -84,7 +84,7 @@ Here are some examples from my config file.
     }
 
     function+skirc {
-    # set up skeakup irc
+    # set up speakup irc
       irc 18 19 irc.oftc.net eklhad:xxx #speakup
       e19
     }
