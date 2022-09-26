@@ -151,6 +151,18 @@ You must use the internal sleep function here.
 !sleep 50 won't work at all.
 It locks up all of edbrowse, and irc messages do not roll in.
 
+IRC servers send explicit ping messages periodically, and they expect a pong in return.
+If they don't get a pong, they drop your connection, and you have to sign in again.
+that's not a big deal, but is somewhat annoying.
+These messages can be seen at db4 or higher.
+This is consistent with other internet traffic, e.g. showing http or imap headers at db4.
+With this in mind, you should not lock up your edbrowse process fore more than a few seconds.
+I already warned about !sleep 50.
+This puts edbrowse to sleep, completely, for 50 seconds, and pong is not returned, and the connection drops.
+Some websites are slow to render, especially if they are javascript intensive.
+You can browse the web, but it is best to avoid these busy websites.
+As mentioned before, i have an edbrowse process dedicated to irc, and I don't use it for much else.
+
 You can see the channels in a multiplexed buffer by using + on the domain.
 
     irc 8 9 hork.snork.net+ nickname group2
@@ -186,3 +198,4 @@ You can use this function to quit the edbrowse IRC sessions.
     q9
     q
     }
+
