@@ -360,7 +360,6 @@ face {
 263a white smiling face
 1f600 grin
 1f601 grin smile
-1f638 grin with smiling eyes
 1f929 grin with star eyes
 1f92a grin large eye small eye
 1f60f smirk
@@ -446,10 +445,11 @@ face {
 
 #  don't we love our cats
 catface {
+1f638 grin with smiling eyes
+1f639 tears of joy
 1f63a smile with open mouth
 1f63b smile with heart eyes
 1f63c wry smile
-1f639 tears of joy
 1f640 weary
 }
 
