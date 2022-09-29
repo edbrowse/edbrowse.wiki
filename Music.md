@@ -40,7 +40,7 @@ Start playing a song in console 4, then pause.
 Switch to console 5 and start playing a song in console 5.
 Signal 10 now switches between the two songs.
 
-If your sound card is monogomous, and you are determined to play multiple songs at once, you can vector through play, like this.
+If your sound card is monogamous, and you are determined to play multiple songs at once, you can vector through play, like this.
 
     mpg123 -q -s foo.mp3 | play -t raw -b 16 -c 2 -e signed -q -r 44100 -
     mpg123 -q -s bar.mp3 | play -t raw -b 16 -c 2 -e signed -q -r 44100 -
@@ -123,6 +123,16 @@ To listen to streams through edbrowse, put something like this in your .ebrc fil
 mpv, a successor to mplayer, can be used as the program in the descriptor above.
 The arguments are the same.
 mpv has more options and capabilities.
+
+A monogamous sound card can cause all sorts of trouble for blind people using a software synthesizer.
+Your speech has to vector through play, and your music as well, and all your edbrowse bluggins.
+Even if you have an external symthesizer, you might listen to music and browse the web at the same time.
+If you want to play a sound file or some instructions from a web page, the streams will collide.
+Even if you pause the music, it still holds the device open.
+as before, everything has to go through play, which multiplexes all the streams and sends them through one channel to the sound card.
+I don't even know how to send the output of mpv through play.
+Yeah, it's easier if you don't have to do this.
+Multiple programs can open the sound card simultaneously on the pi.
 
 Here is an assortment of
 [radio stations](http://apps.bmcginty.us/cgi-bin/radio.cgi).
