@@ -50,11 +50,7 @@ Edbrowse recognizes some shorthand colon commands when sending to the server.
 We already mentioned :j group, which joins a group.
 The file names of sessions 8 and 9 will change when you join a group.
 
-:l is a lock command, which I don't understand.
-(This is open source software that I borrowed.)
-
-:m nickname text, sends a private message to a person on your chat session.
-Others will not see this message.
+:l leaves a group. This is the opposite of :j.
 
 :s group, switches to a different group.
 It is possible to join multiple groups through the same irc session,
@@ -63,6 +59,9 @@ Use :s to switch between these groups,
 so that your messages go out on the correct channels.
 The filename will reflect the active group.
 Type f to see which group you are sending to.
+
+:m nickname text, sends a private message to a person on your chat session.
+Others will not see this message.
 
 Functions can establish and monitor your irc sessions.
 Here are some examples from my config file.
