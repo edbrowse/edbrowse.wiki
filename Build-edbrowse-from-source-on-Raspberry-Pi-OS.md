@@ -6,19 +6,19 @@ Before installing packages, it is a good idea to update the package list:
 
 `$ sudo apt update`
 
-Install the GCC compiler:
-
-`$ sudo apt install gcc -y`
-
 Install the git version control system:
 
 `$ sudo apt install git -y`
 
+Install the GCC compiler:
+
+`$ sudo apt install gcc -y`
+
 Install packages that edbrowse uses:
 
-`$ sudo apt install libpcre2-dev -y`
-
 `$ sudo apt install libcurl4-gnutls-dev -y`
+
+`$ sudo apt install libpcre2-dev -y`
 
 `$ sudo apt install libreadline-dev -y`
 
@@ -52,9 +52,9 @@ Create a copy of the files in the edbrowse repository:
 
 `$ git clone https://github.com/CMB/edbrowse`
 
-Change to the edbrowse/src subdirectory:
+Change to the edbrowse subdirectory:
 
-`$ cd edbrowse/src`
+`$ cd edbrowse`
 
 Build edbrowse:
 
@@ -66,7 +66,7 @@ Install edbrowse:
 
 Return to the parent directory:
 
-`$ cd ../..`
+`$ cd ..`
 
 Start edbrowse:
 
@@ -116,13 +116,9 @@ If no files have changed, you need not build and install edbrowse again.
 
 If files have changed, build and install edbrowse:
 
-`$ cd src`
-
 `$ make`
 
 `$ sudo make install`
-
-`$ cd ..`
 
 Return to the parent directory:
 
