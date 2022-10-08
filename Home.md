@@ -50,6 +50,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [List unknown words](List-unknown-words.md)
 * [Sort lines](Sort-lines.md)
 * [Timer](Timer.md)
+* [Build edbrowse from source on Debian 11](Build-edbrowse-from-source-on-Debian-11.md)
 * [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04.md)
 * [Build edbrowse from source on Ubuntu 20.04](Build-edbrowse-from-source-on-Ubuntu-20.04.md)
 * [Build edbrowse from source on Mac OS](Build-edbrowse-from-source-on-Mac-OS.md)
