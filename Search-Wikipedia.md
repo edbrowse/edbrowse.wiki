@@ -22,7 +22,7 @@ This function makes it easier to search Wikipedia. If the search terms match a p
     /^{Jump to navigation}/fX
     /./f
     } else {
-    /* {/
+    /^{/
     }
     } else {
     /results/f
