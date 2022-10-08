@@ -359,3 +359,35 @@ When you have already used the `re` or `rea` commands to start a reply to a mess
     q999
     }
     }
+
+## Function to open the address book
+
+You can use the `adbook` keyword to specify an address book in your configuration file. You can use this function to open this address book.
+
+    # Open address book.
+    # usage: <ab
+    function+ab {
+    db0
+    H-
+    bw
+    e -c
+    if(?) {
+    enew
+    e -c
+    }
+    sw+
+    /^\s*adbook\s*=\s*/fX
+    if(*) {
+    s/^\s*adbook\s*=\s*//f
+    .g/^~/fX
+    if(*) {
+    s/^~//f
+    -r !echo "$HOME"
+    j
+    }
+    bw
+    nostack g
+    } else {
+    !echo no address book found
+    }
+    }
