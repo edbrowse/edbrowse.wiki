@@ -125,7 +125,7 @@ The arguments are the same.
 mpv has more options and capabilities.
 
 A monogamous sound card can cause all sorts of trouble for blind people using a software synthesizer.
-Your speech has to vector through play, and your music as well, and all your edbrowse bluggins.
+Your speech has to vector through play, and your music as well, and all your edbrowse plugins.
 Even if you have an external symthesizer, you might listen to music and browse the web at the same time.
 If you want to play a sound file or some instructions from a web page, the streams will collide.
 Even if you pause the music, it still holds the device open.
@@ -192,5 +192,4 @@ But remember, this is not directory mode.
 It's just a file.
 Deleting a line will not delete the file, and changing a line will not rename the file.
 So in some sense it is safer than directory mode.
-
 
