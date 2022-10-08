@@ -3,7 +3,9 @@ This simple function quits sessions until it reaches a session that contains a b
     # Quit sessions
     # usage: <q
     function+q {
+    db0
     while(*) {
     q
     }
+    f
     }
