@@ -1,4 +1,4 @@
-This simple function quits sessions until it reaches a session that contains a buffer with unwritten changes. When a buffer has unwritten changes, you can use the `bw` command to tell Edbrowse to assume that it has written the changes or you can use the `w` command to write the changes to a file. After using either of these commands, start the function again to quit more sessions.
+This simple function quits sessions until it reaches a session that contains a buffer with unwritten changes. When a buffer has unwritten changes, you can use the `w` command to write the changes to a file. Start the function again to quit the current session and continue quitting sessions.
 
     # Quit sessions
     # usage: <q
@@ -8,4 +8,5 @@ This simple function quits sessions until it reaches a session that contains a b
     q
     }
     f
+    bw
     }
