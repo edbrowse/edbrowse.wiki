@@ -20,11 +20,11 @@ Install packages that edbrowse uses:
 
 `$ sudo apt install libcurl4-openssl-dev -y`
 
-`$ sudo apt install libssl-dev -y`
-
 `$ sudo apt install libpcre2-dev -y`
 
 `$ sudo apt install libreadline-dev -y`
+
+`$ sudo apt install libssl-dev -y`
 
 `$ sudo apt install unixodbc-dev -y`
 
