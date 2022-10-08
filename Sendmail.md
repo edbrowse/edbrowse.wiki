@@ -389,5 +389,6 @@ You can use the `adbook` keyword to specify an address book in your configuratio
     nostack g
     } else {
     !echo no address book found
+    ^
     }
     }
