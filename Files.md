@@ -1,7 +1,7 @@
 # edbrowse as a file manager
 
 Every computer provides some sort of file manager, where you can roam around in your directories, jump into files, rename files, run programs on files, check their sizes and timestamps, delete files, etc.
-edbrowse provides this functionality, using the same ed interface that we've seen before, when editing a file, browsing a web page, filling out a form, and so on.
+edbrowse provides this functionality using the same ed interface that we've seen before: when editing a file, browsing a web page, filling out a form, etc.
 In other words, edbrowse attempts to be seamless in its user interface, wherein you learn one way of interacting with your computer, and use it over and over again.
 
 The first step is to edit a directory.
@@ -17,33 +17,40 @@ All the regular expressions apply.
 When you find the file you want, you can view it, or edit it, with the g command.
 This is similar to g on a web page, that goes to the referenced web page through a hyperlink.
 And like browsing, the ^ command takes you back.
-When you are done viewing or editing the file, type ^ to go back to the directory listing.
+In other words, when you are done viewing or editing the file, type ^ to go back to the directory listing.
 You can then move to another file in that directory.
 
 What if that file is actually a subdirectory.
-g takes you to that directory, just as you might expect.
+g takes you to that directory, as you might expect.
 A new list of files appears.
 Type ^ to go back to your original directory.
 Thus you can drill down, and go back up, and explore your entire directory tree.
+
+Use the up command to go up in the directory tree, without losing the directory below.
+This is similar to going up and down in a browser's history.
+Type hist to see the history of your directories.
+A star will appear by the directory you are currently in.
+However, if you descend into a new directory, using the g command, the lower directories that you visited before are gone.
+This is how other browsers manage their history sessions, so it is consistent with software you might be familiar with.
 
 Hidden files do not appear by default, but you can change that with the hf command.
 Type hf, and rf to refresh, and the visible files appear, plus the hidden files.
 These begin with . on a nix filesystem, or they have the hidden attribute set on a vfat-derived filesystem.
 I deliberately omit the file called ., because that is your current directory, and you're already looking at that.
 .. takes you to the parent directory.
-You probably don't want to do this if you got here by typing g on this directory from the parent directory.
-In that case just type ^ to go back.
-But if you jumped into this directory from the command line, whence there is no back key,
+You probably don't want to do this if you got here by typing g from the parent directory.
+In that case just type ^ to go back, or up to go back while keeping this directory in memory.
+However, if you jumped into this directory from the command line, whence there is no back key,
 then use .. to go up to the parent directory.
 
 The g command on a file will run a plugin for that file, if one exists.
 For instance, if a file ends in .mp3, and you have set up a plugin for mp3 files, then music will start playing.
 If it is a pdf file, and you have set up a converter, then the converter runs, and you are viewing the pdf.
-This is usually what you want, but if not, you can disable plugins with the pg command.
+This is usually what you want, but if not, you can disable plugins with the pg- command.
 Or, as a one-time-only command, use g- to go to this file without plugins.
 
 Directories in a listing end with the slash character, to so indicate.
-This / is not part of their filename, it is an indicator to you that it is a directory.
+This / is not part of the filename, it is an indicator to you that it is a directory.
 Type g, and you descend into that directory, with all its files.
 Other special characters are less common, but could appear.
 | indicates a named pipe, * is block special, &lt; is character special, and ^ is socket.
@@ -51,7 +58,7 @@ This is consistent with ls -1p.
 Again, these characters are not part of the filename.
 You can search for bar at the end via /bar$/, and it will match foobar,
 even if foobar is a directory and presents a / at the end.
-Only the actual filename is considered.
+Only the actual filename is considered for search and substitute.
 
 Use the ls command to examine other file attributes at a glance.
 ls is shorthand for lsst, which means list size and time.
@@ -87,7 +94,7 @@ Files can be sorted by datetime or by size.
 sort+a, sort+s, and sort+t sort ascending by alphabetical, size, and time respectively.
 sort-a, sort-s, and sort-t sort descending.
 sort-t can be useful, with the newest files at the top.
-Remember to type rf, to apply the sort order to the files in your current buffer.
+Remember to type rf to apply the sort order to the files in your current buffer.
 
 Some of the ed commands have analogs in directory mode, and some do not.
 The m command does not work; you can't move a line to another place in the buffer.
@@ -99,12 +106,12 @@ It deletes the line, and the file.
 Since there are effects outside of edbrowse, there is no undo command, so be careful.
 ,d is a powerful weapon, wiping out your entire directory.
 There is a fallback however.
-Edbrowse treats directories as readonly, dr, writable, dw, or write/delete, dx.
+Edbrowse treats directories as readonly, (dr), writable, (dw), or write/delete, (dx).
 If you have entered dx, at the keyboard or in your init function, then delete means delete. The file is gone.
 dw is a bit safer; a deleted file is moved to your trash, in $HOME/.Trash.
 Many operating systems implement something like this.
 Thus an accidental delete can be recovered.
-However, a delete does not free up any disk space.
+However, on the down side, a delete does not free up any disk space.
 If you want to make room on your disk, you need to hard delete the files, in dx mode, or delete them and then go over and empty the trash.
 
 These are important operations, so edbrowse prints its activities along the way,  at any debug level above 0.
@@ -148,6 +155,10 @@ The file is copied, using the same filename.
 The equivalence icon is not an arrow, not a move, but rather a copy indicator.
 Whether you move the file or copy it, edbrowse adds the line foobar to the buffer in session 2, but it is at the end, not in position.
 Type rf to make foobar appear where it should in the listing, relative to your sort order.
+
+You can move or copy files up or down in your edit history.
+Again, type hist to see where your directories are on the stack.
+Type .m+2 to move a file 2 levels up, or .t-3 to copy a file 3 levels down.
 
 The s command performs a substitution as usual, and in so doing, renames the file.
 s/.*/snork/ renames the file, whatever it was, to snork.
@@ -206,18 +217,21 @@ You can look for the directories with g/\/$/ p.
 The et command does not work in directory mode; if you want a listing as pure text you have to write it to another session.
 
 You can write some of the listing to a file, or another edbrowse session, in the usual way.
-27,$w dir1listing
+
+    27,$w dir1listing
+    g/c$/ .w+5
 
 In an empty buffer, r dir1 reads in dir1 and puts you in directory mode.
 If there is anything at all in the buffer, even a single byte, r dir1 reads the listing in, with attributes, but keeps it as text, since the original buffer was text.
 
 ## Function to move to the parent directory
 
-If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command. If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command (after asking Edbrowse to set the environment variables) or with the `g` command on the  `special .. file (if you are in a directory). You can use the following function to move to the parent directory using these methods.
+If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command or the `up` command.
+If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command. You can use the following function to move to the parent directory using these methods.
 
     # Move to the parent directory.
-    # usage: <up
-    function+up {
+    # usage: <parent
+    function+parent {
     db0
     H-
     sw+
