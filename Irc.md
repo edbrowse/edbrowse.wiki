@@ -40,11 +40,14 @@ It is too easy to send some text and then quit by accident,
 typing w and then q out of habit.
 I've done it many times.
 If you wish to quit session 8, and keep session 9,
-retaining a log of the irc chat, type q8 from any session other than 8.
+retaining a log of the irc chat, type q8 from any session other than 8 or 9.
 
 This capability uses sockets directly, and does not go through curl.
-Thus cookies are not involved, nor proxies, nor ssl,
+Thus cookies are not involved, nor proxies,
 nor other features of curl.
+
+Place a * at the start of the port number for secure sockets, i.e. encrypted communications.
+:* alone uses the default port for secure irc, 6697.
 
 Edbrowse recognizes some shorthand colon commands when sending to the server.
 We already mentioned :j group, which joins a group.
@@ -54,7 +57,7 @@ The file names of sessions 8 and 9 will change when you join a group.
 
 :s group, switches to a different group.
 It is possible to join multiple groups through the same irc session,
-assuming they are on the same irc server.
+on the same irc server.
 Use :s to switch between these groups,
 so that your messages go out on the correct channels.
 The filename will reflect the active group.
@@ -80,6 +83,8 @@ Here are some examples from my config file.
       .
       w
       e9
+						sleep 1
+						+
     }
 
     function+skirc {
@@ -96,12 +101,12 @@ Here are some examples from my config file.
       .
       w
       e19
+						sleep 1
+						+
     }
 
 My nickname on the #speakup channel has a password, my nickname on the #edbrowse channel does not.
 thus ebirc doesn't need a password.
-
-The ebwho script takes you to the receiving buffer, but since traffic is asynchronous, you have to hit return to see the members on your chat.
 
 You can conect to many irc servers in parallel; performance will not degrade.
 In this example I connect to two servers, using sessions 8 and 9, and sessions 18 and 19.
