@@ -14,7 +14,7 @@ This function makes it easier to search Wikipedia. If the search terms match a p
     /results/fX
     /already covered/fX
     if(*) {
-    /^* {~0}/iX
+    /^{~0}/iX
     if(*) {
     g
     # Use X at the end of the next line if you want to suppress this output.
