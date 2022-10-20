@@ -15,10 +15,10 @@ The functions add text until you type a line that does not end with a backslash 
     a
     ~0
     .
-    s/\\$//
+    s/\\$//f
     while(*) {
     r !IFS=""; read -r line; echo "$line"
-    s/\\$//
+    s/\\$//f
     }
     }
 
@@ -30,10 +30,10 @@ The functions add text until you type a line that does not end with a backslash 
     c
     ~0
     .
-    s/\\$//
+    s/\\$//f
     while(*) {
     r !IFS=""; read -r line; echo "$line"
-    s/\\$//
+    s/\\$//f
     }
     }
 
@@ -45,10 +45,10 @@ The functions add text until you type a line that does not end with a backslash 
     i
     ~0
     .
-    s/\\$//
+    s/\\$//f
     while(*) {
     r !IFS=""; read -r line; echo "$line"
-    s/\\$//
+    s/\\$//f
     }
     }
 
