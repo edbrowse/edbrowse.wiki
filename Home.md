@@ -29,6 +29,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [IRC Client](Irc.md)
 * [Debugging complicated javascript issues](Nasa.md)
 * [Browse documents](Browse-documents.md)
+* [Save and load file positions](Save-and-load-file-positions.md)
 * [Quit sessions](Quit-sessions.md)
 * [Count matches](Count-matches.md)
 * [Search across sessions](Search-across-sessions.md)
