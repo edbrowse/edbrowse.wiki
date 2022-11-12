@@ -144,6 +144,7 @@ The `lfiles` function opens this file and loads the files it contains.
     # Open each file at its line number.
     # usage: <lall
     function+lall {
+    db0
     $X
     <l
     while(*) {
@@ -157,6 +158,7 @@ The `lfiles` function opens this file and loads the files it contains.
     # Save file positions.
     # usage: <sfiles
     function+sfiles {
+    db0
     <sall
     w ~/file_positions.txt
     while(*) {
@@ -167,6 +169,7 @@ The `lfiles` function opens this file and loads the files it contains.
     # Open file positions.
     # usage: <lfiles
     function+lfiles {
+    db0
     e ~/file_positions.txt
     <lall
     }
