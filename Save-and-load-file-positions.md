@@ -148,7 +148,7 @@ The `lfiles` function opens this file and loads the files it contains.
     $X
     <l
     while(*) {
-    M
+    M0
     ;d
     <l
     }
