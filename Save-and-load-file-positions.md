@@ -12,9 +12,10 @@ You can save these pairs to use later with the `l` or `lall` functions.
 
 The `lall` function reads each pair of lines in the buffer, opening each file and moving to its line number.
 
-The `sfiles` and `lfiles` functions show how you can use these functions.
-The `sfiles` function writes a pair of lines for each session to a file.
-The `lfiles` function opens this file and loads the files it contains.
+The `sfp` and `lfp` functions show how you can use these functions.
+The `sfp` function writes a pair of lines for each session to a file.
+The `lfp` function opens this file and loads the files it contains.
+You can pass a partial file name to either of these functions so that you can save and load sets of file positions.
 
     # Write the current file name and line number.
     # usage <s
@@ -156,20 +157,20 @@ The `lfiles` function opens this file and loads the files it contains.
     }
 
     # Save file positions.
-    # usage: <sfiles
-    function+sfiles {
+    # usage: <sfp [<partial file name>]
+    function+sfp {
     db0
     <sall
-    w ~/file_positions.txt
+    w ~/file_positions_~0.txt
     while(*) {
     q
     }
     }
 
-    # Open file positions.
-    # usage: <lfiles
-    function+lfiles {
+    # Load file positions.
+    # usage: <lfp [<partial file name>]
+    function+lfp {
     db0
-    e ~/file_positions.txt
+    e ~/file_positions_~0.txt
     <lall
     }
