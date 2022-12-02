@@ -373,7 +373,7 @@ You can use the `adbook` keyword to specify an address book in your configuratio
     e -c
     if(?) {
     enew
-    e -c
+    nostack e -c
     }
     sw+
     /^\s*adbook\s*=\s*/fX
@@ -391,4 +391,33 @@ You can use the `adbook` keyword to specify an address book in your configuratio
     !echo no address book found
     ^
     }
+    }
+
+## Function to add the sender of a message to the address book
+
+When you have opened a message that you have saved, you can use this function to add the sender of the message to your address book. You should specify an alias for this email address as an argument to the function.
+
+    # Add sender to address book.
+    # usage: <aab <alias>
+    # This function uses session 999.
+    function+aab {
+    db0
+    -X
+    if(?) {
+    }
+    H-
+    sw+
+    /^Reply to /f w999
+    ?^From ?f w+999
+    e999
+    -s/^Reply to /~0:/
+    +s/^From //
+    -J:
+    bw
+    eret
+    <ab
+    r999
+    q999
+    w
+    up
     }
