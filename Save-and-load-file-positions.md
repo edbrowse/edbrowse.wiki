@@ -1,56 +1,32 @@
 You can use these functions to save and load your position in files.
 This can make it easier to return to where you were in a file after taking a break.
 
-The `s` function writes the file name and the current line number on a pair of lines in a new buffer.
-You can save this pair of lines to use later with the `l` or `lall` functions.
-You can use the `^` command to return to the file in the previous buffer.
+    The `s` function writes the file name and the current line number on a pair of lines in a new buffer.
+    You can save this pair of lines to use later with the `l` or `lall` functions.
+    You can use the `^` command to return to the file in the previous buffer.
 
-The `l` function reads a pair of lines, opening the file whose file name appears on the first line in the pair and moving to the line number that is on the second line in the pair.
+    The `l` function reads a pair of lines, opening the file whose file name appears on the first line in the pair and moving to the line number that is on the second line in the pair.
 
-The `sall` function writes pairs of lines for the current file in each session to a single buffer.
-You can save these pairs to use later with the `l` or `lall` functions.
+    The `sall` function writes pairs of lines for the current file in each session to a single buffer.
+    You can save these pairs to use later with the `l` or `lall` functions.
 
-The `lall` function reads each pair of lines in the buffer, opening each file and moving to its line number.
+    The `lall` function reads each pair of lines in the buffer, opening each file and moving to its line number.
 
-The `sfp` and `lfp` functions show how you can use these functions.
-The `sfp` function writes a pair of lines for each session to a file.
-The `lfp` function opens this file and loads the files it contains.
-You can pass a partial file name to either of these functions so that you can save and load sets of file positions.
+    The `sfp` and `lfp` functions show how you can use these functions.
+    The `sfp` function writes a pair of lines for each session to a file.
+    The `lfp` function opens this file and loads the files it contains.
+    You can pass a partial file name to either of these functions so that you can save and load sets of file positions.
 
     # Write the current file name and line number.
     # usage <s
-    # This function uses session 999.
     function+s {
     db0
     H-
-    ub
-    if(*) {
-    A
-    up
-    b
-    } else {
-    A
-    up
-    }
-    ,.w999
-    down
-    # Remove surrounding HTML code.
-    g/^<br><a href='.*'>$/f +,+2d
-    ,s/^<br><a href='\(.*\)'>$/$1/f
-    # Replace character entity references.
-    ,s/&apos;/'/gf
-    if(?) {
-    }
-    ,s/&amp;/\&/gf
-    if(?) {
-    }
-    # Get the line number.
-    e999
-    s/.*/%line/f
-    bw
-    eret
-    $r999@.
-    q999
+    ebvar+
+    !true
+    ebvar-
+    enew
+    r !echo "$EB_BASE"; echo $EB_LN
     bw
     }
 
@@ -113,32 +89,32 @@ You can pass a partial file name to either of these functions so that you can sa
 
     # Write the file name and current line number of each session.
     # usage: <sall
-    # This function uses session 998.
+    # This function uses session 999.
     function+sall {
     db0
     while(*) {
     e-
     }
     while(*) {
-    A
+    enew
     ^
     e+
     }
     while(*) {
     <s
-    w+998
+    w+999
     if(?) {
-    w998
+    w999
     }
     ^
     e-
     }
     enew
-    r998
-    e998
+    r999
+    e999
     bw
     eret
-    q998
+    q999
     bw
     }
 
