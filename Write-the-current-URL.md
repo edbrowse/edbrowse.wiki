@@ -1,27 +1,24 @@
-This simple function writes the URL (or file name) of the current buffer (or the URLs of the links on the current line) to another buffer or to a file. When writing to a buffer in another session, the function writes the URL after the current line. When writing to a file, the function adds the URL to the end of the file.
+This simple function writes the URL (or file name) of the current buffer to another buffer. When writing to a buffer in another session, the function writes the URL after the current line.
 
     # Write the current URL
-    # usage <u [session or file]
-    function:u {
+    # usage <u [<session>]
+    function+u {
     db0
-    A
-    if(?) {
-    h
-    } else {
-    # Remove surrounding HTML code.
-    g/^<br><a href='.*'>$/f +,+2d
-    ,s/^<br><a href='\(.*\)'>$/$1/f
-    # Replace character entity references.
-    ,s/&apos;/'/gf
-    ,s/&amp;/\&/gf
+    H-
+    ebvar+
+    !true
+    ebvar-
     bw
-    e~1
+    enew
+    r !echo "$EB_BASE"
+    bw
+    w~0@.
     if(*) {
-    eret
-    w~1@.
-    } else {
-    w+ ~0
-    }
     ^
+    } else {
+    w~0
+    if(*) {
+    ^
+    }
     }
     }
