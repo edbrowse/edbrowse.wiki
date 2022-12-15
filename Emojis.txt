@@ -573,6 +573,7 @@ food {
 1f96a sandwich
 1f344 mushroom
 1f374 fork and knife
+1f37d fork knife and plate
 }
 
 drink {

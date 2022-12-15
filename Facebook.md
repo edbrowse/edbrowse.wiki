@@ -21,6 +21,7 @@ You may want to search without wrap, sw-, so the end of the page is the end, the
 
     function:fbclean {
         #  clean facebook page
+ci+
         #  The worst is zuckerberg's crap!
         /h3 Connect With Facebook/X
         if(*) {
