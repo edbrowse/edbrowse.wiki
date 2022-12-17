@@ -120,6 +120,7 @@ The `lfp` function uses the `run` function to run the commands in a file that yo
 
     # Run commands.
     # usage: <run [<session>]
+    # This function uses session 999.
     # This function uses a temporary function called tempfn.
     function+run {
     db0
