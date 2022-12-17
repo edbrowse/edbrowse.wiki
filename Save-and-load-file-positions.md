@@ -1,23 +1,31 @@
 You can use these functions to save and load your position in files.
 This can make it easier to return to where you were in a file after taking a break.
 
-    The `s` function writes the file name and the current line number on a pair of lines in a new buffer.
-    You can save this pair of lines to use later with the `l` or `lall` functions.
-    You can use the `^` command to return to the file in the previous buffer.
+The `s` function writes commands to open the current file, go to the current line number, and add the labels that you have set.
+The `sall` function uses the `s` function for the file in each session to write commands to open each file.
+The `sfp` function uses the `sall` function, saves the commands to a file, and quits.
 
-    The `l` function reads a pair of lines, opening the file whose file name appears on the first line in the pair and moving to the line number that is on the second line in the pair.
+The `run` function runs a set of commands by adding a temporary function containing those commands to your configuration file, running the temporary function, and deleting the temporary function.
+The `lfp` function uses the `run` function to run the commands in a file that you saved with the `sfp` function.
 
-    The `sall` function writes pairs of lines for the current file in each session to a single buffer.
-    You can save these pairs to use later with the `l` or `lall` functions.
+    # Write the line number of a label.
+    # usage: <getlabel <label>
+    # Function s uses this function.
+    function+getlabel {
+    up
+    '~0X
+    if(*) {
+    ebvar+
+    !true
+    ebvar-
+    down
+    r !if [ -n "$EB_FILE" ]; then echo ${EB_LN}k~0; fi
+    } else {
+    down
+    }
+    }
 
-    The `lall` function reads each pair of lines in the buffer, opening each file and moving to its line number.
-
-    The `sfp` and `lfp` functions show how you can use these functions.
-    The `sfp` function writes a pair of lines for each session to a file.
-    The `lfp` function opens this file and loads the files it contains.
-    You can pass a partial file name to either of these functions so that you can save and load sets of file positions.
-
-    # Write the current file name and line number.
+    # Write commands to restore the file position.
     # usage <s
     function+s {
     db0
@@ -26,68 +34,38 @@ This can make it easier to return to where you were in a file after taking a bre
     !true
     ebvar-
     enew
-    r !echo "$EB_BASE"; echo $EB_LN
+    r !if [ -n "$EB_FILE" ]; then if [ "$EB_FILE" = "$EB_BASE" ]; then echo e "$EB_FILE"; else echo b "$EB_BASE"; fi; echo ${EB_LN}X; fi
     bw
+    <getlabel a
+    <getlabel b
+    <getlabel c
+    <getlabel d
+    <getlabel e
+    <getlabel f
+    <getlabel g
+    <getlabel h
+    <getlabel i
+    <getlabel j
+    <getlabel k
+    <getlabel l
+    <getlabel m
+    <getlabel n
+    <getlabel o
+    <getlabel p
+    <getlabel q
+    <getlabel r
+    <getlabel s
+    <getlabel t
+    <getlabel u
+    <getlabel v
+    <getlabel w
+    <getlabel x
+    <getlabel y
+    <getlabel z
+    r !if [ -n "$EB_FILE" ]; then echo M0; fi
     }
 
-    # Open a file at a line number.
-    # usage <l
-    # This function uses session 999.
-    function+l {
-    db0
-    H-
-    sw+
-    .g/^\d+$/fX
-    if(?) {
-    /^\d+$/fX
-    }
-    .w999
-    -X
-    bw
-    g
-    1X
-    e999
-    r !seq $(((EB_DOT - 1) / 1000000))
-    .g/^0$/fd
-    if(?) {
-    2X
-    while(*) {
-    eret
-    +1000000X
-    eret
-    $d
-    2X
-    }
-    }
-    r !seq $((((EB_DOT - 1) % 1000000) / 1000))
-    .g/^0$/fd
-    if(?) {
-    2X
-    while(*) {
-    eret
-    +1000X
-    eret
-    $d
-    2X
-    }
-    }
-    0r !seq $(((EB_DOT - 1) % 1000))
-    .g/^0$/fd
-    if(?) {
-    $-1,$d
-    while(*) {
-    eret
-    +X
-    eret
-    d
-    }
-    }
-    bw
-    eret
-    q999
-    }
-
-    # Write the file name and current line number of each session.
+    # Write commands to restore the file position of each session.
     # usage: <sall
     # This function uses session 999.
     function+sall {
@@ -102,51 +80,106 @@ This can make it easier to return to where you were in a file after taking a bre
     }
     while(*) {
     <s
-    w+999
+    .X
+    if(*) {
+    w999@0
     if(?) {
     w999
+    }
     }
     ^
     e-
     }
     enew
     r999
+    if(*) {
     e999
     bw
     eret
     q999
+    }
     bw
-    }
-
-    # Open each file at its line number.
-    # usage: <lall
-    function+lall {
-    db0
-    $X
-    <l
+    e+
     while(*) {
-    M0
-    ;d
-    <l
-    }
     q
+    while(*) {
+    e-
+    }
+    e+
+    }
     }
 
-    # Save file positions.
+    # Save commands to restore the file positions.
     # usage: <sfp [<partial file name>]
     function+sfp {
     db0
     <sall
     w ~/file_positions_~0.txt
-    while(*) {
     q
     }
+
+    # Run commands.
+    # usage: <run [<session>]
+    # This function uses a temporary function called tempfn.
+    function+run {
+    db0
+    H-
+    sw+
+    bw
+    enew
+    nostack e -c
+    s/$/\nfunction+tempfn {/f
+    r~0
+    if(?) {
+    r ~0
+    if(?) {
+    a
+    ~0
+    .
+    .g/^$/fX
+    if(*) {
+    d
+    # There is no argument, so use session 999 to copy from the previous buffer in this session.
+    bw
+    up
+    w999
+    down
+    r999
+    e999
+    bw
+    eret
+    q999
+    } else {
+    d
+    }
+    }
+    }
+    s/$/\n}/f
+    w
+    config
+    ^
+    <tempfn
+    bw
+    enew
+    nostack e -c
+    ?^function\+tempfn {?f,d
+    w
+    config
+    ^
     }
 
     # Load file positions.
     # usage: <lfp [<partial file name>]
     function+lfp {
     db0
-    e ~/file_positions_~0.txt
-    <lall
+    enew
+    <run ~/file_positions_~0.txt
+    .X
+    if(?) {
+    ^
+    .X
+    if(?) {
+    q
+    }
+    }
     }
