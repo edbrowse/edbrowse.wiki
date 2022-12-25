@@ -13,17 +13,17 @@ and print the definition, or the spelling suggestions if you spelled it wrong.
             echo "usage: mw word"
             return
         fi
-        edbrowse "&lt;mw $1"
+        edbrowse "+&lt;mw "
     }
 
     # I don't need javascript for this
     nojs = merriam-webster.com
-    # mw word lookup
     function+mw {
+    # mw word lookup
         b http://www.merriam-webster.com/dictionary/~0
         /spelling suggestion/X
         if(?) {
-            /^Definition/X
+            /^h1/X
         }
         /./p
     }
