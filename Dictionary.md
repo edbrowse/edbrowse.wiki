@@ -25,5 +25,6 @@ and print the definition, or the spelling suggestions if you spelled it wrong.
         if(?) {
             /^h1/X
         }
+        /^$/X
         /./p
     }
