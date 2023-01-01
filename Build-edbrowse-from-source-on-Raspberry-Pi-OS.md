@@ -16,11 +16,13 @@ Install the GCC compiler:
 
 Install packages that edbrowse uses:
 
-`$ sudo apt install libcurl4-gnutls-dev -y`
+`$ sudo apt install libcurl4-openssl-dev -y`
 
 `$ sudo apt install libpcre2-dev -y`
 
 `$ sudo apt install libreadline-dev -y`
+
+`$ sudo apt install libssl-dev -y`
 
 `$ sudo apt install unixodbc-dev -y`
 
@@ -38,7 +40,7 @@ Build quickjs:
 
 `$ make`
 
-If this generates a lot of atomic undefines, and it probably will on the pi:
+If this generates a lot of atomic undefines, and it probably will on 32-bit Raspberry Pi OS, use:
 
 `$ make EXTRA_LIBS=-latomic`
 
