@@ -736,7 +736,6 @@ trans {
 1f6a2 ship
 1f6f3 passenger ship
 1f6a4 speedboat
-964 german submarine
 }
 
 myth {
