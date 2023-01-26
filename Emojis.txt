@@ -103,6 +103,7 @@ a5 yen
 1f4b0 money bag
 1fa99 coin
 1f4b2 heavy dollar sign
+1f4b5 banknote with dollar sign
 1f4b8 money with wings
 1f911 money mouth
 }
@@ -205,6 +206,7 @@ hand {
 1f91f i love you
 262e peace
 1f596 vulcan
+1f918 horns
 1f590 fingers apart
 1f44d thumbs up
 1f44e thumbs down
@@ -255,6 +257,8 @@ bird {
 1f424 baby chick
 1f983 turkey
 1f986 duck
+1f9a2 swan
+1fabf goose
 1f985 eagle
 1f989 owl
 1f54a peace dove
@@ -293,8 +297,9 @@ animal {
 1f98c deer
 1f98d gorilla
 1f98f rhinoceros
+1f99b hippo
 1f992 giraffe face
-1f993 zebra face
+1f993 zebra
 1f998 kangaroo
 1f400 rat
 1f439 hamster face
@@ -305,6 +310,7 @@ animal {
 1f422 turtle
 1f438 frog face
 1f980 crab
+1f99e lobster
 1f98e lizard
 1f996 t rex
 1f43e paw prints
@@ -321,6 +327,7 @@ music {
 1f3b9 keyboard
 1f3ba trumpet
 1f3bb violin
+1fa88 flute
 1f941 drum with drumsticks
 1f514 bell
 }
@@ -353,6 +360,7 @@ clock {
 1f55a clock face 11 oclock
 1f55b clock face 12 oclock
 23f0 alarm clock
+1f570 mantel clock
 }
 
 #  there are a lot of these; you may not want all of them.
@@ -663,6 +671,7 @@ av {
 1f4f7 camera
 1f4f8 camera with flash
 1f3a5 movie camera
+1f3ae video game
 }
 
 sport {
