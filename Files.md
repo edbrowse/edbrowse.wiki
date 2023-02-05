@@ -359,3 +359,32 @@ This function moves a file with a reference that is  relative to the current fil
     e $EB_DIR/~0
     }
     }
+
+## Function to find files that contain lines that match a pattern
+
+You can use this function to get a list of files in the current directory (and in its subdirectories) that contain lines that match a pattern. You can use the `g` command to open one of the files in the list. You can edit the function to call `grep` with other options.
+
+    # Find files containing lines that match a pattern.
+    # usage: <grep <search pattern>
+    function+grep {
+    db0
+    H-
+    ebvar+
+    !true
+    lsX
+    if(?) {
+    e $EB_DIR
+    !true
+    }
+    ebvar-
+    enew
+    r !grep -lr '~0' "$EB_FILE"
+    if(*) {
+    bw
+    1
+    f grep ~0
+    } else {
+    !echo no results
+    ^
+    }
+    }
