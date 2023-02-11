@@ -1,4 +1,11 @@
-This function lists all the words in the current buffer that do not appear in an external word list. If there are no such words, the function returns to the buffer. You can use the `^` or `up` commands to return to the buffer or the `M` command to return to the buffer and move the word list to another session. The function uses the external word list `/usr/share/dict/words` by default. You can use multiple word lists. You can create your own word lists.
+This function lists all the words in the current buffer that do not appear in an external word list.
+The function puts the list of unknown words in a new buffer in the current session.
+If there are no such words, the function returns to the original buffer.
+From the list of unknown words:
+* Use the `^` or `up` commands to return to the buffer.
+* Use the `M` command to return to the buffer and move the list of unknown words to another session.
+
+The function uses the external word list `/usr/share/dict/words` by default. You can use multiple word lists. You can create your own word lists.
 
 Suppose that the buffer includes the words "linux", "Linux", "LINUX", "word", "Word", and "WORD". Suppose that the external word list contains "Linux" and "word" but not "linux", "LINUX", "Word", or "WORD". When you do not pass the function an option argument, the function lists "linux", "LINUX", "Word", and "WORD" but not "Linux" or "word". When you pass the function the `-i` option argument, the function lists "linux", "LINUX", and "WORD" but not "Linux", "word", or "Word". When you pass the function the `-l` option argument, the function lists "LINUX", "Word", and "WORD" but not "linux", "Linux", or "word". When you pass the function the `-u` option argument, the function lists "linux" and "Word" but not "Linux", "LINUX", "word", or "WORD". You can pass the function more than one option argument. When you pass the function the `-i`, `-l`, and `-u` option arguments, the function does not list "linux", "Linux", "LINUX", "word", "Word", or "WORD".
 
@@ -28,10 +35,8 @@ Suppose that the buffer includes the words "linux", "Linux", "LINUX", "word", "W
     1X
     if(*) {
     eret
+    bw
     enew
-    if(?) {
-    enew
-    }
     r999
     q999
     bw
