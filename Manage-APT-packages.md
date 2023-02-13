@@ -6,11 +6,14 @@ You can use these functions to manage APT packages.
     function+aptsearch {
     db0
     H-
+    ebvar-
     bw
     enew
-    ebvar-
+    f apt-cache search ~0
     r !apt-cache search ~0
     bw
+    # Delete the next line if you do not want this feedback.
+    =
     1
     if(?) {
     }
@@ -21,14 +24,18 @@ You can use these functions to manage APT packages.
     function+aptshow {
     db0
     H-
+    sw+
     ebvar+
     !true
     ebvar-
     bw
     enew
     r !apt-cache show $(if [ -n "~0" ]; then echo "~0"; else echo ${EB_DOT%% *}; fi)
+    if(*) {
+    f apt-cache show ~0
     bw
     /Description/
+    }
     }
 
     # Install apt package.
