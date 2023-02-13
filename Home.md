@@ -49,7 +49,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Compare with saved file](Compare-with-saved-file.md)
 * [List unknown words](List-unknown-words.md)
 * [Timer](Timer.md)
-* [Managing APT packages](Managing-APT-packages.md)
+* [Manage APT packages](Manage-APT-packages.md)
 * [Build edbrowse from source on Debian 11](Build-edbrowse-from-source-on-Debian-11.md)
 * [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04.md)
 * [Build edbrowse from source on Ubuntu 20.04](Build-edbrowse-from-source-on-Ubuntu-20.04.md)
