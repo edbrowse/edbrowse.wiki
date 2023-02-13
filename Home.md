@@ -48,7 +48,6 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Calculate with dc](Calculate-with-dc.md)
 * [Compare with saved file](Compare-with-saved-file.md)
 * [List unknown words](List-unknown-words.md)
-* [Sort lines](Sort-lines.md)
 * [Timer](Timer.md)
 * [Managing APT packages](Managing-APT-packages.md)
 * [Build edbrowse from source on Debian 11](Build-edbrowse-from-source-on-Debian-11.md)
