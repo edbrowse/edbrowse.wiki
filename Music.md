@@ -2,6 +2,8 @@
 
 Written by Karl Dahlke.
 
+## MP3 files
+
 If you like music as much as I do, mpg123 is the greatest thing since sliced bread,
 especially when combined with the following alias.
 
@@ -59,6 +61,9 @@ if this is in your .ebrc file.
 
 When edbrowse encounters a url that ends in .mp3, or has an http content type of mp3,
 it will play the audio passage, just like any other browser with plugin.
+
+## Other audio files
+
 Of course, not all audio is in mp3.
 Here is another plugin descriptor that handles wav, ogg, etc.
 Edbrowse will play these files locally via the pb command,
@@ -71,6 +76,8 @@ or access them from the internet as you browse through various websites.
         content = audio/x-wav
         program = play -q %i
     }
+
+## MP4 files
 
 This plugin extracts the audio from an mp4 video file.
 Others can be build for .webm etc.
@@ -134,6 +141,8 @@ I don't even know how to send the output of mpv through play.
 Yeah, it's easier if you don't have to do this.
 Multiple programs can open the sound card simultaneously on the pi.
 
+## Internet radio stations
+.
 Here is an assortment of
 [radio stations](http://apps.bmcginty.us/cgi-bin/radio.cgi).
 Select one,
@@ -178,6 +187,23 @@ alias playhits='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls
 alias playxmas='mpv -quiet --load-unsafe-playlists "http://www.181.fm/tunein.pls?station=181-xmix&style=mp3&description=Christmas%20Mix&jwp=1"'
 ```
 
+## MIDI files
+
+This plugin uses VLC with one of its plugins to play MIDI files.
+
+    plugin {
+    type = audio/midi
+    desc = audio file in a midi format
+    suffix = mid
+    content = audio/midi
+    # Downloading the file is optional.
+    down_url
+    # Uses packages vlc and vlc-plugin-fluidsynth.
+    program = vlc -I ncurses --play-and-exit %i > /dev/null 2>&1
+    }
+
+## Playing music from a list of file names in a file
+
 There is a slick way to access all of your music, even if it is stored in many directories.
 
    find YourMusicDirectory/ | sort > songlist
@@ -192,4 +218,3 @@ But remember, this is not directory mode.
 It's just a file.
 Deleting a line will not delete the file, and changing a line will not rename the file.
 So in some sense it is safer than directory mode.
-
