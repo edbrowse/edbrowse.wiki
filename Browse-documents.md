@@ -1,6 +1,6 @@
 Using these simple plugins and some third-party conversion tools, you can browse documents in various formats.
 
-The plugins are very similar. Each plugin specifies a content type (`content`) and a file extension (`suffix`) so that Edbrowse can tell when to use the plugin. Most of these plugins include `down_url` to tell Edbrowse to create a local copy of a remote file before converting it. Each plugin specifies the command to use to convert the file (`program`). The command can use `%i` for the input file name and `%o` for the output file name. When the command does not use `%o`, Edbrowse reads the output of the command. The plugins use `outtype` to specify whether the output of the command is text (`T`) or HTML code (`H`).
+The plugins are very similar. Each plugin specifies a content type (`content`) and a file extension (`suffix`) so that Edbrowse can tell when to use the plugin. These plugins include `down_url` to tell Edbrowse to create a local copy of a remote file before converting it. Each plugin specifies the command to use to convert the file (`program`). The command can use `%i` for the input file name and `%o` for the output file name. When the command does not use `%o`, Edbrowse reads the output of the command. The plugins use `outtype` to specify whether the output of the command is text (`T`) or HTML code (`H`).
 
 ## Plugin using `pdftohtml`
 
@@ -51,6 +51,8 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
     desc = markdown file
     suffix = md
     content = text/markdown
+    # Downloading the file is optional.
+    down_url
     program = pandoc -f markdown -t html %i
     outtype = H
     }
