@@ -12,7 +12,7 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
     suffix = pdf
     content = application/pdf
     down_url
-    program = pdftohtml -i -noframes %i %o >/dev/null
+    program = pdftohtml -i -q -noframes %i %o
     outtype = H
     }
 
