@@ -44,6 +44,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Print the length of the longest line](Print-the-length-of-the-longest-line.md)
 * [Edit text](Edit-text.md)
 * [Enclose the current line with tags](Enclose-the-current-line-with-tags.md)
+* [Remove clutter](Remove-clutter.md)
 * [Add or remove a trailing newline](Add-or-remove-a-trailing-newline.md)
 * [Calculate with dc](Calculate-with-dc.md)
 * [Compare with saved file](Compare-with-saved-file.md)
