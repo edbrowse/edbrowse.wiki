@@ -5,8 +5,7 @@ The `s` function writes commands to open the current file, go to the current lin
 The `sall` function uses the `s` function for the file in each session to write commands to open each file.
 The `sfp` function uses the `sall` function, saves the commands to a file, and quits.
 
-The `run` function runs a set of commands by adding a temporary function containing those commands to your configuration file, running the temporary function, and deleting the temporary function.
-The `lfp` function uses the `run` function to run the commands in a file that you saved with the `sfp` function.
+The `lfp` function runs the commands in a file that you saved with the `sfp` function.
 
     # Write the line number of a label.
     # usage: <getlabel <label>
@@ -118,69 +117,18 @@ The `lfp` function uses the `run` function to run the commands in a file that yo
     q
     }
 
-    # Run commands.
-    # usage: <run [<session>]
-    # This function uses session 999.
-    # This function uses a temporary function called tempfn.
-    function+run {
-    db0
-    H-
-    sw+
-    bw
-    enew
-    nostack e -c
-    s/$/\nfunction+tempfn {/f
-    r~0
-    if(?) {
-    r ~0
-    if(?) {
-    a
-    ~0
-    .
-    .g/^$/fX
-    if(*) {
-    d
-    # There is no argument, so use session 999 to copy from the previous buffer in this session.
-    bw
-    up
-    w999
-    down
-    r999
-    e999
-    bw
-    eret
-    q999
-    } else {
-    d
-    }
-    }
-    }
-    s/$/\n}/f
-    w
-    config
-    ^
-    <tempfn
-    bw
-    enew
-    nostack e -c
-    ?^function\+tempfn {?f,d
-    w
-    config
-    ^
-    }
-
     # Load file positions.
     # usage: <lfp [<partial file name>]
+    # This function uses session 999.
     function+lfp {
     db0
-    enew
-    <run ~/file_positions_~0.txt
-    .X
-    if(?) {
-    ^
+    e999
+    e ~/data/other/file_positions_~0.txt
+    eret
+    <999
+    q999
     .X
     if(?) {
     q
-    }
     }
     }
