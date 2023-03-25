@@ -230,8 +230,8 @@ If you used the `g` command to open the current file or directory from its paren
 If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command. You can use the following function to move to the parent directory using these methods.
 
     # Move to the parent directory.
-    # usage: <parent
-    function+parent {
+    # usage: <up
+    function+up {
     db0
     H-
     sw+
@@ -247,6 +247,7 @@ If you reached the current file or directory in some other way, you can move to 
     /^\.\.$/f g
     }
     } else {
+    ebvar+
     ub
     if(*) {
     !true
@@ -261,55 +262,170 @@ If you reached the current file or directory in some other way, you can move to 
 
 ## Function to add a file to the current directory
 
-If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file. The function opens the new file.
+If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file and open the new file.
 
     # Add a file to the current directory or to the directory containing the current file.
-    # usage: <a <file name>
-    function+a {
+    # usage: <af <file name>
+    # This function uses session 999.
+    function+af {
     db0
     H-
+    ebvar-
+    !if [ -z ~0 ]; then true; else false; fi
+    if(*) {
+    !echo specify a file
+    } else {
+    ebvar+
     sw+
     lsX
     if(*) {
-    !mkdir -p "$(dirname "$EB_FILE/~0")"
-    !touch "$EB_FILE/~0"
-    rf
-    /^~0$/f g
-    if(?) {
-    e $EB_FILE/~0
-    }
+    !mkdir -p "$(dirname "$EB_FILE/~0")" && touch "$EB_FILE/~0"
     } else {
-    !mkdir -p "$(dirname "$EB_DIR/~0")"
-    !touch "$EB_DIR/~0"
-    e $EB_DIR/~0
+    enew
+    ^
+    !mkdir -p "$(dirname "$EB_DIR/~0")" && touch "$EB_DIR/~0"
+    }
+    e999
+    a
+    ~0
+    .
+    s/\//\n/g
+    if(?) {
+    }
+    g/^\./fX
+    if(*) {
+    hf+
+    }
+    ,s/\./\\./g
+    if(?) {
+    }
+    ,s/.*/\/^&$\/fg/
+    eret
+    lsX
+    if(*) {
+    rf
+    eret
+    s/g$//
+    } else {
+    e $EB_DIR
+    eret
+    }
+    bw
+    eret
+    <+999
+    q999
+    }
+    }
+
+## Function to add a directory to the current directory
+
+If you are editing a directory, you can use this function to add a directory to the current directory. If you are editing a file, you can use this function to add a directory to the directory containing the file.
+
+    # Add a directory to the current directory.
+    # usage: <mkdir <directory>
+    # This function uses session 999.
+    function+mkdir {
+    db0
+    H-
+    ebvar-
+    !if [ -z ~0 ]; then true; else false; fi
+    if(*) {
+    !echo specify a directory
+    } else {
+    ebvar+
+    sw+
+    lsX
+    if(*) {
+    !mkdir -p "$EB_FILE/~0"
+    rf
+    } else {
+    enew
+    ^
+    !mkdir -p "$EB_DIR/~0"
+    }
+    e999
+    a
+    ~0
+    .
+    s/\//\n/g
+    if(?) {
+    }
+    g/^\./fX
+    if(*) {
+    hf+
+    }
+    ,s/\./\\./g
+    if(?) {
+    }
+    ,s/.*/\/^&$\/fg/
+    s/g$//
+    bw
+    eret
+    lsX
+    if(*) {
+    rf
+    } else {
+    e $EB_DIR
+    }
+    <+999
+    q999
     }
     }
 
 ## Function to copy the current file
 
-This function copies the current file. If you are editing the file, the function copies the saved version of the file instead of the version that you are editing. The function opens the new file.
-
-If you associate "t" with copying and "c" with changing, you might want to rename the function to "t".
+This function copies the current file. If you are editing the file, the function opens the new file.
 
     # Copy the current file.
-    # usage: <c <relative file name of file>
-    function+c {
+    # usage: <cp <relative file name of file>
+    # This function uses session 999.
+    function+cp {
     db0
     H-
+    ebvar-
+    !if [ -z ~0 ]; then true; else false; fi
+    if(*) {
+    !echo specify a file or directory
+    } else {
+    ebvar+
     sw+
     lsX
     if(*) {
-    !mkdir -p "$(dirname "$EB_FILE/~0")"
-    !cp -r "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
-    rf
-    /^~0$/f g
-    if(?) {
-    e $EB_FILE/~0
-    }
+    !mkdir -p "$(dirname "$EB_FILE/~0")" && cp -r "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
     } else {
-    !mkdir -p "$(dirname "$EB_DIR/~0")"
-    !cp "$EB_FILE" "$EB_DIR/~0"
-    e $EB_DIR/~0
+    enew
+    ^
+    !mkdir -p "$(dirname "$EB_DIR/~0")" && cp "$EB_FILE" "$EB_DIR/~0"
+    }
+    e999
+    a
+    ~0
+    .
+    s/\//\n/g
+    if(?) {
+    }
+    g/^\./fX
+    if(*) {
+    hf+
+    }
+    ,s/\./\\./g
+    if(?) {
+    }
+    ,s/.*/\/^&$\/fg/
+    eret
+    lsX
+    if(*) {
+    rf
+    eret
+    s/g$//
+    } else {
+    e $EB_DIR
+    eret
+    }
+    bw
+    eret
+    <+999
+    q999
     }
     }
 
@@ -319,44 +435,114 @@ This function opens a file or directory using a file reference that is relative 
 
     # Edit a file or directory.
     # usage: <e <relative file name of file or directory>
+    # This function uses session 999.
     function+e {
     db0
     H-
+    ebvar-
+    !if [ -z ~0 ]; then true; else false; fi
+    if(*) {
+    !echo specify a file or directory
+    } else {
+    ebvar+
     sw+
     lsX
     if(*) {
-    /^~0$/f g
-    if(?) {
-    !mkdir -p "$(dirname "$EB_FILE/~0")"
-    e $EB_FILE/~0
-    }
+    !if [ ! -e "$EB_FILE/~0" ]; then mkdir -p "$(dirname "$EB_FILE/~0")" && touch "$EB_FILE/~0"; fi
     } else {
-    !true
-    e $EB_DIR/~0
-    if(?) {
-    !mkdir -p "$(dirname "$EB_DIR/~0")"
+    enew
+    ^
+    !if [ ! -e "$EB_DIR/~0" ]; then mkdir -p "$(dirname "$EB_DIR/~0")" && touch "$EB_DIR/~0"; fi
     }
+    e999
+    a
+    ~0
+    .
+    s/\//\n/g
+    if(?) {
+    }
+    g/^\./fX
+    if(*) {
+    hf+
+    }
+    ,s/\./\\./g
+    if(?) {
+    }
+    ,s/.*/\/^&$\/fg/
+    bw
+    eret
+    lsX
+    if(*) {
+    rf
+    } else {
+    e $EB_DIR
+    }
+    <+999
+    q999
     }
     }
 
 ## Function to move a file
 
-This function moves a file with a reference that is  relative to the current file or directory.
+This function moves a file with a reference that is  relative to the current file or directory. If you are editing the file, the function opens the file with its new name.
 
     # Move a file.
     # usage: <m <file name>
+    # This function uses session 999.
     function+m {
     db0
+    H-
+    ebvar-
+    !if [ -z ~0 ]; then true; else false; fi
+    if(*) {
+    !echo specify a file or directory
+    } else {
+    ebvar+
     lsX
     if(*) {
-    !mkdir -p "$(dirname "$EB_FILE/~0")"
-    !mv "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
-    rf
-    e $EB_FILE/~0
+    !mkdir -p "$(dirname "$EB_FILE/~0")" && mv "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
     } else {
-    !mkdir -p "$(dirname "$EB_DIR/~0")"
-    !mv "$EB_FILE" "$EB_DIR/~0"
-    e $EB_DIR/~0
+    !mkdir -p "$(dirname "$EB_DIR/~0")" && mv "$EB_FILE" "$EB_DIR/~0"
+    }
+    e999
+    a
+    ~0
+    .
+    s/\//\n/g
+    if(?) {
+    }
+    eret
+    ebvar-
+    lsX
+    if(*) {
+    eret
+    r !if [ -f "$EB_FILE/~0" ]; then true; else echo "$EB_DOT"; fi
+    } else {
+    eret
+    r !if [ -f "$EB_DIR/~0" ]; then true; else echo $(basename "$EB_FILE"); fi
+    }
+    g/^\./fX
+    if(*) {
+    hf+
+    }
+    ,s/\./\\./g
+    if(?) {
+    }
+    ,s/.*/\/^&$\/fg/
+    eret
+    lsX
+    if(*) {
+    rf
+    eret
+    s/g$//
+    } else {
+    e $EB_DIR
+    eret
+    }
+    bw
+    eret
+    <+999
+    q999
     }
     }
 
