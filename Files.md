@@ -574,3 +574,20 @@ You can use this function to get a list of files in the current directory (and i
     ^
     }
     }
+
+## Function to change the file mode of the current file
+
+You can use this function to change the file mode of the current file.
+
+    # Change the file mode of the current file.
+    # usage: <chmod <options>
+    function+chmod {
+    H-
+    ebvar+
+    lsX
+    if(*) {
+    !chmod ~0 "$EB_FILE/$EB_DOT"
+    } else {
+    !chmod ~0 "$EB_FILE"
+    }
+    }
