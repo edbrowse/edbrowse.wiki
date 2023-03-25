@@ -279,11 +279,11 @@ If you are editing a directory, you can use this function to add a file to the c
     sw+
     lsX
     if(*) {
-    !mkdir -p "$(dirname "$EB_FILE/~0")" && touch "$EB_FILE/~0"
+    !if [ ! -e "$EB_FILE/~0" ]; then mkdir -p "$(dirname "$EB_FILE/~0")" && touch "$EB_FILE/~0"; fi
     } else {
     enew
     ^
-    !mkdir -p "$(dirname "$EB_DIR/~0")" && touch "$EB_DIR/~0"
+    !if [ ! -e "$EB_DIR/~0" ]; then mkdir -p "$(dirname "$EB_DIR/~0")" && touch "$EB_DIR/~0"; fi
     }
     e999
     a
