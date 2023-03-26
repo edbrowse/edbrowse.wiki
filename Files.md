@@ -241,6 +241,10 @@ If you reached the current file or directory in some other way, you can move to 
     sw+
     lsX
     if(*) {
+    ![ "$EB_DIR" != "$EB_FILE" ]
+    if(*) {
+    e $EB_DIR
+    } else {
     /^\.\.$/fX
     if(*) {
     g
@@ -249,6 +253,7 @@ If you reached the current file or directory in some other way, you can move to 
     rf
     hf-
     /^\.\.$/f g
+    }
     }
     e999
     r !basename "$EB_FILE"
@@ -303,7 +308,7 @@ If you are editing a directory, you can use this function to add a file to the c
     db0
     H-
     ebvar-
-    !if [ -z ~0 ]; then true; else false; fi
+    ![ -z ~0 ]
     if(*) {
     !echo specify a file
     } else {
@@ -360,7 +365,7 @@ If you are editing a directory, you can use this function to add a directory to 
     db0
     H-
     ebvar-
-    !if [ -z ~0 ]; then true; else false; fi
+    ![ -z ~0 ]
     if(*) {
     !echo specify a directory
     } else {
@@ -415,7 +420,7 @@ This function copies the current file. If you are editing the file, the function
     db0
     H-
     ebvar-
-    !if [ -z ~0 ]; then true; else false; fi
+    ![ -z ~0 ]
     if(*) {
     !echo specify a file or directory
     } else {
@@ -472,7 +477,7 @@ This function opens a file or directory using a file reference that is relative 
     db0
     H-
     ebvar-
-    !if [ -z ~0 ]; then true; else false; fi
+    ![ -z ~0 ]
     if(*) {
     !echo specify a file or directory
     } else {
@@ -525,7 +530,7 @@ This function moves a file with a reference that is  relative to the current fil
     db0
     H-
     ebvar-
-    !if [ -z ~0 ]; then true; else false; fi
+    ![ -z ~0 ]
     if(*) {
     !echo specify a file or directory
     } else {
@@ -615,11 +620,17 @@ You can use this function to change the file mode of the current file.
     # usage: <chmod <options>
     function+chmod {
     H-
+    ebvar-
+    ![ -z ~0 ]
+    if(*) {
+    !echo specify a file mode operation
+    } else {
     ebvar+
     lsX
     if(*) {
     !chmod ~0 "$EB_FILE/$EB_DOT"
     } else {
     !chmod ~0 "$EB_FILE"
+    }
     }
     }
