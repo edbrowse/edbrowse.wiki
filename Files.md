@@ -227,13 +227,17 @@ If there is anything at all in the buffer, even a single byte, r dir1 reads the 
 ## Function to move to the parent directory
 
 If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command or the `up` command.
-If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command. You can use the following function to move to the parent directory using these methods.
+If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command. You can also use the special `..` file to reach the parent directory of a directory. You can use the following function to move to the parent directory using these methods.
 
     # Move to the parent directory.
     # usage: <up
+    # This function uses session 999.
     function+up {
     db0
     H-
+    ebvar+
+    !true
+    ebvar-
     sw+
     lsX
     if(*) {
@@ -246,16 +250,44 @@ If you reached the current file or directory in some other way, you can move to 
     hf-
     /^\.\.$/f g
     }
+    e999
+    r !basename "$EB_FILE"
+    g/^\.\.?$/fd
+    if(?) {
+    g/^\./fX
+    if(*) {
+    hf+
+    }
+    ,s/\./\\./g
+    if(?) {
+    }
+    ,s/.*/\/^&$\/f/
+    }
+    bw
+    eret
+    <+999
+    q999
     } else {
-    ebvar+
     ub
     if(*) {
-    !true
     e $EB_DIR
     b
     } else {
-    !true
+    e999
+    r !basename "$EB_FILE"
+    g/^\./fX
+    if(*) {
+    hf+
+    }
+    ,s/\./\\./g
+    if(?) {
+    }
+    ,s/.*/\/^&$\/f/
+    bw
+    eret
     e $EB_DIR
+    <+999
+    q999
     }
     }
     }
