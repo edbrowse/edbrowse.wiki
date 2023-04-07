@@ -52,7 +52,6 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Timer](Timer.md)
 * [Manage APT packages](Manage-APT-packages.md)
 * [Build edbrowse from source on Debian 11](Build-edbrowse-from-source-on-Debian-11.md)
-* [Build edbrowse from source on 32-bit Ubuntu Mate 18.04](Build-edbrowse-from-source-on-32-bit-Ubuntu-Mate-18.04.md)
 * [Build edbrowse from source on Ubuntu 20.04](Build-edbrowse-from-source-on-Ubuntu-20.04.md)
 * [Build edbrowse from source on Mac OS](Build-edbrowse-from-source-on-Mac-OS.md)
 * [Build edbrowse from source on Raspberry Pi OS](Build-edbrowse-from-source-on-Raspberry-Pi-OS.md)
