@@ -411,7 +411,7 @@ If you are editing a directory, you can use this function to add a directory to 
 
 ## Function to copy the current file
 
-This function copies the current file. If you are editing the file, the function opens the new file.
+This function copies the current file.
 
     # Copy the current file.
     # usage: <cp <relative file name of file>
@@ -425,44 +425,29 @@ This function copies the current file. If you are editing the file, the function
     !echo specify a file or directory
     } else {
     ebvar+
-    sw+
     lsX
     if(*) {
+    sw+
     !mkdir -p "$(dirname "$EB_FILE/~0")" && cp -r "$EB_FILE/$EB_DOT" "$EB_FILE/~0"
-    } else {
-    enew
-    ^
-    !mkdir -p "$(dirname "$EB_DIR/~0")" && cp "$EB_FILE" "$EB_DIR/~0"
-    }
+    ebvar-
     e999
-    a
-    ~0
-    .
-    s/\//\n/g
-    if(?) {
-    }
+    r !echo "$EB_DOT"
     g/^\./fX
     if(*) {
     hf+
     }
-    ,s/\./\\./g
+    s/\./\\./g
     if(?) {
     }
-    ,s/.*/\/^&$\/fg/
-    eret
-    lsX
-    if(*) {
-    rf
-    eret
-    s/g$//
-    } else {
-    e $EB_DIR
-    eret
-    }
+    s/.*/\/^&$\/fX/
     bw
     eret
+    rf
     <+999
     q999
+    } else {
+    !mkdir -p "$(dirname "$EB_DIR/~0")" && cp "$EB_FILE" "$EB_DIR/~0"
+    }
     }
     }
 
