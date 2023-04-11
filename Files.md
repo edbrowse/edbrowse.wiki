@@ -538,7 +538,6 @@ This function moves a file with a reference that is  relative to the current fil
     lsX
     if(*) {
     eret
-    r !if [ -f "$EB_FILE/~0" ]; then true; else echo "$EB_DOT"; fi
     } else {
     eret
     r !if [ -f "$EB_DIR/~0" ]; then true; else echo $(basename "$EB_FILE"); fi
