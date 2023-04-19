@@ -32,7 +32,6 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Save and load file positions](Save-and-load-file-positions.md)
 * [Work with multiple sessions](Work-with-multiple-sessions.md)
 * [Count matches](Count-matches.md)
-* [Search across sessions](Search-across-sessions.md)
 * [Search with DuckDuckGo](Search-with-DuckDuckGo.md)
 * [Search Wikipedia](Search-Wikipedia.md)
 * [Search Wiktionary](Search-Wiktionary.md)
