@@ -1,9 +1,7 @@
-This function changes a file name using the substitution string that you give it.
+This function changes a file name using a substitution string.
 
-Examples:
-
-* When the file name is `toys`, the command `<fs /y/ol/` changes the file name to `tools`.
-* When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file name to `2024-04-24`.
+When the file name is `toys`, the command `<fs /y/ol/` changes the file name to `tools`.
+When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file name to `2024-04-24`.
 
     # Change file name using substitution.
     # usage: <fs <substitution>
