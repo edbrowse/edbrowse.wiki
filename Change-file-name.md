@@ -28,6 +28,8 @@ When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file na
     <+999
     } else {
     h
+    bw
+    eret
     }
     q999
     }
