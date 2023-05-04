@@ -123,7 +123,7 @@ The `lfp` function runs the commands in a file that you saved with the `sfp` fun
     function+lfp {
     db0
     e999
-    e ~/data/other/file_positions_~0.txt
+    e ~/file_positions_~0.txt
     eret
     <999
     q999
