@@ -22,7 +22,7 @@ Lines usually end with a newline character. So a text file usually ends with a n
     H-
     ebvar+
     $X
-    .v/^$/fr !echo -n "$EB_DOT"
+    .v/^$/fr !echo -n '.
     if(*) {
     -d
     }
