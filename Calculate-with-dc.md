@@ -52,8 +52,9 @@ The command `<ldc 1 + 2 ^` changes the line to:
     # Check whether the current line contains a number.
     s/\d/&/f
     if(*) {
-    -ky
+    -X
     if(*) {
+    ky
     s/-?\d+\(\.\d*\)?/\n&\n/gf
     kz
     'y+,'zg/^-?\d+\(\.\d*\)?$/f <dc ~0
@@ -83,11 +84,11 @@ The command `<count` changes the line to:
 
     4
 
-# After executing any dc commands, count the numbers on the stack 
-# usage: <count [commands]
-function+count {
-<dc ~0 zSacLa
-}
+    # After executing any dc commands, count the numbers on the stack 
+    # usage: <count [commands]
+    function+count {
+    <dc ~0 zSacLa
+    }
 
 ## Send commands to dc and calculate the sum of the numbers on the stack
 
