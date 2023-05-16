@@ -13,5 +13,5 @@ When using the Windows Subsystem for Linux, you can use these functions to copy 
     function+paste {
     H-
     ebvar-
-    r !powershell.exe -command 'get-Clipboard' | sed 's/\r$//'
+    r !powershell.exe -command 'get-Clipboard' | sed "s/\r$//"
     }
