@@ -132,6 +132,7 @@ d7 times
 2209 not a member of
 220d small contains as member
 2211 sum
+2250 limit
 221a square root
 221e infinity
 2220 angle
@@ -150,6 +151,7 @@ d7 times
 2286 subset of
 2287 superset of
 22c5 dot product
+2295 direct sum
 }
 
 chess {
@@ -199,7 +201,9 @@ heart {
 }
 
 hand {
+1f446 pointing up
 1f447 pointing down
+1f448 pointing left
 1f449 pointing right
 1f44c ok
 1f91e fingers crossed
@@ -223,6 +227,7 @@ hand {
 }
 
 bug {
+1fab0 fly
 1f99f mosquito
 1f577 spider
 1f578 spider web
@@ -645,8 +650,9 @@ sky {
 2604 comet
 2601 cloud
 1f327 cloud with rain
-1f328 snow cloud
 1f329 cloud with lightning
+26c8 cloud with lightning and rain
+1f328 snow cloud
 1f32a cloud with tornado
 1f32b fog
 }
