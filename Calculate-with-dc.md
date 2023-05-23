@@ -55,6 +55,7 @@ The command `<ldc 1 + 2 ^` changes the line to:
     -X
     if(*) {
     ky
+    +X
     s/-?\d+\(\.\d*\)?/\n&\n/gf
     kz
     'y+,'zg/^-?\d+\(\.\d*\)?$/f <dc ~0
