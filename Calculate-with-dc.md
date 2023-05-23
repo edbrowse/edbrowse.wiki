@@ -12,21 +12,22 @@ The command `<dc +*+` changes the line to:
 
     15
 
-    # Send commands to dc
+    # Send commands to dc.
     # usage: <dc [commands]
-    # If the current line contains a number, this function sends the current line before the command.
+    # If the current line contains a number, dc reads the current line first.
     function:dc {
     db0
+    H-
+    ebvar-
     # Check whether the current line contains a number.
     s/\d/&/f
     if(*) {
     # Prepare negative numbers for dc.
     s/^-\(\d+\(\.\d*\)?\)/_$1/f
     s/\(\s+\)-\(\d+\(\.\d*\)?\)/$1_$2/gf
-    r !dc -e "$EB_DOT ~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
-    -d
+    .W !echo $(dc -e "? ~0 f" | tac)
     } else {
-    r !dc -e "~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
+    r !echo $(dc -e "~0 f" | tac)
     }
     }
 
@@ -44,11 +45,13 @@ The command `<ldc 1 + 2 ^` changes the line to:
 
     4 9 16 25
 
-    # Send each number on a line separately to dc
+    # Send each number on a line separately to dc.
     # usage: <ldc [commands]
-    # This function uses the labels y and z to keep track of the current line.
+    # This function uses the labels y and z.
     function+ldc {
     db0
+    H-
+    ebvar-
     # Check whether the current line contains a number.
     s/\d/&/f
     if(*) {
@@ -58,16 +61,16 @@ The command `<ldc 1 + 2 ^` changes the line to:
     +X
     s/-?\d+\(\.\d*\)?/\n&\n/gf
     kz
-    'y+,'zg/^-?\d+\(\.\d*\)?$/f <dc ~0
+    'y+,'zg/^-?\d+\(\.\d*\)?$/f .W !echo $(dc -e "? ~0 f" | tac)
     'y+,'zj
     } else {
     s/-?\d+\(\.\d*\)?/\n&\n/gf
     kz
-    1,'zg/^-?\d+\(\.\d*\)?$/f <dc ~0
+    1,'zg/^-?\d+\(\.\d*\)?$/f .W !echo $(dc -e "? ~0 f" | tac)
     1,'zj
     }
     } else {
-    r !dc -e "~0 f" | sed ':z;$!N;s/\(.*\)\n\(.*\)/\2 \1/;tz'
+    r !echo $(dc -e "~0 f" | tac)
     }
     p
     }
