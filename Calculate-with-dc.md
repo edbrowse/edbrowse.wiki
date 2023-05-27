@@ -1,7 +1,7 @@
 ## Send commands to `dc`
 
-The `dc` function reads the current line into `dc` and sends the commands to `dc`, replacing the current line with the stack from `dc`.
-If the current line does not exist, the `dc` function sends the commands to `dc`, reading the stack from `dc`.
+The `dc` function reads the current line into `dc`, sends the commands to `dc`, and replaces the current line with the stack from `dc`.
+If the current line does not exist, the `dc` function sends the commands to `dc` and reads the stack from `dc` into the buffer.
 
 Suppose that the current line is:
 
@@ -29,8 +29,8 @@ The command `<dc +*+` changes the line to:
 
 ## Send each number on a line to `dc` separately
 
-If the current line contains 1 or more numbers, the `ldc` function sends each number and the commands to `dc` separately, replacing the number with the stack from `dc`.
-If the current line does not contain a number, the `ldc` function sends the commands to `dc`, appending the stack from `dc` after the current line.
+If the current line contains 1 or more numbers, for each number, the `ldc` function reads the number into `dc`, sends the commands to `dc`, and replaces the number with the stack from `dc`.
+If the current line does not contain a number, the `ldc` function sends the commands to `dc` and reads the stack from `dc` into the buffer.
 
 Suppose that the current line is:
 
@@ -43,7 +43,7 @@ The command `<ldc 1 + 2 ^` changes the line to:
     # Send each number on a line separately to dc.
     # usage: <ldc [commands]
     # This function uses the labels y and z.
-    function+ldc {
+    function:ldc {
     db0
     H-
     ebvar-
@@ -74,8 +74,8 @@ The command `<ldc 1 + 2 ^` changes the line to:
 
 ## Send commands to dc and count the numbers on the stack
 
-If the current line contains a number, the `count` function sends the line and the commands to `dc`, replacing the current line with the count of the `dc` stack.
-If the current line does not contain a number, the `count` function sends the commands to `dc`, appending the count of the `dc` stack after the current line.
+If the current line exists, the `count` function reads the line into `dc`, sends the commands to `dc`, and replaces the current line with the count of the `dc` stack.
+If the current line does not exist, the `count` function sends the commands to `dc` and reads the count of the `dc` stack into the buffer.
 
 Suppose that the current line is:
 
@@ -93,8 +93,8 @@ The command `<count` changes the line to:
 
 ## Send commands to dc and calculate the sum of the numbers on the stack
 
-If the current line contains a number, the `sum` function sends the line and the commands to `dc`, replacing the current line with the sum of the `dc` stack.
-If the current line does not contain a number, the `sum` function sends the commands to `dc`, appending the sum of the `dc` stack after the current line.
+If the current line exists, the `sum` function reads the line into `dc`, sends the commands to `dc`, and replaces the current line with the sum of the `dc` stack.
+If the current line does not exist, the `sum` function sends the commands to `dc` and reads the sum of the `dc` stack into the buffer.
 
 Suppose that the current line is:
 
@@ -112,8 +112,8 @@ The command `<sum` changes the line to:
 
 ## Send commands to dc and calculate the mean of the numbers on the stack
 
-If the current line contains a number, the `mean` function sends the line and the commands to `dc`, replacing the current line with the mean of the `dc` stack.
-If the current line does not contain a number, the `mean` function sends the commands to `dc`, appending the mean of the `dc` stack after the current line.
+If the current line exists, the `mean` function reads the line into `dc`, sends the commands to `dc`, and replaces the current line with the mean of the `dc` stack.
+If the current line does not exist, the `mean` function sends the commands to `dc` and reads the mean of the `dc` stack into the buffer.
 
 Suppose that the current line is:
 
@@ -134,8 +134,8 @@ The command `<mean 2k` changes the line to:
 
 ## Send commands to dc and calculate the precision-controlled product of the numbers on the stack
 
-If the current line contains a number, the `kproduct` function sends the line and the commands to `dc`, replacing the current line with the precision-controlled product of the `dc` stack.
-If the current line does not contain a number, the `kproduct` function sends the commands to `dc`, appending the precision-controlled product of the `dc` stack after the current line.
+If the current line exists, the `kproduct` function reads the line into `dc`, sends the commands to `dc`, and replaces the current line with the precision-controlled product of the `dc` stack.
+If the current line does not exist, the `kproduct` function sends the commands to `dc` and reads the precision-controlled product of the `dc` stack into the buffer.
 
 Suppose that the current line is:
 
@@ -154,8 +154,8 @@ The command `<kproduct 2k` changes the line to:
 
 ## Send commands to dc and calculate the product of the numbers on the stack
 
-If the current line contains a number, the `product` function sends the line and the commands to `dc`, replacing the current line with the product of the `dc` stack.
-If the current line does not contain a number, the `product` function sends the commands to `dc`, appending the product of the `dc` stack after the current line.
+If the current line exists, the `product` function reads the line into `dc`, sends the commands to `dc`, and replaces the current line with the product of the `dc` stack.
+If the current line does not exist, the `product` function sends the commands to `dc` and reads the product of the `dc` stack into the buffer.
 
 Suppose that the current line is:
 
@@ -173,8 +173,8 @@ The command `<product` changes the line to:
 
 ## Send commands to dc and calculate the maximum of the numbers on the stack
 
-If the current line contains a number, the `max` function sends the line and the commands to `dc`, replacing the current line with the maximum of the `dc` stack.
-If the current line does not contain a number, the `max` function sends the commands to `dc`, appending the maximum of the `dc` stack after the current line.
+If the current line exists, the `max` function reads the line into `dc`, sends the commands to `dc`, and replaces the current line with the maximum of the `dc` stack.
+If the current line does not exist, the `max` function sends the commands to `dc` and reads the maximum of the `dc` stack into the buffer.
 
 Suppose that the current line is:
 
@@ -192,8 +192,8 @@ The command `<max` changes the line to:
 
 ## Send commands to dc and calculate the minimum of the numbers on the stack
 
-If the current line contains a number, the `min` function sends the line and the commands to `dc`, replacing the current line with the minimum of the `dc` stack.
-If the current line does not contain a number, the `min` function sends the commands to `dc`, appending the minimum of the `dc` stack after the current line.
+If the current line exists, the `min` function reads the line into `dc`, sends the commands to `dc`, and replaces the current line with the minimum of the `dc` stack.
+If the current line does not exist, the `min` function sends the commands to `dc` and reads the minimum of the `dc` stack into the buffer.
 
 Suppose that the current line is:
 
