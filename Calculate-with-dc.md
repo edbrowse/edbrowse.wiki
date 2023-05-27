@@ -1,8 +1,7 @@
 ## Send commands to `dc`
 
-If the current line contains a number, the `dc` function sends the line and the commands to `dc`, replacing the current line with the output from `dc`.
-If the current line does not contain a number, the `dc` function sends the commands to `dc`, appending the output from `dc` after the current line.
-In both cases, the output is the stack from `dc`.
+The `dc` function reads the current line into `dc` and sends the commands to `dc`, replacing the current line with the stack from `dc`.
+If the current line does not exist, the `dc` function sends the commands to `dc`, reading the stack from `dc`.
 
 Suppose that the current line is:
 
@@ -14,17 +13,14 @@ The command `<dc +*+` changes the line to:
 
     # Send commands to dc.
     # usage: <dc [commands]
-    # If the current line contains a number, dc reads the current line first.
     function:dc {
     db0
     H-
     ebvar-
-    # Check whether the current line contains a number.
-    s/\d/&/f
+    X
     if(*) {
     # Prepare negative numbers for dc.
-    s/^-\(\d+\(\.\d*\)?\)/_$1/f
-    s/\(\s+\)-\(\d+\(\.\d*\)?\)/$1_$2/gf
+    s/\(^\|\s+\)-\(\d*\.?\d*\)/$1_$2/gf
     .W !echo $(dc -e "? ~0 f" | tac)
     } else {
     r !echo $(dc -e "~0 f" | tac)
@@ -33,9 +29,8 @@ The command `<dc +*+` changes the line to:
 
 ## Send each number on a line to `dc` separately
 
-If the current line contains 1 or more numbers, the `ldc` function sends each number and the commands to `dc` separately, replacing the number with the output from `dc`.
-If the current line does not contain a number, the `ldc` function sends the commands to `dc`, appending the output from `dc` after the current line.
-In all cases, the output is the stack from `dc`.
+If the current line contains 1 or more numbers, the `ldc` function sends each number and the commands to `dc` separately, replacing the number with the stack from `dc`.
+If the current line does not contain a number, the `ldc` function sends the commands to `dc`, appending the stack from `dc` after the current line.
 
 Suppose that the current line is:
 
@@ -59,14 +54,16 @@ The command `<ldc 1 + 2 ^` changes the line to:
     if(*) {
     ky
     +X
-    s/-?\d+\(\.\d*\)?/\n&\n/gf
+    s/-?\d*\.?\d+/\n&\n/gf
     kz
-    'y+,'zg/^-?\d+\(\.\d*\)?$/f .W !echo $(dc -e "? ~0 f" | tac)
+    'y+,'zg/\d/f s/^-/_/f
+    'y+,'zg/\d/f .W !echo $(dc -e "? ~0 f" | tac)
     'y+,'zj
     } else {
-    s/-?\d+\(\.\d*\)?/\n&\n/gf
+    s/-?\d*\.?\d+/\n&\n/gf
     kz
-    1,'zg/^-?\d+\(\.\d*\)?$/f .W !echo $(dc -e "? ~0 f" | tac)
+    1,'zg/\d/f s/^-/_/f
+    1,'zg/\d/f .W !echo $(dc -e "? ~0 f" | tac)
     1,'zj
     }
     } else {
