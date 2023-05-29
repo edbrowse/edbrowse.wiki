@@ -5,16 +5,23 @@ When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file na
 
     # Change file name using substitution.
     # usage: <fs <substitution>
-    # This function uses session 999.
     function+fs {
     db0
     H-
+    e/temporary buffer for function fs
+    if(*) {
+    eret
+    ebvar-
+    !echo temporary buffer already exists
+    } else {
     ebvar+
     !true
     ebvar-
-    e999
     bw
     enew
+    f temporary buffer for function fs
+    M0
+    e/temporary buffer for function fs
     r !echo '_
     s~0
     if(*) {
@@ -25,11 +32,12 @@ When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file na
     s/^/f /
     bw
     eret
-    <+999
+    <+/temporary buffer for function fs
     } else {
     h
     bw
     eret
     }
-    q999
+    q/temporary buffer for function fs
+    }
     }
