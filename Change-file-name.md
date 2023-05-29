@@ -15,7 +15,7 @@ When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file na
     e999
     bw
     enew
-    r !echo $EB_FILE
+    r !echo '_
     s~0
     if(*) {
     -X
