@@ -8,6 +8,7 @@ When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file na
     function+fs {
     db0
     H-
+    sw+
     e/temporary buffer for function fs
     if(*) {
     eret
