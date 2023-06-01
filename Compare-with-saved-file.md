@@ -6,5 +6,5 @@ This simple function compares the current buffer with the saved file.
     db0
     H-
     ebvar+
-    w !diff -s - "$EB_FILE" | more
+    w !diff -s - '_ | more
     }
