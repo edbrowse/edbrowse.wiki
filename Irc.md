@@ -144,11 +144,14 @@ Multiplex all your irc channels into one buffer, so that this script watches the
         sleep 50
         +p
       }
+      H-
+      ebvar-
       # some shell command that will notify you
       # alert
       !echo '\a'
+      ebvar+
       # use espeak to output the new message
-      !espeak "$EB_DOT"
+      !espeak '.
     }
 
 You must use the internal sleep function here.
@@ -202,4 +205,3 @@ You can use this function to quit the edbrowse IRC sessions.
     q9
     q
     }
-
