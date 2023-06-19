@@ -18,7 +18,7 @@ The `lfp` function runs the commands in a file that you saved with the `sfp` fun
     !true
     ebvar-
     down
-    r !if [ -n "$EB_FILE" ]; then echo ${EB_LN}k~0; fi
+    r !if [ -n '_ ]; then echo ${EB_LN}k~0; fi
     } else {
     down
     }
@@ -33,7 +33,7 @@ The `lfp` function runs the commands in a file that you saved with the `sfp` fun
     !true
     ebvar-
     enew
-    r !if [ -n "$EB_FILE" ]; then if [ "$EB_FILE" = "$EB_BASE" ]; then echo e "$EB_FILE"; else echo b "$EB_BASE"; fi; echo ${EB_LN}X; fi
+    r !if [ -n '_ ]; then if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X; fi
     bw
     <getlabel a
     <getlabel b
@@ -61,7 +61,7 @@ The `lfp` function runs the commands in a file that you saved with the `sfp` fun
     <getlabel x
     <getlabel y
     <getlabel z
-    r !if [ -n "$EB_FILE" ]; then echo M0; fi
+    r !if [ -n '_ ]; then echo M0; fi
     }
 
     # Write commands to restore the file position of each session.
