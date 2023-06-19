@@ -31,30 +31,39 @@ If the download is successful you can listen to it, or keep it for your archive.
 
     #  youtube extract function.
     function+yte {
+        db0
+        H-
+        ebvar+
         A
-        1s/^.*?href=//
-        s/>$//
-        !cclive "$EB_DOT"
+        1s/^.*?href=//f
+        s/>$//f
+        !cclive '.
         bw
         ^
     }
 
     # if you just want to listen to the youtube video
     function+ytl {
+        db0
+        H-
+        ebvar+
         A
-        1s/^.*?href=//
-        s/>$//
-        !mpv --really-quiet "$EB_DOT"
+        1s/^.*?href=//f
+        s/>$//f
+        !mpv --really-quiet '.
         bw
         ^
     }
 
     #  second link, same as the first
     function+ytl2 {
+        db0
+        H-
+        ebvar+
         A
-        4s/^.*?href=//
-        s/>$//
-        !mpv --really-quiet "$EB_DOT"
+        4s/^.*?href=//f
+        s/>$//f
+        !mpv --really-quiet '.
         bw
         ^
     }
