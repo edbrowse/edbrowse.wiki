@@ -37,6 +37,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Search Wikipedia](Search-Wikipedia.md)
 * [Search Wiktionary](Search-Wiktionary.md)
 * [Dictionary Lookup](Dictionary.md)
+* [Sign into this GitHub wiki](Sign-into-this-GitHub-wiki.md)
 * [Combine WordPress blog posts](Combine-WordPress-blog-posts.md)
 * [Write the current URL](Write-the-current-URL.md)
 * [Manage nojs and js entries](Manage-nojs-and-js-entries.md)
