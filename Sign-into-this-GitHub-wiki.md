@@ -23,7 +23,7 @@ If the GitHub system sends you a device verification code, this function checks 
     ebvar-
     # The -f1 uses the first mail account in the configuration file.
     # The 1 is for the IMAP folder where new messages arrive.
-    r !temp=; while [ ${#temp} -ne 6 ]; do temp=$(printf "%s\n" "l 1" 1 "/[GitHub] Please verify your device" g q | edbrowse -f1) && temp=${temp##*Verification code: } && temp=${temp%%[^0-9][^0-9]If you did not attempt*}; done; echo $temp
+    r !while true; do temp=$(printf "%s\n" "l 1" 1 "/[GitHub] Please verify your device" g q | edbrowse -f1) && temp=${temp##*Verification code: } && temp=${temp%%[^0-9][^0-9]If you did not attempt*}; if [ ${#temp} -eq 6 ]; then break; else sleep 5; fi; done; echo $temp
     bw
     eret
     i<999@.
