@@ -124,11 +124,17 @@ The `lfp` function runs the commands in a file that you saved with the `sfp` fun
     db0
     e999
     e ~/file_positions_~0.txt
+    if(*) {
     eret
     <999
     q999
     .X
     if(?) {
     q
+    }
+    } else {
+    h
+    eret
+    q999
     }
     }
