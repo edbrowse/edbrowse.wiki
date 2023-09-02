@@ -308,7 +308,7 @@ If you are editing a directory, you can use this function to add a file to the c
     db0
     H-
     ebvar-
-    ![ -z ~0 ]
+    ![ -z "~0" ]
     if(*) {
     !echo specify a file
     } else {
@@ -365,7 +365,7 @@ If you are editing a directory, you can use this function to add a directory to 
     db0
     H-
     ebvar-
-    ![ -z ~0 ]
+    ![ -z "~0" ]
     if(*) {
     !echo specify a directory
     } else {
@@ -420,7 +420,7 @@ This function copies the current file.
     db0
     H-
     ebvar-
-    ![ -z ~0 ]
+    ![ -z "~0" ]
     if(*) {
     !echo specify a file or directory
     } else {
@@ -462,7 +462,7 @@ This function opens a file or directory using a file reference that is relative 
     db0
     H-
     ebvar-
-    ![ -z ~0 ]
+    ![ -z "~0" ]
     if(*) {
     !echo specify a file or directory
     } else {
@@ -515,7 +515,7 @@ This function moves a file with a reference that is  relative to the current fil
     db0
     H-
     ebvar-
-    ![ -z ~0 ]
+    ![ -z "~0" ]
     if(*) {
     !echo specify a file or directory
     } else {
@@ -605,7 +605,7 @@ You can use this function to change the file mode of the current file.
     function+chmod {
     H-
     ebvar-
-    ![ -z ~0 ]
+    ![ -z "~0" ]
     if(*) {
     !echo specify a file mode operation
     } else {
