@@ -118,20 +118,27 @@ The `lfp` function runs the commands in a file that you saved with the `sfp` fun
     }
 
     # Load file positions.
-    # usage: <lfp [<partial file name>]
-    # This function uses session 999.
+        # usage: <lfp [<partial file name>]
+    # This function uses sessions 998 and 999.
     function+lfp {
     db0
     e999
     e ~/file_positions_~0.txt
     if(*) {
     eret
-    <999
-    q999
+    e998
+    eret
     .X
     if(?) {
     q
     }
+    e998
+    if(?) {
+    }
+    <999
+    q999
+    eret
+    q998
     } else {
     h
     eret
