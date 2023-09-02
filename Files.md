@@ -235,14 +235,14 @@ You can use the following function to move to the parent directory using this me
     function+up {
     db0
     H-
-    #ebvar+
-    !true
-    ebvar-
     sw+
+    ebvar+
     ![ "$EB_BASE" = / ]
     if(*) {
+    ebvar-
     !echo already in root directory
     } else {
+    ebvar-
     ![ "$EB_BASE" = "$EB_DIR" ] && [ "$EB_BASE" != . ]
     if(*) {
     !echo already at top
