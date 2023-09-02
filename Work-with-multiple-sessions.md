@@ -55,23 +55,24 @@ This function lists the sessions whose file name matches a pattern.
 
     # List matching sessions.
     # usage: <elist [<pattern>]
+    # This function uses session 999.
     function+elist {
     db0
-    while(*) {
-    e-
-    }
+    e999
     H-
-    ebvar+
-    while(*) {
-    ![ -n "$EB_BASE" ] && [ -z ${EB_BASE%%*~0*} ]
+    sw+
+    db1
+    e/~0
     if(*) {
-    ft
-    if(?) {
-    f
+    sw-
+    while(*) {
+    e/~0
     }
+    } else {
+    db0
+    eret
     }
-    e+
-    }
+    q999
     }
 
 ## Search sessions for a regular expression
