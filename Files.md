@@ -227,72 +227,74 @@ If there is anything at all in the buffer, even a single byte, r dir1 reads the 
 ## Function to move to the parent directory
 
 If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command or the `up` command.
-If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command. You can also use the special `..` file to reach the parent directory of a directory. You can use the following function to move to the parent directory using these methods.
+If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command.
+You can use the following function to move to the parent directory using this method.
 
     # Move to the parent directory.
     # usage: <up
-    # This function uses session 999.
     function+up {
     db0
     H-
-    ebvar+
+    #ebvar+
     !true
     ebvar-
     sw+
+    ![ "$EB_BASE" = / ]
+    if(*) {
+    !echo already in root directory
+    } else {
+    ![ "$EB_BASE" = "$EB_DIR" ] && [ "$EB_BASE" != . ]
+    if(*) {
+    !echo already at top
+    } else {
+    ![ "$EB_BASE" = . ]
+    if(*) {
+    ![ "${EB_DOT#.}" != '. ]
+    if(*) {
+    # The last component of the file name begins with a period so show hidden files.
+    hf+
+    }
+    e $PWD
+    enew
+    f temporary buffer for function up
+    r !echo '.
+    ,s/\./\\./g
+    if(?) {
+    }
+    ,s/.*/\/^&$\/fX/
+    bw
+    M0
+    <+/temporary buffer for function up
+    q/temporary buffer for function up
+    ebvar+
+    !true
+    ebvar-
+    }
+    !temp=$(basename "$EB_BASE"); [ "$temp" != "${temp#.}" ]
+    if(*) {
+    # The last component of the file name begins with a period so show hidden files.
+    hf+
+    }
+    e $EB_DIR
     lsX
     if(*) {
-    ![ "$EB_DIR" != "$EB_FILE" ]
-    if(*) {
-    e $EB_DIR
-    } else {
-    /^\.\.$/fX
-    if(*) {
-    g
-    } else {
-    hf+
-    rf
-    hf-
-    /^\.\.$/f g
-    }
-    }
-    e999
-    r !basename "$EB_FILE"
-    g/^\.\.?$/fd
-    if(?) {
-    g/^\./fX
-    if(*) {
-    hf+
-    }
+    enew
+    f temporary buffer for function up
+    r !basename "$EB_BASE"
     ,s/\./\\./g
     if(?) {
     }
     ,s/.*/\/^&$\/f/
-    }
     bw
-    eret
-    <+999
-    q999
+    M0
+    <+/temporary buffer for function up
+    q/temporary buffer for function up
     } else {
-    ub
+    ![ "$EB_BASE" != '_ ]
     if(*) {
-    e $EB_DIR
     b
-    } else {
-    e999
-    r !basename "$EB_FILE"
-    g/^\./fX
-    if(*) {
-    hf+
     }
-    ,s/\./\\./g
-    if(?) {
     }
-    ,s/.*/\/^&$\/f/
-    bw
-    eret
-    e $EB_DIR
-    <+999
-    q999
     }
     }
     }
