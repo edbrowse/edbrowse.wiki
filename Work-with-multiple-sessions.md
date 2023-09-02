@@ -4,7 +4,7 @@ Each session has its own stack of buffers.
 
 ## Edit multiple sessions in the same way
 
-This function applies the same command to each session.
+These functions apply the same command to multiple sessions.
 
     # Apply command to all sessions.
     # usage: <all [<command>]
@@ -16,6 +16,26 @@ This function applies the same command to each session.
     while(*) {
     ~0
     e+
+    }
+    }
+
+    # Apply command to the current and next sessions.
+    # usage: <allnext [<command>]
+    function+allnext {
+    db0
+    while(*) {
+    ~0
+    e+
+    }
+    }
+
+    # Apply command to the current and previous sessions.
+    # usage: <allprev [<command>]
+    function+allprev {
+    db0
+    while(*) {
+    ~0
+    e-
     }
     }
 
