@@ -21,7 +21,7 @@ This function applies the same command to each session.
 
 ## Change session
 
-These functions go to the first or last session or to the next or previous session whose file name matches a pattern.
+These functions go to the first or last session.
 
     # Go to first session.
     # usage: <efirst
@@ -42,38 +42,6 @@ These functions go to the first or last session or to the next or previous sessi
     db0
     while(*) {
     e+
-    }
-    ft
-    if(?) {
-    f
-    }
-    }
-
-    # Go to next matching session.
-    # usage: <enext <pattern>
-    function+enext {
-    db0
-    H-
-    ebvar+
-    while(*) {
-    e+
-    ![ -z $EB_BASE ] || [ -n "${EB_BASE%%*~0*}" ]
-    }
-    ft
-    if(?) {
-    f
-    }
-    }
-
-    # Go to previous matching session.
-    # usage: <eprev <pattern>
-    function+eprev {
-    db0
-    H-
-    ebvar+
-    while(*) {
-    e-
-    ![ -z $EB_BASE ] || [ -n "${EB_BASE%%*~0*}" ]
     }
     ft
     if(?) {
