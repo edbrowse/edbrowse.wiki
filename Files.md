@@ -247,6 +247,11 @@ You can use the following function to move to the parent directory using this me
     !echo already at top
     } else {
     sw+
+    e/temporary buffer for function up to use
+    if(*) {
+    eret
+    !echo temporary buffer already exists
+    } else {
     ![ "$EB_BASE" = . ]
     if(*) {
     ![ "${EB_DOT#.}" != '. ]
@@ -298,6 +303,7 @@ You can use the following function to move to the parent directory using this me
     }
     }
     }
+    }
 
 ## Function to add a file to the current directory
 
@@ -314,8 +320,13 @@ If you are editing a file, you can use this function to add a file to the direct
     if(*) {
     !echo specify a file
     } else {
-    ebvar+
     sw+
+    e/temporary buffer for function af to use
+    if(*) {
+    eret
+    !echo temporary buffer already exists
+    } else {
+    ebvar+
     lsX
     if(*) {
     !if [ -e '_"/~0" ]; then echo file already exists; else mkdir -p "$(dirname '_"/~0")" && touch '_"/~0"; fi
@@ -351,6 +362,7 @@ If you are editing a file, you can use this function to add a file to the direct
     }
     <+/temporary buffer for function af to use
     q/temporary buffer for function af to use
+    }
     }
     }
 
