@@ -9,7 +9,7 @@ When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file na
     db0
     H-
     sw+
-    e/temporary buffer for function fs
+    e/temporary buffer for function fs to use
     if(*) {
     eret
     ebvar-
@@ -20,9 +20,9 @@ When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file na
     ebvar-
     bw
     enew
-    f temporary buffer for function fs
+    f temporary buffer for function fs to use
     M0
-    e/temporary buffer for function fs
+    e/temporary buffer for function fs to use
     r !echo '_
     s~0
     if(*) {
@@ -33,12 +33,12 @@ When the file name is `2023-03-23`, the command `<fs /3/4/g` changes the file na
     s/^/f /
     bw
     eret
-    <+/temporary buffer for function fs
+    <+/temporary buffer for function fs to use
     } else {
     h
     bw
     eret
     }
-    q/temporary buffer for function fs
+    q/temporary buffer for function fs to use
     }
     }
