@@ -235,7 +235,6 @@ You can use the following function to move to the parent directory using this me
     function+up {
     db0
     H-
-    sw+
     ebvar+
     ![ "$EB_BASE" = / ]
     if(*) {
@@ -247,6 +246,7 @@ You can use the following function to move to the parent directory using this me
     if(*) {
     !echo already at top
     } else {
+    sw+
     ![ "$EB_BASE" = . ]
     if(*) {
     ![ "${EB_DOT#.}" != '. ]
@@ -256,7 +256,7 @@ You can use the following function to move to the parent directory using this me
     }
     e $PWD
     enew
-    f temporary buffer for function up
+    f temporary buffer for function up to use
     r !echo '.
     ,s/\./\\./g
     if(?) {
@@ -264,8 +264,8 @@ You can use the following function to move to the parent directory using this me
     ,s/.*/\/^&$\/fX/
     bw
     M0
-    <+/temporary buffer for function up
-    q/temporary buffer for function up
+    <+/temporary buffer for function up to use
+    q/temporary buffer for function up to use
     ebvar+
     !true
     ebvar-
@@ -279,7 +279,7 @@ You can use the following function to move to the parent directory using this me
     lsX
     if(*) {
     enew
-    f temporary buffer for function up
+    f temporary buffer for function up to use
     r !basename "$EB_BASE"
     ,s/\./\\./g
     if(?) {
@@ -287,8 +287,8 @@ You can use the following function to move to the parent directory using this me
     ,s/.*/\/^&$\/f/
     bw
     M0
-    <+/temporary buffer for function up
-    q/temporary buffer for function up
+    <+/temporary buffer for function up to use
+    q/temporary buffer for function up to use
     } else {
     ![ "$EB_BASE" != '_ ]
     if(*) {
@@ -301,11 +301,11 @@ You can use the following function to move to the parent directory using this me
 
 ## Function to add a file to the current directory
 
-If you are editing a directory, you can use this function to add a file to the current directory. If you are editing a file, you can use this function to add a file to the directory containing the file and open the new file.
+If you are editing a directory, you can use this function to add a file to the current directory.
+If you are editing a file, you can use this function to add a file to the directory containing the file.
 
     # Add a file to the current directory or to the directory containing the current file.
     # usage: <af <file name>
-    # This function uses session 999.
     function+af {
     db0
     H-
@@ -318,13 +318,14 @@ If you are editing a directory, you can use this function to add a file to the c
     sw+
     lsX
     if(*) {
-    !if [ ! -e "$EB_FILE/~0" ]; then mkdir -p "$(dirname "$EB_FILE/~0")" && touch "$EB_FILE/~0"; fi
+    !if [ -e '_"/~0" ]; then echo file already exists; else mkdir -p "$(dirname '_"/~0")" && touch '_"/~0"; fi
     } else {
     enew
     ^
-    !if [ ! -e "$EB_DIR/~0" ]; then mkdir -p "$(dirname "$EB_DIR/~0")" && touch "$EB_DIR/~0"; fi
+    !if [ -e "$EB_DIR/~0" ]; then echo file already exists; else mkdir -p "$(dirname "$EB_DIR/~0")" && touch "$EB_DIR/~0"; fi
     }
-    e999
+    enew
+    f temporary buffer for function af to use
     a
     ~0
     .
@@ -339,20 +340,17 @@ If you are editing a directory, you can use this function to add a file to the c
     if(?) {
     }
     ,s/.*/\/^&$\/fg/
-    eret
+    s/g$//
+    bw
+    M0
     lsX
     if(*) {
     rf
-    eret
-    s/g$//
     } else {
     e $EB_DIR
-    eret
     }
-    bw
-    eret
-    <+999
-    q999
+    <+/temporary buffer for function af to use
+    q/temporary buffer for function af to use
     }
     }
 
