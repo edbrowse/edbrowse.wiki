@@ -743,6 +743,7 @@ You can edit the function to call `grep` with other options.
 ## Function to change the file mode of the current file
 
 You can use this function to change the file mode of the current file.
+
     # Change the file mode of the current file.
     # usage: <chmod <options>
     function+chmod {
