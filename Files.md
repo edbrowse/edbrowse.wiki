@@ -632,7 +632,9 @@ If you are editing the file, the function opens the file with its new name.
 
 ## Function to find files that contain lines that match a pattern
 
-You can use this function to get a list of files in the current directory (and in its subdirectories) that contain lines that match a pattern. You can use the `g` command to open one of the files in the list. You can edit the function to call `grep` with other options.
+You can use this function to get a list of files in the current directory (and in its subdirectories) that contain lines that match a pattern.
+You can use the `g` command to open one of the files in the list.
+You can edit the function to call `grep` with other options.
 
     # Find files containing lines that match a pattern.
     # usage: <grep <search pattern>
@@ -640,19 +642,19 @@ You can use this function to get a list of files in the current directory (and i
     db0
     H-
     ebvar+
-    !true
     lsX
     if(?) {
-    e $EB_DIR
     !true
+    e $EB_DIR
     }
+    !true
     ebvar-
     enew
-    r !grep -lr '~0' "$EB_FILE"
+    r !grep -lr '~0' '_
     if(*) {
     bw
     1
-    f grep ~0
+    f  grep ~0
     } else {
     !echo no results
     ^
@@ -662,10 +664,10 @@ You can use this function to get a list of files in the current directory (and i
 ## Function to change the file mode of the current file
 
 You can use this function to change the file mode of the current file.
-
     # Change the file mode of the current file.
     # usage: <chmod <options>
     function+chmod {
+    db0
     H-
     ebvar-
     ![ -z "~0" ]
@@ -675,9 +677,9 @@ You can use this function to change the file mode of the current file.
     ebvar+
     lsX
     if(*) {
-    !chmod ~0 "$EB_FILE/$EB_DOT"
+    !chmod ~0 '_/'.
     } else {
-    !chmod ~0 "$EB_FILE"
+    !chmod ~0 '_
     }
     }
     }
