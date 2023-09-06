@@ -10,6 +10,10 @@ Install the git version control system:
 
 `$ sudo apt install git -y`
 
+Install GNU Make:
+
+$ sudo apt install make -y
+
 Install the GCC compiler:
 
 `$ sudo apt install gcc -y`
