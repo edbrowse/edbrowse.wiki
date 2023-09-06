@@ -630,6 +630,85 @@ If you are editing the file, the function opens the file with its new name.
     }
     }
 
+## Functions to change the file name.
+
+The `f` and `fs` functions change a file name.
+In a directory, these functions rename the saved file.
+In a file, these functions change the file name without changing any saved file.
+
+The `f` function changes the last component of the file name to the string you give it.
+
+The `fs` function changes a file name using a substitution string.
+
+If the file name is `toys`,
+the command `<fs /y/ol/` changes the file name to `tools`.
+If the file name is `2023-03-23`,
+the command `<fs /3/4/g` changes the file name to `2024-04-24`.
+
+    # Change the file name.
+    # usage: <f <file>
+    function+f {
+    db0
+    H-
+    ebvar-
+    ![ -z "~0" ]
+    if(*) {
+    !echo specify a file
+    } else {
+    lsX
+    if(*) {
+    s/.*/~0/f
+    } else {
+    ebvar+
+    !true
+    f $EB_DIR/~0
+    }
+    }
+    }
+
+    # Change the file name using substitution.
+    # usage: <fs <substitution>
+    function+fs {
+    db0
+    lsX
+    if(*) {
+    s~0
+    } else {
+    H-
+    sw+
+    e/temporary buffer for function fs to use
+    if(*) {
+    eret
+    ebvar-
+    !echo temporary buffer already exists
+    } else {
+    ebvar+
+    !true
+    ebvar-
+    bw
+    enew
+    f temporary buffer for function fs to use
+    r !echo '_
+    s~0
+    if(*) {
+    -X
+    if(*) {
+    ,.d
+    }
+    s/^/f /f
+    bw
+    M0
+    <+/temporary buffer for function fs to use
+    } else {
+    h
+    bw
+    M0
+    }
+    q/temporary buffer for function fs to use
+    }
+    }
+    }
+
 ## Function to find files that contain lines that match a pattern
 
 You can use this function to get a list of files in the current directory (and in its subdirectories) that contain lines that match a pattern.
