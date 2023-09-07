@@ -1,71 +1,139 @@
-These functions count the matches for a regular expression in the buffer in the current session. The functions `match` and `matchi` count all matches. The functions `lmatch` and `lmatchi` count the lines with at least 1 match. The functions `match` and `lmatch` are case sensitive. The functions `matchi` and `lmatchi` are case insensitive.
+These functions count the matches for a regular expression in the buffer in the current session.
+The functions `match` and `matchi` count all matches.
+The functions `lmatch` and `lmatchi` count the lines with at least 1 match.
+The functions `match` and `lmatch` are case sensitive.
+The functions `matchi` and `lmatchi` are case insensitive.
 
-    # Count matches
+    # Count matches.
     # usage: <match <regular expression>
-    # This function uses session 999.
+    # This function uses the label z.
     function:match {
     db0
     H-
-    # Use global substitutions so that we can call the function with no arguments to count the matches of the remembered search string.
+    sw+
+    e/temporary buffer for function match to use
+    if(*) {
+    eret
+    ebvar-
+    !echo temporary buffer already exists
+    } else {
+    etmp
+    f temporary buffer for function match to use
+    M0
+    kz
+    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
-    w999
-    e999
+    g/~0/f .w/temporary buffer for function match to use@$
+    'zX
+    e/temporary buffer for function match to use
+    a
+    
+    .
+    .g/~0/fd
+    if(?) {
+    d
     ,s/~0/&\n/gf
     v/~0/fd
+    }
     =
     bw
     eret
-    q999
+    q/temporary buffer for function match to use
+    }
     }
 
-    # Count case-insensitive matches
+    # Count case-insensitive matches.
     # usage: <matchi <regular expression>
-    # This function uses session 999.
+    # This function uses the label z.
     function:matchi {
     db0
     H-
-    # Use global substitutions so that we can call the function with no arguments to count the matches of the remembered search string.
+    sw+
+    e/temporary buffer for function matchi to use
+    if(*) {
+    eret
+    ebvar-
+    !echo temporary buffer already exists
+    } else {
+    etmp
+    f temporary buffer for function matchi to use
+    M0
+    kz
+    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
-    w999
-    e999
+    g/~0/if .w/temporary buffer for function matchi to use@$
+    'zX
+    e/temporary buffer for function matchi to use
+    a
+    
+    .
+    .g/~0/ifd
+    if(?) {
+    d
     ,s/~0/&\n/igf
     v/~0/ifd
+    }
     =
     bw
     eret
-    q999
+    q/temporary buffer for function matchi to use
+    }
     }
 
-    # Count lines that match
+    # Count lines that match.
     # usage: <lmatch <regular expression>
-    # This function uses session 999.
+    # This function uses the label z.
     function:lmatch {
     db0
     H-
-    # Use global substitutions so that we can call the function with no arguments to count the lines that match the remembered search string.
+    sw+
+    e/temporary buffer for function lmatch to use
+    if(*) {
+    eret
+    ebvar-
+    !echo temporary buffer already exists
+    } else {
+    etmp
+    f temporary buffer for function lmatch to use
+    M0
+    kz
+    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
-    w999
-    e999
-    v/~0/fd
+    g/~0/f .w/temporary buffer for function lmatch to use@$
+    'zX
+    e/temporary buffer for function lmatch to use
     =
     bw
     eret
-    q999
+    q/temporary buffer for function lmatch to use
+    }
     }
 
-    # Count lines that match case insensitively
+    # Count lines that match case insensitively.
     # usage: <lmatchi <regular expression>
-    # This function uses session 999.
+    # This function uses the label z.
     function:lmatchi {
     db0
     H-
-    # Use global substitutions so that we can call the function with no arguments to count the lines that match the remembered search string.
+    sw+
+    e/temporary buffer for function lmatchi to use
+    if(*) {
+    eret
+    ebvar-
+    !echo temporary buffer already exists
+    } else {
+    etmp
+    f temporary buffer for function lmatchi to use
+    M0
+    kz
+    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
-    w999
-    e999
-    v/~0/ifd
+    g/~0/if .w/temporary buffer for function lmatchi to use@$
+    'zX
+    e/temporary buffer for function lmatchi to use
     =
     bw
     eret
-    q999
+    q/temporary buffer for function lmatchi to use
+    }
     }
