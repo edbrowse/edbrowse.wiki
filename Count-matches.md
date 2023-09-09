@@ -1,11 +1,18 @@
 These functions count the matches for a regular expression in the current buffer or the current line.
 
-The functions `match` and `matchi` count all matches.
-The functions `lmatch` and `lmatchi` count the lines with at least 1 match.
-The functions `dotmatch` and `dotmatchi` count matches in the current line.
+The function `match`  counts all matches.
 
-The functions `match`, `lmatch`, and `dotmatch` are case sensitive.
-The functions `matchi`, `lmatchi`, and `dotmatchi` are case insensitive.
+The function `lmatch`  counts the lines with at least 1 match.
+
+The function `dotmatch`  counts matches in the current line.
+
+The function `countmatch` makes a copy of the buffer from the current line to the last line and, at the beginning of each of these lines, writes the number of matches in that line.
+Use the `^` or `up` commands to return to the original buffer.
+
+For example, `<countmatch .` writes the number of characters in the line at the beginning of each line.
+Use `W !sort -g` to sort the lines by the count.
+
+Use the `ci` command to control whether the functions are case sensitive.
 
     # Count matches.
     # usage: <match <regular expression>
@@ -20,12 +27,12 @@ The functions `matchi`, `lmatchi`, and `dotmatchi` are case insensitive.
     ebvar-
     !echo temporary buffer already exists
     } else {
+    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
+    sg+
     etmp
     f temporary buffer for function match to use
     M0
     kz
-    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
-    sg+
     g/~0/f .w/temporary buffer for function match to use@$
     'zX
     e/temporary buffer for function match to use
@@ -45,44 +52,6 @@ The functions `matchi`, `lmatchi`, and `dotmatchi` are case insensitive.
     }
     }
 
-    # Count case-insensitive matches.
-    # usage: <matchi <regular expression>
-    # This function uses the label z.
-    function:matchi {
-    db0
-    H-
-    sw+
-    e/temporary buffer for function matchi to use
-    if(*) {
-    eret
-    ebvar-
-    !echo temporary buffer already exists
-    } else {
-    etmp
-    f temporary buffer for function matchi to use
-    M0
-    kz
-    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
-    sg+
-    g/~0/if .w/temporary buffer for function matchi to use@$
-    'zX
-    e/temporary buffer for function matchi to use
-    a
-    
-    .
-    .g/~0/ifd
-    if(?) {
-    d
-    ,s/~0/&\n/igf
-    v/~0/ifd
-    }
-    =
-    bw
-    eret
-    q/temporary buffer for function matchi to use
-    }
-    }
-
     # Count lines that match.
     # usage: <lmatch <regular expression>
     # This function uses the label z.
@@ -96,12 +65,12 @@ The functions `matchi`, `lmatchi`, and `dotmatchi` are case insensitive.
     ebvar-
     !echo temporary buffer already exists
     } else {
+    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
+    sg+
     etmp
     f temporary buffer for function lmatch to use
     M0
     kz
-    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
-    sg+
     g/~0/f .w/temporary buffer for function lmatch to use@$
     'zX
     e/temporary buffer for function lmatch to use
@@ -109,35 +78,6 @@ The functions `matchi`, `lmatchi`, and `dotmatchi` are case insensitive.
     bw
     eret
     q/temporary buffer for function lmatch to use
-    }
-    }
-
-    # Count lines that match case insensitively.
-    # usage: <lmatchi <regular expression>
-    # This function uses the label z.
-    function:lmatchi {
-    db0
-    H-
-    sw+
-    e/temporary buffer for function lmatchi to use
-    if(*) {
-    eret
-    ebvar-
-    !echo temporary buffer already exists
-    } else {
-    etmp
-    f temporary buffer for function lmatchi to use
-    M0
-    kz
-    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
-    sg+
-    g/~0/if .w/temporary buffer for function lmatchi to use@$
-    'zX
-    e/temporary buffer for function lmatchi to use
-    =
-    bw
-    eret
-    q/temporary buffer for function lmatchi to use
     }
     }
 
@@ -153,11 +93,11 @@ The functions `matchi`, `lmatchi`, and `dotmatchi` are case insensitive.
     ebvar-
     !echo temporary buffer already exists
     } else {
+    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
+    sg+
     etmp
     f temporary buffer for function dotmatch to use
     M0
-    # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
-    sg+
     .w/temporary buffer for function dotmatch to use@$
     e/temporary buffer for function dotmatch to use
     s/~0/&\n/gf
@@ -169,30 +109,51 @@ The functions `matchi`, `lmatchi`, and `dotmatchi` are case insensitive.
     }
     }
 
-    # Count case-insensitive matches in the current line.
-    # usage: <dotmatchi <regular expression>
-    function:dotmatchi {
+    # Count matches for each line.
+    # usage: <countmatch <regular expression>
+    function+countmatch {
     db0
     H-
     sw+
-    e/temporary buffer for function dotmatchi to use
+    e/temporary buffer for function countmatch to use
     if(*) {
     eret
     ebvar-
     !echo temporary buffer already exists
     } else {
-    etmp
-    f temporary buffer for function dotmatchi to use
-    M0
     # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
-    .w/temporary buffer for function dotmatchi to use@$
-    e/temporary buffer for function dotmatchi to use
-    s/~0/&\n/igf
-    d
-    =
+    enew
+    f temporary buffer for function countmatch to use
+    M0
+    ;w/temporary buffer for function countmatch to use@$
+    enew
+    f countmatch ~0
+    r/temporary buffer for function countmatch to use
+    #e/temporary buffer for function countmatch to use
+    #bw
+    #eret
+    1X
+    while(*) {
+    .w/temporary buffer for function countmatch to use@0
+    e/temporary buffer for function countmatch to use
+    s/~0/&\n/gf
+    if(*) {
+    ;d
+    s/.*/%line/f
+    } else {
+    ,c
+    0
+    .
+    }
     bw
     eret
-    q/temporary buffer for function dotmatchi to use
+    -r/temporary buffer for function countmatch to use@.
+    J
+    +X
+    }
+    q/temporary buffer for function countmatch to use
+    bw
+    1
     }
     }
