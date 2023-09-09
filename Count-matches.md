@@ -131,9 +131,6 @@ Use the `ci` command to control whether the functions are case sensitive.
     enew
     f countmatch ~0
     r/temporary buffer for function countmatch to use
-    #e/temporary buffer for function countmatch to use
-    #bw
-    #eret
     1X
     while(*) {
     .w/temporary buffer for function countmatch to use@0
@@ -147,12 +144,14 @@ Use the `ci` command to control whether the functions are case sensitive.
     0
     .
     }
-    bw
     eret
     -r/temporary buffer for function countmatch to use@.
     J
     +X
     }
+    e/temporary buffer for function countmatch to use
+    bw
+    eret
     bw
     1
     } else {
