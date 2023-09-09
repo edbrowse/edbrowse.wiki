@@ -127,6 +127,7 @@ Use the `ci` command to control whether the functions are case sensitive.
     f temporary buffer for function countmatch to use
     M0
     ;w/temporary buffer for function countmatch to use@$
+    if(*) {
     enew
     f countmatch ~0
     r/temporary buffer for function countmatch to use
@@ -152,8 +153,11 @@ Use the `ci` command to control whether the functions are case sensitive.
     J
     +X
     }
-    q/temporary buffer for function countmatch to use
     bw
     1
+    } else {
+    h
+    }
+    q/temporary buffer for function countmatch to use
     }
     }
