@@ -69,32 +69,6 @@ These functions go to the first or last session.
     }
     }
 
-## List sessions
-
-This function lists the sessions whose file name matches a pattern.
-
-    # List matching sessions.
-    # usage: <elist [<pattern>]
-    # This function uses session 999.
-    function+elist {
-    db0
-    e999
-    H-
-    sw+
-    db1
-    e/~0
-    if(*) {
-    sw-
-    while(*) {
-    e/~0
-    }
-    } else {
-    db0
-    eret
-    }
-    q999
-    }
-
 ## Search sessions for a regular expression
 
 These functions search for a regular expression in the buffer in the current session (without wrapping) and search the buffer in the next or previous session when they fail to find a match in the buffer in the current session.
