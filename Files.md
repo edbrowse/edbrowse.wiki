@@ -715,7 +715,7 @@ You can use this function to get a list of files in the current directory (and i
 You can use the `g` command to open one of the files in the list.
 You can edit the function to call `grep` with other options.
 
-    # Find files containing lines that match a pattern.
+    # Find files that contain lines that match a pattern.
     # usage: <grep <search pattern>
     function+grep {
     db0
@@ -733,7 +733,41 @@ You can edit the function to call `grep` with other options.
     if(*) {
     bw
     1
-    f  grep ~0
+    f grep -lr '~0' $EB_FILE
+    } else {
+    !echo no results
+    ^
+    }
+    }
+
+## Function to find files 
+
+You can use this function to get a list of files in the current directory (and in its subdirectories).
+You can use the `g` command to open one of the files in the list.
+You can use function arguments to call `find` with other options.
+For example `<find -type f -name '*draft*'` lists only regular files with file names that contain the string "draft".
+
+    # Find files.
+    # usage: <find [options]
+    function+find {
+    db0
+    H-
+    ebvar+
+    lsX
+    if(?) {
+    !true
+    e $EB_DIR
+    }
+    !true
+    ebvar-
+    enew
+    r !find '_ ~0
+    if(*) {
+    }
+    bw
+    1
+    if(*) {
+    f find $EB_FILE ~0
     } else {
     !echo no results
     ^
