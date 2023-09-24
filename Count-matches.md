@@ -1,5 +1,5 @@
 These functions count the matches for a regular expression in the current buffer or the current line.
-Use the `ci` command to control whether the functions are case sensitive.
+Use the `ci` command to control whether the searches are case sensitive.
 
 The function `match`  counts all matches.
 
