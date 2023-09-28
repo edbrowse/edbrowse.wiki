@@ -130,6 +130,17 @@ To listen to streams through edbrowse, put something like this in your .ebrc fil
 mpv, a successor to mplayer, can be used as the program in the descriptor above.
 The arguments are the same.
 mpv has more options and capabilities.
+For example, with the following plugin descriptor, you can use it to play CUE sheets.
+
+    plugin {
+    type = audio/x-pn-realaudio
+    desc = streaming audio
+    protocol = rtsp,pnm,sdp,pls
+    suffix = rm,ra,ram,ogg,mp3,mp4,m3u,m3u8,cue
+    urlmatch = .youtube.com/watch?
+    content = audio/x-scpls,audio/mpeg,application/pls+xml
+    program = /usr/bin/mpv --really-quiet --load-unsafe-playlists %i
+    }
 
 A monogamous sound card can cause all sorts of trouble for blind people using a software synthesizer.
 Your speech has to vector through play, and your music as well, and all your edbrowse plugins.
