@@ -92,3 +92,18 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
     program = pandoc -f epub -t html %i
     outtype = H
     }
+
+## Plugin using `xlsx2csv`
+
+### Microsoft Excel `.xls`
+
+    plugin {
+    type = Microsoft Excel document
+    desc = Microsoft Excel Open XML document
+    suffix = xlsx,xlsm
+    content = application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    down_url
+    # For comma-separated values, remove "-d tab".
+    program = xlsx2csv -d tab -s 0 %i
+    outtype = T
+    }
