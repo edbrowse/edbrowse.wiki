@@ -95,7 +95,7 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
 
 ## Plugin using `xlsx2csv`
 
-### Microsoft Excel `.xls`
+### Microsoft Excel `.xlsx` and `xlsm`
 
     plugin {
     type = Microsoft Excel document
