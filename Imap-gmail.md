@@ -92,6 +92,7 @@ that provide both pop3 and imap access to gmail.
     inserver = imap.gmail.com
     outserver = smtp.gmail.com
     secure
+    # imask = 1,6,8
     login = fflintstone@gmail.com
     password = Pebbles276
     from = Fred Flintstone
@@ -172,6 +173,12 @@ the way /proc is a virtual file system.
 Any email not in spam or trash appears in All Mail.
 It is a reflection of all your mail,
 or at least all the mail that you might reasonably care about.
+
+If you uncomment the imask line, you will see only those folders so designated,
+in this exaple, INBOX, Spam, and Trash.
+This can save time; there are often folders that you rarely want to access.
+The imask command can toggle this feature interactively.
+Thus you can still view all the folders if you wish, without changing your config file.
 
 Use the / command to search for a word in the subject of emails in the current folder.
 This is not a simple text fragment; foo will not match foobar.
