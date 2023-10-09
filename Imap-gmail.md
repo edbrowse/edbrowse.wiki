@@ -116,9 +116,12 @@ and `edbrowse -fm1` does both in one go.
     Select a folder by number or by substring.     q to quit,
 rf to refresh, l number to change fetch limit, e string to set envelope format.
 
+The instructional message at the end is not printed under db0.
+`edbrowse -d0 -f2`
+
 You can create other folders, but these are the default under gmail.
 Type "create foo" to create a new folder, "rename foo bar" to rename it, and "delete bar" to remove it.
-These folder commands were introduced in 3.7.4.
+
 Returning to standard gmail, the first folder, called inbox, holds email that has not yet been read.
 pop3 fetches mail out of this folder and moves it to trash.
 This example shows 21 emails in trash,
