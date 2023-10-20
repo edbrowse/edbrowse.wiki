@@ -18,7 +18,7 @@ Edbrowse statically links to the patch quickjs you just cloned. Once built,
 there is no need to install it:
 
 ```shell
-(cd quickjs && make)
+(cd quickjs-edbrowse && make)
 ```
 
 Mac OS includes libedit rather than readline. If you'd prefer to build edbrowse
