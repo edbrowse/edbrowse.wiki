@@ -14,8 +14,10 @@ This function makes it easier to search Wiktionary.
     /^\(\d+\. \|h\d \)/
     } else {
     /^</ i3*
+    /^There were no results matching the query\.$/f
+    if(?) {
     /^-/fX
     /^* /
     }
     }
-    
+    }
