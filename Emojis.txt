@@ -364,8 +364,22 @@ clock {
 1f559 clock face 10 oclock
 1f55a clock face 11 oclock
 1f55b clock face 12 oclock
+1f55c clock face one thirty
+1f55d clock face two thirty
+1f55e clock face three thirty
+1f55f clock face four thirty
+1f560 clock face five thirty
+1f561 clock face six thirty
+1f562 clock face seven thirty
+1f563 clock face eight thirty
+1f564 clock face nine thirty
+1f565 clock face ten thirty
+1f566 clock face eleven thirty
+1f567 clock face twelve thirty
 23f0 alarm clock
 1f570 mantel clock
+23f1 stopwatch
+23f2 timer
 }
 
 #  there are a lot of these; you may not want all of them.
