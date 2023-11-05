@@ -559,9 +559,6 @@ fruit {
 1f351 peach
 1f352 cherries
 1f353 strawberry
-1f345 tomato
-1f346 egg plant
-1f336 hot pepper
 }
 
 food {
@@ -632,6 +629,9 @@ plant {
 1fab4 potted plant
 1f33d ear of maize
 1f33e ear of rice
+1f345 tomato
+1f346 egg plant
+1f336 hot pepper
 1f340 4 leaf clover
 1f341 maple leaf
 1f342 falling leaf
@@ -639,7 +639,7 @@ plant {
 1f331 seedling
 1f330 chestnut
 1f332 evergreen
-1f333 leaf tree
+1f333 leafy tree
 1f334 palm tree
 1f335 cactus
 }
@@ -779,6 +779,17 @@ myth {
 1f47f imp
 }
 
+tools {
+1f528 hammer
+1fa9a saw
+1f527 wrench
+1fa9b screwdriver
+1f529 nut and bolt
+1fa9c ladder
+1fab5 wood
+26d3 chains
+}
+
 misc {
 2614 umbrella with raindrops
 1f30b volcano
@@ -802,7 +813,6 @@ misc {
 1f511 key
 1f525 fire
 1f56f candle
-1f528 hammer
 1f52b pistol
 1f5f3 ballot box with ballot
 1f648 see no evil
