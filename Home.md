@@ -42,6 +42,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Manage nojs and js entries](Manage-nojs-and-js-entries.md)
 * [Send the same email message to each recipient in a list](Send-the-same-email-message-to-each-recipient-in-a-list.md)
 * [Edit text](Edit-text.md)
+* [Search text](Search-text.md)
 * [Enclose the current line with tags](Enclose-the-current-line-with-tags.md)
 * [Remove clutter](Remove-clutter.md)
 * [Add or remove a trailing newline](Add-or-remove-a-trailing-newline.md)
