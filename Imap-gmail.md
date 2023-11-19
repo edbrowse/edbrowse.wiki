@@ -172,10 +172,16 @@ you can only move it to trash, and then delete it from there.
 It's an awkward 2 step process, but there it is.
 
 The All Mail folder is confusing at first, because it is a virtual folder,
-the way /proc is a virtual file system.
+the way /proc is a virtual file system in Linux.
 Any email not in spam or trash appears in All Mail.
 It is a reflection of all your mail,
 or at least all the mail that you might reasonably care about.
+
+If you delete an email from inbox with the d command, it is still in all mail. It isn't really gone.
+As mentioned earlier, you have to move it to trash and then delete it from there.
+This can be helpful however if you accidentally delete an email.
+Find it in all mail, then move it back to inbox.
+In this special case, move isn't really a move, it is a relink, connecting it to both inbox and all mail, which is the way it was before.
 
 If you uncomment the imask line, you will see only those folders so designated,
 in this exaple, INBOX, Spam, and Trash.
@@ -229,9 +235,15 @@ Consider the following imap help screen, produced by typing h.
     e       envelope format string
 
 The e command, at the main screen or while scanning through a folder, changes the format of an envelope: which fields are displayed and in what order.
-t = to, f = from, s = subject, d = datetime, and z = size.
+t = to, f = from, s = subject, d = datetime, z = size, and n = number in sequence.
 The earlier examples are fsdz, from subject date size, however, the default is fs, from and subject.
 This is usually all I need.
+
+The number is the position of the email in your buffer, not on the imap server.
+If you delete an email, the numbers shift.
+At first this seems strange, but it's the same as editing a text buffer.
+Delete a line, and the subsequent line numbers shift.
+Type = to see how many emails are still in your buffer.
 
 The v (view all) command prints all the envelopes for all the emails that have been fetched, all the emails in the current "buffer".
 If you don't see anything untoward in this list, you can use the b (batch) command to act on all of them in one go.
