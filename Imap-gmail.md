@@ -279,11 +279,5 @@ An imap session has internal time limits.
 You can't leave a session sit open indefinitely, like you're looking at a web page.
 If you are in a folder, and time expires, edbrowse will automatically log you back in,
 however, it will no longer be in that folder.
-You will get errors as you try to read your emails.
-Type s to stop reading that folder, then go back into a folder,
-or type rf to refresh and see all the folders again.
-I hope to handle this error condition more gracefully in the future.
-
-If you are happily stepping through envelopes, and delete an email that you wish you hadn't,
-type q to quit the imap session.
-Emails are not actually deleted until you come to the end of the folder, so if you just abort, they will still be there.
+I try to put you back in that folder, and recover gracefully.
+This usually works well, but sometimes it doesn't, depending on the error conditions.
