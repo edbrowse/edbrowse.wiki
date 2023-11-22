@@ -53,7 +53,9 @@ The `sl` function makes the current line the remembered search string so that yo
     .w/temporary buffer for function sl to use@.
     e/temporary buffer for function sl to use
     ebre+
-    s/[$*+./?[\\^]/\\&/gf
+    s/[$*+./?[\\^{}]/\\&/gf
+    if(?) {
+    }
     s/.*/.g\/^&$\/X/
     bw
     eret
