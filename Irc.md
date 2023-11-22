@@ -77,6 +77,7 @@ Here are some examples from my config file.
 
     function:ebwho {
     # who is on edbrowse chat
+        db0
       e8
       a
       :names #edbrowse
@@ -85,6 +86,18 @@ Here are some examples from my config file.
       e9
 						sleep 1
 						+
+    }
+
+    function+eb1 {
+    #  send one message to edbrowse chat
+        db0
+        e8
+        a
+        ~0
+        .
+        w
+        e9
+        +
     }
 
     function+skirc {
