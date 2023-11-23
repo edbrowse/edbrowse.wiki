@@ -49,7 +49,9 @@ Boost Mobile clients can use
 I'm not in the business of keeping up with all the carriers, so this page is your friend.
 It gives you the wireless company and the email gateway that you need to send and receive texts.
 
-[http://freecarrierlookup.com]
+[https://www.carrierlookup.com/]
+
+Beware though, it has a captcha.
 
 The following function sends and then discards a text, assuming you don't want to keep it any more.
 + is important here; if it doesn't send you might want to try again later.
@@ -57,8 +59,8 @@ This assumes one or more recipients and one line of text.
 Subject: is inserted before sending, because edbrowse requires a subject line
 even if it is empty.
 
-    #  Send a text and quit.
     function+text {
+    #  Send a text and quit.
         $-1s/$/\nSubject:/
         sm-
         bw
