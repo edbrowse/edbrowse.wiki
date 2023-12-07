@@ -67,3 +67,21 @@ even if it is empty.
         q
     }
 
+Fine - but this doesn't work if the text has nonascii characters or emojis etc.
+I don't know why.
+This function is more general, and supports utf8 characters.
+
+    function+text {
+    #  Send a text and quit.
+        $-1s;$;\nalt:/home/eklhad/kprs/ebsys/textalt.html\nSubject:;
+        sm-
+        bw
+        q
+    }
+
+The alternate html presentation is a file with the single line:
+"You shouldn't see this."
+The plain text is sent on to the texting system, and the utf8 characters are preserved.
+The html section is ignored.
+I have verified this for T Mobile and Sprint, not sure about other carriers.
+
