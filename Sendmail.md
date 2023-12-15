@@ -408,7 +408,7 @@ When you have opened a message that you have saved, you can use this function to
     H-
     sw+
     /^Reply to /f w999
-    ?^From ?f w+999
+    ?^From ?f w999@$
     e999
     -s/^Reply to /~0:/
     +s/^From //
