@@ -62,7 +62,7 @@ To move to the next search result, you can use the `/` command.
     bw
     eret
     js-
-    <+/temporary buffer for function lwp to use
+    <*/temporary buffer for function lwp to use
     q/temporary buffer for function lwp to use
     /does not have an article with this exact name/fX
     if(*) {
