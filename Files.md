@@ -219,7 +219,7 @@ The et command does not work in directory mode; if you want a listing as pure te
 You can write some of the listing to a file, or another edbrowse session, in the usual way.
 
     27,$w dir1listing
-    g/c$/ .w+5
+    g/c$/ .w5@$
 
 In an empty buffer, r dir1 reads in dir1 and puts you in directory mode.
 If there is anything at all in the buffer, even a single byte, r dir1 reads the listing in, with attributes, but keeps it as text, since the original buffer was text.
@@ -269,7 +269,7 @@ You can use the following function to move to the parent directory using this me
     ,s/.*/\/^&$\/fX/f
     bw
     M0
-    <+/temporary buffer for function up to use
+    <*/temporary buffer for function up to use
     q/temporary buffer for function up to use
     ebvar+
     !true
@@ -292,7 +292,7 @@ You can use the following function to move to the parent directory using this me
     ,s/.*/\/^&$\/f/f
     bw
     M0
-    <+/temporary buffer for function up to use
+    <*/temporary buffer for function up to use
     q/temporary buffer for function up to use
     } else {
     ![ "$EB_BASE" != '_ ]
@@ -362,7 +362,7 @@ If you are editing a file, you can use this function to add a file to the direct
     } else {
     e $EB_DIR
     }
-    <+/temporary buffer for function af to use
+    <*/temporary buffer for function af to use
     q/temporary buffer for function af to use
     }
     }
@@ -424,7 +424,7 @@ If you are editing a directory, you can use this function to add a directory to 
     } else {
     e $EB_DIR
     }
-    <+/temporary buffer for function mkdir to use
+    <*/temporary buffer for function mkdir to use
     q/temporary buffer for function mkdir to use
     }
     }
@@ -470,7 +470,7 @@ This function copies a file or directory with a reference that is  relative to t
     bw
     M0
     rf
-    <+/temporary buffer for function cp to use
+    <*/temporary buffer for function cp to use
     q/temporary buffer for function cp to use
     }
     }
@@ -541,7 +541,7 @@ This function opens a file or directory using a file reference that is relative 
     } else {
     e $EB_DIR
     }
-    <+/temporary buffer for function e to use
+    <*/temporary buffer for function e to use
     q/temporary buffer for function e to use
     }
     }
@@ -590,7 +590,7 @@ If you are editing the file, the function opens the file with its new name.
     bw
     M0
     rf
-    <+/temporary buffer for function m to use
+    <*/temporary buffer for function m to use
     q/temporary buffer for function m to use
     } else {
     rf
@@ -622,7 +622,7 @@ If you are editing the file, the function opens the file with its new name.
     bw
     M0
     e $EB_DIR
-    <+/temporary buffer for function m to use
+    <*/temporary buffer for function m to use
     q/temporary buffer for function m to use
     }
     }
@@ -698,7 +698,7 @@ the command `<fs /3/4/g` changes the file name to `2024-04-24`.
     s/^/f /f
     bw
     M0
-    <+/temporary buffer for function fs to use
+    <*/temporary buffer for function fs to use
     } else {
     h
     bw
