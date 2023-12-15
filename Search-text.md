@@ -30,7 +30,7 @@ The `sl` function makes the current line the remembered search string so that yo
     s/.*/.g\/\\b&\\b\/X/f
     bw
     eret
-    <+/temporary buffer for function pw to use
+    <*/temporary buffer for function pw to use
     q/temporary buffer for function pw to use
     }
     }
@@ -59,7 +59,7 @@ The `sl` function makes the current line the remembered search string so that yo
     s/.*/.g\/^&$\/X/
     bw
     eret
-    <+/temporary buffer for function sl to use
+    <*/temporary buffer for function sl to use
     q/temporary buffer for function sl to use
     }
     }
