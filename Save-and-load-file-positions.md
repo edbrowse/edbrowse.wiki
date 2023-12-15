@@ -196,7 +196,7 @@ The `rf` function refreshes the buffer, restores the labels that you had created
     bw
     M0
     rf
-    <+/temporary buffer for function rf to use
+    <*/temporary buffer for function rf to use
     q/temporary buffer for function rf to use
     }
     }
