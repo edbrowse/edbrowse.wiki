@@ -92,11 +92,12 @@ that provide both pop3 and imap access to gmail.
     inserver = imap.gmail.com
     outserver = smtp.gmail.com
     secure
-    # imask = 1,6,8
     login = fflintstone@gmail.com
     password = Pebbles276
     from = Fred Flintstone
     reply = fflintstone@gmail.com
+    # imask = 1,6,8
+    # isub = [Gmail]/
     }
 
 If these are the first two email entries in your config file,
@@ -182,6 +183,10 @@ As mentioned earlier, you have to move it to trash and then delete it from there
 This can be helpful however if you accidentally delete an email.
 Find it in all mail, then move it back to inbox.
 In this special case, move isn't really a move, it is a relink, connecting it to both inbox and all mail, which is the way it was before.
+
+If you uncomment the isub line, the initial substring is not printed.
+[Gmail]/Spam is simply Spam.
+It is a convenience.
 
 If you uncomment the imask line, you will see only those folders so designated,
 in this exaple, INBOX, Spam, and Trash.
@@ -279,7 +284,7 @@ If imap.something.com is giving you certificate trouble, put this in .ebrc.
     novs = imap.something.com
 
 Imap works great on comcast.net.
-This is rather necessary, because in August 2020 comcast started flagging real emails as spam,
+This Is Rather Necessary, Because In August 2020 Comcast Started Flagging Real Emails As spam,
 and you'd never see them through pop3.
 Even some of the inbuilt imap clients in phones and tablets don't access the junk folder.
 One of these "flagged" emails was real money for me.
