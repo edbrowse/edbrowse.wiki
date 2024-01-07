@@ -98,6 +98,7 @@ that provide both pop3 and imap access to gmail.
     reply = fflintstone@gmail.com
     # imask = 1,6,8
     # isub = [Gmail]/
+#dx = 8,2,6
     }
 
 If these are the first two email entries in your config file,
@@ -183,6 +184,15 @@ As mentioned earlier, you have to move it to trash and then delete it from there
 This can be helpful however if you accidentally delete an email.
 Find it in all mail, then move it back to inbox.
 In this special case, move isn't really a move, it is a relink, connecting it to both inbox and all mail, which is the way it was before.
+
+If you uncomment the dx line, then hard deletes only take place in folders 8, 2, and 6 - trash, spam, and all-mail.
+d in any other folder moves the mail to trash.
+Trash is assumed to be the first entry in the dx list.
+As mentioned earlier, this is how you delete emails in gmail.
+d covertly moves it to trash, and every week or so you can empty the trash with the bulk delete command.
+Other imap servers don't work this way; they aren't this complicated.
+In comcast, delete is delete, wherever you are.
+However, you can still choose to have d mean move to trash, if you want to guard against accidental deletes from your inbox.
 
 If you uncomment the isub line, the initial substring is not printed.
 [Gmail]/Spam is simply Spam.
