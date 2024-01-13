@@ -3,7 +3,6 @@ If the GitHub system sends you a device verification code, this function checks 
 
     # Sign into the edbrowse wiki on GitHub.
     # usage: <ghwiki
-    # This function uses session 999.
     function+ghwiki {
     db0
     H-
@@ -20,15 +19,25 @@ If the GitHub system sends you a device verification code, this function checks 
     i2*
     /^Device Verification Code <>/X
     if(*) {
-    e999
-    ebvar-
-    # The -f1 uses the first mail account in the configuration file.
-    # The 1 is for the IMAP folder where new messages arrive.
-    r !while true; do temp=$(printf "%s\n" "l 1" 1 "/[GitHub] Please verify your device" g q | edbrowse -f1) && temp=${temp##*Verification code: } && temp=${temp%%[!0-9][!0-9]If you did not attempt*}; if [ ${#temp} -eq 6 ]; then break; else sleep 5; fi; done; echo $temp
-    bw
-    eret
-    i<999@.
-    q999
+    etmp
+    # Check the first mail account in the configuration file.
+    imap 1
+    l 1
+    /INBOX/X
+    /s [GitHub] Please verify your device
+    while(?) {
+    sleep 5
+    /s [GitHub] Please verify your device
+    }
+    g
+    /^Verification code: /X
+    etmp
+    r+1@.
+    s/^Verification code: //
+    up
+    d
+    up2
+    i1<-3@.
     i*
     }
     #/^h1 /X
