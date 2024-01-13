@@ -40,9 +40,6 @@ If the GitHub system sends you a device verification code, this function checks 
     i1<-3@.
     i*
     }
-    #/^h1 /X
-    #/^h1 /X
-    #/^h1 /
     }
     /^h1 /X
     /^h1 Home/X
