@@ -4,14 +4,15 @@ You don't buy things, you don't check your bank account, you can't even log in.
 As Avril Lavigne says, "Why'd you have to go and make things so complicated?"
 Most informational sites, like newspapers, can be read with js disabled and they're fine, but some, like nasa, come up empty without js enabled.
 Even with js on, it still came up empty, thus there was a problem.
-I spent many days finding and fixing the bug, commit 5bd24b62c5e36dc19ec62b284bea77affe5f75dd, but in doing so, I realized we need better debugging tools, including tracing, debug prints, and breakpoints.
+I spent many days finding and fixing the bug, but in doing so, I realized we need better debugging tools, including tracing, debug prints, and breakpoints.
 
 First, we have the javascript debugger, which you enter via the jdb command.
 It is basically a javascript shell inside edbrowse.
-. or bye to exit the shell and return to edbrowse proper.
-A few edbrowse commands are interpreted here,
+bye to exit the shell and return to edbrowse proper.
+A select few edbrowse commands are interpreted here,
 such as db3 for debug level, and e7 to go to another session,
 and shell escape, etc.
+See jdb_passthrough().
 Javascript expressions are evaluated, and the document objects are available.
 document.head is the head of your document &lt;head&gt;,
 document.body is the body &lt;body&gt;,
@@ -51,6 +52,11 @@ There should only be one node with a given id, so instead of an array, you can f
     a = querySelector("#login")    returns a node not an array of nodes
     a = querySelectorAll("#login")[0]    equivalent
 
+by_esn(76) is a home grown function to return the node with edbrowse sequence number 76.
+I assign sequence numbers to all the nodes, for tracking and debugging.
+Type g? on a hyperlink and get the usual information, plus the sequence number at db3 or higher.
+i? gives the field information and the sequence number.
+
 Once you have found a node,
 use dumptree(n) to see the descendants of a node,
 and uptrace(n) for the ancestors.
@@ -86,7 +92,7 @@ dbev debugs the events and the listeners for those events.
 You will see when listeners are added and removed, when events are dispatched, and when handlers are called.
 You want to be familiar with the edbrowse convention for event handlers.
 Node.onclick is the function to run when a node captures or bubbles the onclick event, and that is standard javascript, we can't change that.
-So we put in our own onclick() function that calls all the handlers that have been added by addEventListener().
+So we put in our own onclick\$\$fn() function that calls all the handlers that have been added by addEventListener().
 These are stored in Node.onclick\$\$array.
 If there was an onclick function originally, either from an html tag setting the onclick attribute,
 or because javascript added an onclick function to the Node,
@@ -100,8 +106,7 @@ dbcss debugs css.
 There can be thousands of selectors and rules; the results are stored in /tmp/css.
 
 dberr shows you all the errors, even those caught in a try catch block.
-Many of these errors are ok, as far as the website is concerned, that's why they are in try blocks; so turning this on can be more distracting than helpful.
-Note - this doesn't work as of our switch to quick js.
+Many of these errors are ok, false positives, as far as the website is concerned, that's why they are in try blocks; so turning this on can be more distracting than helpful.
 
 timers disables javascript timers, and you often want to do this so that things are frozen while you debug.
 
@@ -119,12 +124,13 @@ This directory is empty.
     b https://www.nasa.gov
 
 3. Verify you have about 100 lines, you got real stuff. Try to ignore the errors for now.
+Type timers- to turn off the action.
 
 4. jump into jdb and run snapshot().
 This is a special function that creates a local copy of the website as best it can.
 It prints a reminder of what you need to do next.
 
-5. Use . to exit out of jdb, then ub to unbrowse.
+5. Use bye to exit out of jdb, then ub to unbrowse.
 Read the file called from
 into the current html file just after the &lt;head&gt; tag.
 You may need to cut the first few tags apart if they are all on one line, so you can place the Base tag just after the Head tag and before other tags.
@@ -173,11 +179,34 @@ I worked on one site that added its own toString() functions to various prototyp
 so when I asked for the value of x, and it tried to turn x into a string, it entered the toString() function associated with x, which triggered more breakpoints, which was really really confusing.
 I entered . . . and finally got back to the string value of x.
 I hope this is a rare occurrence.
+But it's not. Lots of sites do it.
+either that or they all use a common js library, like jquery, which does it.
+It sure makes debugging complicated.
 
 At the beginning of youre base file, you can add &lt;script&gt; step\$go = 'd221'; &lt;/script&gt;,
 and step\$l will change to 2 when execution reaches trace@(d221).
 Edbrowse breaks at every trace point thereafter, until you downgrade step\$l.
 Another trigger mechanism is &lt;script&gt; step\$exp = "foobar==27"; &lt;/script&gt;.
 Your expression will be evaluated everywhere, so make sure it refers to global variables, or nodes that are uniquely identified in the dom tree, by using querySelector("#something") for example.
+
+When you jump into jdb, you do so within the frame of the current line, and within its context.
+This might be a subpage of the entire web page.
+parent takes you to a higher frame, if there is one.
+if parent === window then you are at the top.
+top takes you to the top window.
+This is standard javascript it is not my creation.
+It is often best to enter jdb from line 1, so you are at the top.
+
+The frames array lists the frames within the current window.
+These are the actual windows beneath your window.
+
+eb\$ctx is a context number, which I assign to each window.
+These are just sequence numbers, like the ones I assign to nodes.
+frames[1].eb\$ctx gives the context number of the second frame in the current window.
+When you first enter jdb it might say something like
+
+    cx 1 http://www.nasa.gov.browse
+
+This is just a reminder of where you are: the url and its context number.
 
 Have fun.
