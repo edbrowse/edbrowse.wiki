@@ -27,7 +27,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [Imap Client, gmail in particular](Imap-gmail.md)
 * [Sending email through edbrowse](Sendmail.md)
 * [IRC Client](Irc.md)
-* [Debugging complicated javascript issues](Nasa.md)
+* [Debugging complicated javascript issues](Debug.md)
 * [Browse documents](Browse-documents.md)
 * [Save and load file positions](Save-and-load-file-positions.md)
 * [Work with multiple sessions](Work-with-multiple-sessions.md)

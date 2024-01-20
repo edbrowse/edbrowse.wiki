@@ -209,4 +209,30 @@ When you first enter jdb it might say something like
 
 This is just a reminder of where you are: the url and its context number.
 
+Event handlers have sequence numbers.
+They are in eb\$hsn in the various functions in onwhatever\$\$array.
+You'll see these numbers if you have dbev enabled.
+
+Timers have sequence numbers.
+You'll see these but only at db4.
+Timers run so often I don't always want to see them at db3.
+Browse jsrt for example, and after 30 seconds:
+
+    exec timer 3 context 1
+    exec complete
+
+When debugging, timers live on, even after they are complete.
+They are in gc\$xx variables under window.
+For example, the above timer is in gc\$411,, and to confirm, gc\$411.tsn == 3.
+
+Some people are able to run this local snapshot in firefox, with tracing on, and then compare that with the trace from the edbrowse run, looking for divergence.
+Timers can run in any order in firefox, and same for Promise jobs,
+truly asynchronous,
+nor can we turn these timers off, as we can in edbrowse,
+so this isn't a simple matter of doing a diff.
+It is a visual scan through millions of lines looking for patterns and discrepencies.
+It is more an art than a science.
+To be quite honest, I, (Karl Dahlke), can't do it, so I rely on others.
+This technique has proved essential in finding certain bugs.
+
 Have fun.
