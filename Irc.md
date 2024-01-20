@@ -191,6 +191,10 @@ Each message from this connection begins with group2, thus identifying the sourc
 This is ideal when the majority of messages come from group1, and you don't want to hear group1 over and over again, but you want to be aware of sparse messages that come from group2.
 In my case, there are users in both groups, presenting the same nickname, so disambiguation can be helpful.
 
+The lst command shows the time of the message of the current line.
+Occasionally you want to know when a message was sent - but you don't want to see all those time stamps all the time.
+This is similar to directory mode.
+
 You can use this function to send a message to the edbrowse IRC channel without manually switching sessions.
 
     # Send to edbrowse IRC.
