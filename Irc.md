@@ -72,7 +72,6 @@ Here are some examples from my config file.
     function+ebirc {
     # set up edbrowse irc
       irc 8 9 irc.libera.chat eklhad #edbrowse
-      e9
     }
 
     function:ebwho {
@@ -103,7 +102,6 @@ Here are some examples from my config file.
     function+skirc {
     # set up speakup irc
       irc 18 19 irc.oftc.net eklhad:xxx #speakup
-      e19
     }
 
     function:skwho {
@@ -195,22 +193,6 @@ The lst command shows the time of the message of the current line.
 Occasionally you want to know when a message was sent - but you don't want to see all those time stamps all the time.
 This is similar to directory mode.
 
-You can use this function to send a message to the edbrowse IRC channel without manually switching sessions.
-
-    # Send to edbrowse IRC.
-    # usage: <seb <message>
-    function:seb {
-    e8
-    a
-    ~0
-    .
-    fll 400
-    ,bl
-    w
-    e9
-    +
-    }
-
 You can use this function to quit the edbrowse IRC sessions.
 
     # Quit edbrowse IRC sessions.
@@ -222,3 +204,11 @@ You can use this function to quit the edbrowse IRC sessions.
     q9
     q
     }
+
+Edbrowse has an autolog feature.
+Set irclog = pathname in your config file.
+All irc messages are appended to this log,
+and the log is loaded when irc restarts.
+The reload preserves the time stamps on each line, so lst still provides the time of each message.
+There are some caveates on this logging process, that are described in the users guide.
+
