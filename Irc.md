@@ -40,7 +40,11 @@ It is too easy to send some text and then quit by accident,
 typing w and then q out of habit.
 I've done it many times.
 If you wish to quit session 8, and keep session 9,
-retaining a log of the irc chat, type q8 from any session other than 8 or 9.
+retaining a log of the irc chat,
+type .w8 from session 9.
+This blows away session 8, and the irc connection associated with it.
+If that was the only irc channel feeding into session 9,
+then it has become a text buffer, and you can quit that session as well.
 
 This capability uses sockets directly, and does not go through curl.
 Thus cookies are not involved, nor proxies,
@@ -192,18 +196,6 @@ In my case, there are users in both groups, presenting the same nickname, so dis
 The lst command shows the time of the message of the current line.
 Occasionally you want to know when a message was sent - but you don't want to see all those time stamps all the time.
 This is similar to directory mode.
-
-You can use this function to quit the edbrowse IRC sessions.
-
-    # Quit edbrowse IRC sessions.
-    # usage: <qebirc
-    # This function uses session 999.
-    function+qebirc {
-    e999
-    q8
-    q9
-    q
-    }
 
 Edbrowse has an autolog feature.
 Set irclog = pathname in your config file.
