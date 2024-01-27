@@ -349,12 +349,13 @@ There is no reply in the stand-alone mail client, because there is no editor; bu
     # let's just say you read a few lines to see that she's asking if you're coming to the party
     re
     # now ready to reply, staying in the thread, if that matters
-    4,$c
+    5,$c
     Yes I can come, and I'm looking forward to it
     .
     sm
     ok
     # reply is sent
+    bw
     ^
     # back up to the envelopes
     d
