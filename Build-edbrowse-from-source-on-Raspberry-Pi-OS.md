@@ -10,10 +10,6 @@ Install the git version control system:
 
 `$ sudo apt install git -y`
 
-Install the GCC compiler:
-
-`$ sudo apt install gcc -y`
-
 Install packages that edbrowse uses:
 
 `$ sudo apt install libcurl4-openssl-dev -y`
