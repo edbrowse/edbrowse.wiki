@@ -102,6 +102,7 @@ a5 yen
 1f3e6 bank
 1f4b0 money bag
 1fa99 coin
+20bf bitcoin
 1f4b2 heavy dollar sign
 1f4b5 banknote with dollar sign
 1f4b8 money with wings
