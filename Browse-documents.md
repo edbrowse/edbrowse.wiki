@@ -48,12 +48,13 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
 
     plugin {
     type = markdown
-    desc = markdown file
+    desc = Markdown file
     suffix = md
     content = text/markdown
     # Downloading the file is optional.
     down_url
     program = pandoc -f markdown -t html %i
+    program = pandoc -M title=%i -s -f markdown -t html %i
     outtype = H
     }
 
