@@ -1,8 +1,8 @@
-## Render pages with Chrome
+# Render pages with Chrome
 
 When encountering a page that Edbrowse just cannot render, it is possible to ask Chrome to render the page, and send that back to Edbrowse. To accomplish this, we make use of Selenium to ask Chrome to load a page, wait for the page to load, or for a maximum timeout, whichever comes first, then give us the resulting HTML.
 
-### Requirements
+## Requirements
 
 You will need to have the following installed:
 
@@ -10,16 +10,16 @@ You will need to have the following installed:
 * Python
 * Selenium (`pip3 install selenium`)
 
-### Setup
+## Setup
 
 You will need to add the files `chrome-render.ebrc` and `chrome-render.py` somewhere, E.G. `~/.config/edbrowse/plugins`.
 If you place these files somewhere else, you'll need to modify the relevant paths in `chrome-render.ebrc` and your `.ebrc`.
 
-#### Files
+### Files
 
 Place the following two files in a directory on your system:
 
-##### `chrome-render.ebrc`:
+#### `chrome-render.ebrc`
 ```
 plugin {
     type = */*
@@ -41,7 +41,7 @@ function+chrome {
 }
 ```
 
-##### `chrome-render.py`:
+#### `chrome-render.py`
 ```
 #!/usr/bin/env python3
 
@@ -86,7 +86,7 @@ while (now := time.perf_counter()) - start < 4.0 and now - last_changed < 0.2:
 sys.stdout.write(html)
 ```
 
-#### Edbrowse config
+### Edbrowse config
 
 In your `.ebrc`, add the following line:
 
@@ -94,11 +94,11 @@ In your `.ebrc`, add the following line:
 include = ~/.config/edbrowse/plugins/chrome-render.ebrc
 ```
 
-### Usage
+## Usage
 
 To render a page in Chrome, simply type `<chrome`. The URL will change to something like `chrmrndr://https://www.example.com`. This is so you can refresh the rendered page, if you want to reload and have Chrome rerender it.
 
-### Limitations
+## Limitations
 
 Currently, this script opens a new hidden Chrome instance each time you render a page. As a result, load times can be a bit slow -- on the order of a couple seconds.
 This only renders a snapshot of the page. If Edbrowse is unable to handle JavaScript that responds to user interaction, that will still be the case in pages rendered by Chrome.
