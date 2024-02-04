@@ -5,14 +5,18 @@ As Avril Lavigne says, "Why'd you have to go and make things so complicated?"
 Most informational sites, like newspapers, can be read with js disabled and they're fine, but some, like nasa, come up empty without js enabled.
 Even with js on, it still came up empty, thus there was a problem.
 I spent many days finding and fixing the bug, but in doing so, I realized we need better debugging tools, including tracing, debug prints, and breakpoints.
+This article describes these tools.
+
+Follow-up: nasa.gov has since become more accessible, you can read it without javascript. Maybe people like me complained.
+But this is not the norm. Many sites are getting more complicated, so on we go.
 
 First, we have the javascript debugger, which you enter via the jdb command.
 It is basically a javascript shell inside edbrowse.
 bye to exit the shell and return to edbrowse proper.
-A select few edbrowse commands are interpreted here,
+A few edbrowse commands are interpreted here,
 such as db3 for debug level, and e7 to go to another session,
 and shell escape, etc.
-See jdb_passthrough().
+See jdb_passthrough() for the pass-through commands.
 Javascript expressions are evaluated, and the document objects are available.
 document.head is the head of your document &lt;head&gt;,
 document.body is the body &lt;body&gt;,
@@ -32,9 +36,93 @@ If x is one of the keys, then o.x returns the value of x.
 If you're not sure what x is, typeof o.x will tell you.
 Warning: react is a complex js framework used by some websites, and it redefines ok.
 You can use Object.keys instead, but it's longer to type and isn't quite as powerful.
-The alias $ok will work, and is just one keystroke longer than ok.
+The alias \$ok will work, and is just one keystroke longer than ok.
 
-natok is a native version of ok, and it gives all the properties under an object.
+natok is a native version of ok, and it gives all the properties under an object,
+even those that are not enumerable.
+
+There is an attribute system in DOM javascript, something I did not understand for many years.
+It isn't complicated, but is poorly documented, or not at all,
+and occasionally it actually is complicated,
+so it is probably worth writing about.
+
+Each tag becomes an object in javascript, let us say that a tag &lt;p&gt; becomes a tag of type HTMLParagraphElement, that I will assign to the variable p.
+p.snork refers to a member, or property, of the object p.
+This typically has nothing to do with html or the running of the web page.
+I did not realize that for a long time.
+There is instead an attribute system.
+p.setAttribute("snork", 77)
+p.getAttribute("snork") then produces 77.
+Even if you do this, p.snork is not defined.
+They have nothing to do with each other.
+Similarly, you can set p.snork = 85, and p.getAttribute("snork") will still be 77.
+They run separately.
+
+If your line of html says &lt;p snork=77&gt; and p is the corresponding tag object,
+p.snork will be undefined.
+html tag attributes go into the attribute system.
+p.getAttribute("snork") will be 77.
+
+If s is the tag object for your select, with &lt;select size=20&gt;, that means s.getAttribute("size") is 20,
+and that I'm pretty sure is the effective display size of the menu.
+Unless we act differently, that has nothing to do with s.size.
+
+Now, there are two effects that I call spillup and spilldown.
+This is not well documented, it is my own terminology.
+spilldown is when the value of the attribute spills down to the property.
+spillup is when setting the property spills up to the attribute.
+They usually go together.
+Look at this from the documentation on HTMLSelectElement and its members.
+
+HTMLSelectElement.name:
+A string reflecting the {name} HTML attribute,
+containing the name of this control used by servers and DOM search functions.
+
+This implies spilldown for sure, and I think spillup as well, though that is less clear.
+It says that if we use setAttribute to make the name fred, then s.name also becomes fred.
+It spills down to the property of s.
+It also suggests that s.name = "fred" spills up to the attribute.
+This often happens with name, and always with id.
+The id is so important that it spills down from attribute to property and up from property to attribute.
+This is accomplished by the following javascript in startwindow.js
+
+        Object.defineProperty(HTMLElement.prototype, "id", {
+        get:function(){ var t = this.getAttribute("id");
+        return typeof t == "string" ? t : undefined; },
+        set:function(v) { this.setAttribute("id", v)}});
+
+Gettting, or setting, the id property of any html element vectors through the setAttribute system.
+Once I understood this a lot of html javascript made more sense.
+Now go back to select.size. Note this from the documentation.
+
+HTMLSelectElement.size:
+A long reflecting the {size} HTML attribute,
+which contains the number of visible items in the control.
+The default is 1, unless multiple is true, in which case it is 4.
+
+This means to me, spilldown at the very least.
+Probably spillup as well, though that is less clear.
+If the attribute is a number or a string that looks like a number,
+it spills down to the property.
+I have to convert it to a number because it says long in the documentation.
+Every html attribute is a string,even if it looks like a number or boolean it is a string, so I convert.
+If no attribute, or the type is wrong, return the default of 0.
+
+    Object.defineProperty(HTMLSelectElement.prototype, "size", {
+    get:function(){ var t = this.getAttribute("size");
+    if(typeof t == "number") return t;
+    if(typeof t == "string" && t.match(/^\d+$/)) return parseInt(t);
+    return 0;},
+    set:function(v) { this.setAttribute("size", v);}});
+
+There it is, spillup and spilldown. It's just a few lines of code.
+I thought the default return would be 1 or 4, but other browsers return 0.
+The documentation says default is 1 or 4, but I'm guessing that is the default display size, not the default spilldown from attribute to property.
+
+Sometimes type conversion is implied.
+Like multiple &lt;select multiple&gt; that looks like multiple is an empty string,
+but it actually means multiple = true.
+required, disabled, hidden, several attributes work this way.
 
 Finding nodes buried somewhere in the tree can be challenging, but querySelectorAll() can help.
 This isn't a debugging tool, it is standard in all browsers, but it can be helpful.
@@ -53,9 +141,9 @@ There should only be one node with a given id, so instead of an array, you can f
     a = querySelectorAll("#login")[0]    equivalent
 
 by_esn(76) is a home grown function to return the node with edbrowse sequence number 76.
-I assign sequence numbers to all the nodes, for tracking and debugging.
+I assign sequence numbers to all the nodes, for tracking and debugging purposes.
 Type g? on a hyperlink and get the usual information, plus the sequence number at db3 or higher.
-i? gives the field information and the sequence number.
+i? gives the field information, and the sequence number.
 
 Once you have found a node,
 use dumptree(n) to see the descendants of a node,
