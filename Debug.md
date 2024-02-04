@@ -270,6 +270,8 @@ I hope this is a rare occurrence.
 But it's not. Lots of sites do it.
 either that or they all use a common js library, like jquery, which does it.
 It sure makes debugging complicated.
+If you know this is going to happen, set step\$l = 0 so you don't see the tracing; then x gives you the value of x right away.
+But remember to put step\$l back, if you wish, before you type . to exit the breakpoint.
 
 At the beginning of youre base file, you can add &lt;script&gt; step\$go = 'd221'; &lt;/script&gt;,
 and step\$l will change to 2 when execution reaches trace@(d221).
