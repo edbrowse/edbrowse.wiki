@@ -104,6 +104,6 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
     content = application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
     down_url
     # For comma-separated values, remove "-d tab".
-    program = xlsx2csv -d tab -s 0 %i
+    program = xlsx2csv -d tab -f %F -s 0 %i
     outtype = T
     }
