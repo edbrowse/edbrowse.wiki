@@ -53,7 +53,7 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
     content = text/markdown
     # Downloading the file is optional.
     down_url
-    program = pandoc -M title=%i -s -f markdown -t html %i
+    program = pandoc -f markdown -t html %i
     outtype = H
     }
 
