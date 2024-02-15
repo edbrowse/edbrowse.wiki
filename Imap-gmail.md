@@ -388,10 +388,10 @@ Type /expression to find the folder you want, then type g to go to it,
 as we did with INBOX above.
 You can do this even if the folder is excluded by imask.
 
-In a new buffer, (the folders are still up one level in your history),
-you will find the most recent emails, one envelope per line.
+In a new buffer, you will find the most recent emails, one envelope per line.
+(The folders are still up one level in your history.)
 These are in time order, with the newest email at the bottom.
-Type g to go to an email, and it is in your buffer.
+Type g to go to an email, and it is in a new buffer.
 From here the contents of an email, raw or browsed,
 can be manipulated in the usual way.
 If a link interests you, go to it; you couldn't do that from the imap client, because it is not a browser.
@@ -446,7 +446,7 @@ and puts you back in the envelopes. The envelope for this email is also gone.
 "t abc" copies the email to the abc folder. This leaves you where you are.
 On the page of envelopes, you can move or copy a range of emails,
 or a collection via g/re/m abc.
-(Copy is not implemented in the imap client.)
+(Copy is not implemented in stand-alone imap.)
 
 Numbers are also valid in the move and copy commands.
 If abc is the third folder, you can type "m 3" or "t 3".
@@ -491,7 +491,7 @@ just like the imap client. This necessarily takes you back up to the envelopes
 page, whereupon the envelope for this email will also be gone.
 
 This is a special feature of an email that is in-buffer,
-indicated by a leading w W u or U.
+when you issue the command w W u or U.
 If you want to write the text somewhere with no backup email in
 ~/.trash/rawmail,
 type ",w filename".
@@ -517,7 +517,6 @@ This is simply shorthand for g followed by re.
 On the envelopes page, the r command, without suffix, marks a mail as read,
 without having to read it. Thus ,r marks all emails as read.
 If you have u in your envelope format, the stars go away.
-(This is not implemented in the imap client.)
 
 Use r- to mark an email as unread, as though you had not seen it.
 If you have u in your envelope format, the stars reappear.
