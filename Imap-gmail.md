@@ -247,7 +247,11 @@ Consider the following imap help screen, produced by typing h.
     u       write this email unformatted to a file
     U       write this email unformatted to a file and delete it
     a       scan and save attachments
+    r       mark as read
+    R       mark as unread
     e       envelope format string
+    l       set fetch limit
+    =       print the number of messages in the list
 
 The e command, at the main screen or while scanning through a folder, changes the format of an envelope: which fields are displayed and in what order.
 t = to, f = from, s = subject, d = datetime, z = size, n = number in sequence, and u = unseen.
@@ -263,6 +267,16 @@ Type = to see how many emails are still in your buffer.
 If u is in the format, a star appears by the emails you haven't read yet.
 These are "unseen".
 Once you read an email, its star goes away.
+Use r to mark an email as read, and R to mark it as unread.
+The * appears, and disappears, respectively.
+
+If you are looking at someone else's email, with their permission I hope,
+and you read an email that is not spam, something you want to keep,
+you need to type R to mark it as unread.
+If you don't do this, her mail client might not pick it up.
+In other words, she might never see it.
+Similarly, if it is your own email account, and you sometimes view it with a different client,
+you should mark it as unread, to make sure the other client sees it.
 
 The v (view all) command prints all the envelopes for all the emails that have been fetched, all the emails in the current "buffer".
 If you don't see anything untoward in this list, you can use the b (batch) command to act on all of them in one go.
