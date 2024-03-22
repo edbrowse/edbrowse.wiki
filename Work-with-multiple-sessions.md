@@ -124,6 +124,35 @@ Use the `ci` command to control whether the searches are case sensitive.
     }
     }
 
+## Count sessions
+
+This function prints the number of sessions.
+
+    # Print the number of sessions.
+    # usage: sessions
+    function+sessions {
+    db0
+    var lower=1
+    e-
+    while(*) {
+    var lower=$(lower+1)
+    e-
+    }
+    var total=1
+    e+
+    while(*) {
+    var total=$(total+1)
+    e+
+    }
+    p $(total)
+    [ $(total) != $(lower) ]
+    while(*) {
+    var lower=$(lower+1)
+    e-
+    [ $(total) != $(lower) ]
+    }
+    }
+
 ## Quit sessions
 
 This function quits sessions until it reaches a session that contains a buffer with unwritten changes.
