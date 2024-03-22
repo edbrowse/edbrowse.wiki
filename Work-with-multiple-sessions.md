@@ -151,6 +151,8 @@ This function prints the number of sessions.
     e-
     [ $(total) != $(lower) ]
     }
+    var lower=clear
+    var total=clear
     }
 
 ## Quit sessions
