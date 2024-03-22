@@ -22,7 +22,7 @@ If the GitHub system sends you a device verification code, this function checks 
     etmp
     # Check the first mail account in the configuration file.
     imap 1
-    l 1
+    l=1
     /INBOX/X
     /s [GitHub] Please verify your device
     while(?) {
