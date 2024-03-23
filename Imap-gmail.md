@@ -199,7 +199,7 @@ If you uncomment the isub line, the initial substring is not printed.
 It is a convenience.
 
 If you uncomment the imask line, you will see only those folders so designated,
-in this exaple, INBOX, Spam, and Trash.
+in this example, INBOX, Spam, and Trash.
 This can save time; there are often folders that you rarely want to access.
 The imask command can toggle this feature interactively.
 Thus you can still view all the folders if you wish, without changing your config file.
@@ -534,4 +534,3 @@ If you have u in your envelope format, the stars go away.
 
 Use r- to mark an email as unread, as though you had not seen it.
 If you have u in your envelope format, the stars reappear.
-
