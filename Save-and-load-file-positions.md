@@ -150,45 +150,45 @@ The `rf` function refreshes the buffer, restores the labels that you had created
 
     # Refresh the file and return to the current line number.
     # usage: <rf
-function+rf {
-db0
-H-
-sw+
-ebvar+
-!true
-ebvar-
-enew
-r !echo ${EB_LN}X
-<getlabel a
-<getlabel b
-<getlabel c
-<getlabel d
-<getlabel e
-<getlabel f
-<getlabel g
-<getlabel h
-<getlabel i
-<getlabel j
-<getlabel k
-<getlabel l
-<getlabel m
-<getlabel n
-<getlabel o
-<getlabel p
-<getlabel q
-<getlabel r
-<getlabel s
-<getlabel t
-<getlabel u
-<getlabel v
-<getlabel w
-<getlabel x
-<getlabel y
-<getlabel z
-bw
-up
-rf
-<*-1
-down
-^
+    function+rf {
+    db0
+    H-
+    sw+
+    ebvar+
+    !true
+    ebvar-
+    enew
+    r !echo ${EB_LN}X
+    <getlabel a
+    <getlabel b
+    <getlabel c
+    <getlabel d
+    <getlabel e
+    <getlabel f
+    <getlabel g
+    <getlabel h
+    <getlabel i
+    <getlabel j
+    <getlabel k
+    <getlabel l
+    <getlabel m
+    <getlabel n
+    <getlabel o
+    <getlabel p
+    <getlabel q
+    <getlabel r
+    <getlabel s
+    <getlabel t
+    <getlabel u
+    <getlabel v
+    <getlabel w
+    <getlabel x
+    <getlabel y
+    <getlabel z
+    bw
+    up
+    rf
+    <*-1
+    down
+    ^
     }
