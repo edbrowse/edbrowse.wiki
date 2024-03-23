@@ -1,17 +1,15 @@
 You can use these functions to save and load your position in files.
 This can make it easier to return to where you were in a file after taking a break.
 
-The `s` function writes commands to open the current file, go to the current line number, and add the labels that you have set.
-The `sall` function uses the `s` function for the file in each session to write commands to open each file.
-The `sfp` function uses the `sall` function, saves the commands to a file, and quits.
+Before quitting, the `sfp` function saves commands to a file to open the current files, return to the current line numbers, and set the current labels.
 
-The `lfp` function runs the commands in a file that you saved with the `sfp` function.
+The `lfp` function runs the commands that you saved with the `sfp` function.
 
-The `rf` function refreshes the buffer, restores the labels that you had created, and returns to the line number that you were on.
+The `rf` function refreshes the buffer, restores the labels, and returns to the line number that you were on.
 
-    # Write the line number of a label.
+    # Write the line number of a label of the previous buffer on the stack.
     # usage: <getlabel <label>
-    # Function s and function rf use this function.
+    # Functions rf and sfp use this function.
     function+getlabel {
     up
     '~0X
@@ -26,17 +24,44 @@ The `rf` function refreshes the buffer, restores the labels that you had created
     }
     }
 
-    # Write commands to restore the file position.
-    # usage <s
-    function+s {
+    # Write the line number of a label of the next session.
+    # usage: <getlabeln <label>
+    # Function sfp uses this function.
+    function+getlabeln {
+    e+
+    '~0X
+    if(*) {
+    ebvar+
+    !true
+    ebvar-
+    eret
+    r !if [ -n '_ ]; then echo ${EB_LN}k~0; fi
+    } else {
+    eret
+    }
+    }
+
+    # Save commands to restore the file positions.
+    # usage: <sfp [<partial file name>]
+    function+sfp {
     db0
+    while(*) {
+    e-
+    }
+    while(*) {
+    enew
+    ^
+    e+
+    }
+    while(*) {
+    e-
+    }
     H-
     ebvar+
     !true
     ebvar-
-    enew
+    etmp
     r !if [ -n '_ ]; then if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X; fi
-    bw
     <getlabel a
     <getlabel b
     <getlabel c
@@ -63,88 +88,68 @@ The `rf` function refreshes the buffer, restores the labels that you had created
     <getlabel x
     <getlabel y
     <getlabel z
-    r !if [ -n '_ ]; then echo M0; fi
-    }
-
-    # Write commands to restore the file position of each session.
-    # usage: <sall
-    # This function uses session 999.
-    function+sall {
-    db0
-    while(*) {
-    e-
-    }
-    while(*) {
-    enew
-    ^
+    s/$/\nM0/f
     e+
-    }
     while(*) {
-    <s
-    .X
-    if(*) {
-    w999@0
-    if(?) {
-    w999
-    }
-    }
-    ^
-    e-
-    }
-    enew
-    r999
-    if(*) {
-    e999
-    bw
+    ebvar+
+    !true
+    ebvar-
     eret
-    q999
-    }
-    bw
-    e+
-    while(*) {
+    r !if [ -n '_ ]; then if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X; fi
+    <getlabeln a
+    <getlabeln b
+    <getlabeln c
+    <getlabeln d
+    <getlabeln e
+    <getlabeln f
+    <getlabeln g
+    <getlabeln h
+    <getlabeln i
+    <getlabeln j
+    <getlabeln k
+    <getlabeln l
+    <getlabeln m
+    <getlabeln n
+    <getlabeln o
+    <getlabeln p
+    <getlabeln q
+    <getlabeln r
+    <getlabeln s
+    <getlabeln t
+    <getlabeln u
+    <getlabeln v
+    <getlabeln w
+    <getlabeln x
+    <getlabeln y
+    <getlabeln z
+    s/$/\nM0/f
+    eret
     q
     while(*) {
     e-
     }
     e+
     }
-    }
-
-    # Save commands to restore the file positions.
-    # usage: <sfp [<partial file name>]
-    function+sfp {
-    db0
-    <sall
-    w ~/file_positions_~0.txt
+    w ~/data/other/file_positions_~0.txt
     q
     }
 
     # Load file positions.
-        # usage: <lfp [<partial file name>]
-    # This function uses sessions 998 and 999.
+    # usage: <lfp [<partial file name>]
     function+lfp {
     db0
-    e999
-    e ~/file_positions_~0.txt
-    if(*) {
-    eret
-    e998
-    eret
+    e ~/data/other/file_positions_~0.txt
+    etmp
+    <+1
+    ^^
     .X
     if(?) {
+    up
+    if(*) {
+    down
+    } else {
     q
     }
-    e998
-    if(?) {
-    }
-    <999
-    q999
-    eret
-    q998
-    } else {
-    h
-    eret
-    q999
     }
     }
 
@@ -153,7 +158,6 @@ The `rf` function refreshes the buffer, restores the labels that you had created
     function+rf {
     db0
     H-
-    sw+
     ebvar+
     !true
     ebvar-
