@@ -260,7 +260,8 @@ Shows the to field and the subject and date - whom did you send the message to a
 
 ## Function to convert the HTML part of a multipart message to an attachment
 
-When an unformatted message is a  multipart message with plain text and HTML parts, you might want to browse just the plain text part or browse the plain text and HTML parts in separate sessions. You can use this function to treat the HTML part as an attachment. When `edbrowse` prompts you to give the attachment a name, you can use `x` to discard the attachment or `e` to open the attachment in a new session.
+If an unformatted message is a  multipart message with plain text and HTML parts, you might want to browse just the plain text part or browse the plain text and HTML parts in separate sessions.
+You can use this function to treat the HTML part as an attachment.
 
     # Convert the HTML part of a message into an attachment.
     # usage: <ahp
@@ -280,7 +281,9 @@ When an unformatted message is a  multipart message with plain text and HTML par
 
 ## Functions to quote a message when replying
 
-When you have already used the `re` or `rea` commands to start a reply to a message, you can quote the message with the `qm` function. You can use the `re` function to issue the `re` command and then quote the message. You can use the `rea` function to issue the `rea` command and then quote the message.
+If you have already used the `re` or `rea` commands to start a reply to a message, you can quote the message with the `qm` function.
+You can use the `re` function to issue the `re` command and then quote the message.
+You can use the `rea` function to issue the `rea` command and then quote the message.
 
     # Quote the message.
     # usage: <qm
@@ -385,14 +388,15 @@ You can use the `adbook` keyword to specify an address book in your configuratio
     bw
     nostack g
     } else {
-    !echo no address book found
+    p no address book found
     ^
     }
     }
 
 ## Function to add the sender of a message to the address book
 
-When you have opened a message that you have saved, you can use this function to add the sender of the message to your address book. You should specify an alias for this email address as an argument to the function.
+You can use this function to add the sender of a message to your address book.
+Specify an alias for this email address as an argument to the function.
 
     # Add sender to address book.
     # usage: <aab <alias>
