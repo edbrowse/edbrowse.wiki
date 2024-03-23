@@ -236,28 +236,25 @@ Shows the to field and the subject and date - whom did you send the message to a
     
     # Go to the unformatted message.
     # usage: <uf
-    # This function uses session 999.
     function+uf {
     db0
-    .g/^Unformatted \d{5}\.\d{5}$/f.w999
+    H-
+    ebvar-
+    sw+
+    etmp
+    up
+    .g/^Unformatted \d{5}\.\d{5}$/f.w-1@$
     if(?) {
-    /^Unformatted \d{5}\.\d{5}$/fw999
+    /^Unformatted \d{5}\.\d{5}$/fw-1@$
     }
-    e999
+    down
     s/^Unformatted \(\d{5}\).*/\/.Trash\/rawmail\/$1/f
     0r !echo $HOME
     j
-    bw
-    eret
-    bw
-    enew
-    r999
-    q999
-    bw
     nostack g
     if(?) {
     ^
-    !echo not found
+    p not found
     }
     }
 
