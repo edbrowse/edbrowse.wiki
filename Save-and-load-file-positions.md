@@ -130,7 +130,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     }
     e+
     }
-    w ~/data/other/file_positions_~0.txt
+    w ~/file_positions_~0.txt
     q
     }
 
@@ -138,7 +138,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     # usage: <lfp [<partial file name>]
     function+lfp {
     db0
-    e ~/data/other/file_positions_~0.txt
+    e ~/file_positions_~0.txt
     etmp
     <+1
     ^^
