@@ -168,7 +168,7 @@ Keep some of the original email, or don't, and add your thoughts, and send.
 You can add an attachment if you like, to support your response.
 This kind of interactive process is why I usually send emails from within an edbrowse session.
 
-When you save an email formatted, the unformatted (original) version is stored in ~/.trash/rawmail.
+If you save an email formatted, the unformatted (original) version is stored in ~/.trash/rawmail.
 The last line of your formatted email looks like Unformatted 12345.67890.
 This tells you where to find the original, unformatted message:
 $HOME/.Trash/rawmail/12345.
@@ -313,34 +313,43 @@ You can use the `rea` function to issue the `rea` command and then quote the mes
 
     # Generate the plain text part of a multipart message from the alternative part.
     # usage: <gtp
-    # This function uses session 999.
     function:gtp {
     db0
     H-
     sw+
+    e/temporary buffer for function gtp to use
+    if(*) {
+    eret
+    p temporary buffer already exists
+    } else {
     $X
     /^Alt:/ifX
     if(*) {
-    .g/^Alt: *\d{1,3} *$/ifX
+    .g/^Alt: *\d{1,4} *$/ifX
     if(*) {
+    etmp
+    f temporary buffer for function gtp to use
+    up
     enum
-    w999
     eret
-    /^Sub\(ject\)?:/ifX
-    e999
+    down
+    eret
+    w/temporary buffer for function gtp to use@$
+    eret
     } else {
-    .w999
-    /^Sub\(ject\)?:/ifX
-    e999
+    etmp
+    up
+    .w-1@$
+    down
     s/^Alt: *//if
-    bw
-    g
+    nostack g
     }
-    fll 72
+    fll=72
     b
-    eret
-    r999
-    e999
+    up
+    /^Sub\(ject\)?:/ifX
+    r-1
+    down
     ,A
     1X
     if(*) {
@@ -349,14 +358,13 @@ You can use the `rea` function to issue the `rea` command and then quote the mes
     ,s/^<br><a href='\([^']*\)'>\(.*\)<\/a>$/$2:\n$1/f
     ,s/&apos;/'/gf
     ,s/&amp;/\&/gf
-    bw
-    eret
+    up2
     s/$/\n\nLinks:\n/f
-    r999
+    r-2
     } else {
-    eret
+    up2
     }
-    q999
+    }
     }
     }
 
