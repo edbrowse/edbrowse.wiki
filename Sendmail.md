@@ -408,25 +408,25 @@ Specify an alias for this email address as an argument to the function.
 
     # Add sender to address book.
     # usage: <aab <alias>
-    # This function uses session 999.
     function+aab {
     db0
-    -X
-    if(?) {
-    }
+    etmp
+    up
     H-
     sw+
-    /^Reply to /f w999
-    ?^From ?f w999@$
-    e999
-    -s/^Reply to /~0:/
-    +s/^From //
-    -J:
-    bw
-    eret
-    <ab
-    r999
-    q999
-    w
-    up
+    /^Reply to /f w-1@$
+    ?^From ?f w-1@$
+    if(?) {
     }
+    down
+    1s/^Reply to /~0:/
+    +s/^From //
+    if(*) {
+    -J:
+    }
+    <ab
+    r+1
+    w
+    up2
+    }
+
