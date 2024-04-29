@@ -76,7 +76,7 @@ Note, time is modification time, there is no easy way to view access time or cre
 lsx is a special, silent command that succeeds if you are in directory mode.
 It is used by scripts that might do different things on directories and files.
 
-By using the ls= command, attributes can appear along side the filenames automatically.
+By using the ls= command, attributes can appear alongside the filenames automatically.
 ls=s gives the size of each file, on the same line as the filename.
 ls=t prints the time, and so on.
 Again, these attributes are not part of the filename, and have no effect on search and substitute commands.
@@ -630,7 +630,7 @@ If you are editing the file, the function opens the file with its new name.
     }
     }
 
-## Functions to change the file name.
+## Functions to change the file name
 
 The `f` and `fs` functions change a file name.
 In a directory, these functions rename the saved file.

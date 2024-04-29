@@ -98,7 +98,7 @@ that provide both pop3 and imap access to gmail.
     reply = fflintstone@gmail.com
     # imask = 1,6,8
     # isub = [Gmail]/
-#dx = 8,2,6
+    #dx = 8,2,6
     }
 
 If these are the first two email entries in your config file,
@@ -206,7 +206,7 @@ Thus you can still view all the folders if you wish, without changing your confi
 
 Use the / command to search for a word in the subject of emails in the current folder.
 This is not a simple text fragment; foo will not match foobar.
-It is case insenssitive.
+It is case insensitive.
 Use /f Karl to find emails with Karl in the from line, or /b baseball to find emails with baseball in the body of the email.
 The last 50 of these will be presented, instead of the last 50 emails in the folder.
 Again, you can step through them one by one, read them, save attachments,
@@ -268,7 +268,7 @@ If u is in the format, a star appears by the emails you haven't read yet.
 These are "unseen".
 Once you read an email, its star goes away.
 Use r to mark an email as read, and R to mark it as unread.
-The * appears, and disappears, respectively.
+The * disappears, and appears, respectively.
 
 If you are looking at someone else's email, with their permission I hope,
 and you read an email that is not spam, something you want to keep,
@@ -321,7 +321,7 @@ They clear out the junk folder from time to time, as does gmail, and probably ev
 so you do need to check junk periodically.
 
 An imap session has internal time limits.
-You can't leave a session sit open indefinitely, like you're looking at a web page.
+You can't leave a session sitting open indefinitely, like you're looking at a web page.
 If you are in a folder, and time expires, edbrowse will automatically log you back in,
 however, it will no longer be in that folder.
 I try to put you back in that folder, and recover gracefully.
@@ -330,7 +330,7 @@ This usually works well, but sometimes it doesn't, depending on the error condit
 Imap Within Edbrowse.
 
 Edbrowse presents an ed-like interface in almost everything it does:
-browsing, file manager, sql databbase, irc client, etc.
+browsing, file manager, sql database, irc client, etc.
 In fact that is part of its appeal.
 To this end, there is an integrated interface to imap.
 This presents a seamless user experience, as seen on other platforms.

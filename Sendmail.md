@@ -7,7 +7,7 @@ If you have read the chapter on fetching your email by imap or pop3,
 then you've seen these sample mail blocks before.
 Here they are again for review.
 If these are at the top of your .ebrc config file, you can use either one
-to send email. They fetch email in different ways, iimap or pop3, but they both send email the same way.
+to send email. They fetch email in different ways, imap or pop3, but they both send email the same way.
 
     #  google mail pop3
     mail {
@@ -70,7 +70,7 @@ html and rtf are the alternate formats that are recognized at this time.
 The alternate file should have the appropriate suffix.
 The basic file and the alternate file are sent together in one email, but when Fred receives it, his mail client will present the html version,
 with links to click on, forms to fill out, etc.
-This is practically the industry standard for email now adays.
+This is practically the industry standard for email nowadays.
 Probably 90% of the emails you receive include an html format, even if you don't need to interact with them at all.
 They present graphics and images, and it's good for advertising.
 However, for me personally, I can probably count on one hand the number of times I've sent out an email in html format.
@@ -130,7 +130,7 @@ If you want to start over from scratch,
 you can't just unbrowse, because it is not in browse mode any more.
 You must re-edit the saved mail message, perhaps by rf,
 browse again, and reply.
-Like everything else in edbrowse, you get use to it once you play with it.
+Like everything else in edbrowse, you get used to it once you play with it.
 
 If the email is already formatted, you can still type re or rea.
 This works best if you have retained the last line of the email, which tells edbrowse where to find the headers.
@@ -195,7 +195,7 @@ Thus the sent folder contains everything you have sent.
 Annoyingly, you might get a reply twice, if somebody replies to all.
 Guard against this by using bcc.
 
-Attachments in the mail descripter are sent with every email.
+Attachments in the mail descriptor are sent with every email.
 This is generally not recommended.
 However, if the account is a work account, you might want to send an image or logo with every email.
 That is the only practical application I know of for this feature.

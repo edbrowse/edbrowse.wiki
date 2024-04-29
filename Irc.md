@@ -123,7 +123,7 @@ Here are some examples from my config file.
 My nickname on the #speakup channel has a password, my nickname on the #edbrowse channel does not.
 thus ebirc doesn't need a password.
 
-You can conect to many irc servers in parallel; performance will not degrade.
+You can connect to many irc servers in parallel; performance will not degrade.
 In this example I connect to two servers, using sessions 8 and 9, and sessions 18 and 19.
 I frequent the first group more often, thus the convenient single-digit session numbers.
 
@@ -178,7 +178,7 @@ If they don't get a pong, they drop your connection, and you have to sign in aga
 that's not a big deal, but is somewhat annoying.
 These messages can be seen at db4 or higher.
 This is consistent with other internet traffic, e.g. showing http or imap headers at db4.
-With this in mind, you should not lock up your edbrowse process fore more than a few seconds.
+With this in mind, you should not lock up your edbrowse process for more than a few seconds.
 I already warned about !sleep 50.
 This puts edbrowse to sleep, completely, for 50 seconds, and pong is not returned, and the connection drops.
 Some websites are slow to render, especially if they are javascript intensive.
@@ -202,5 +202,5 @@ Set irclog = pathname in your config file.
 All irc messages are appended to this log,
 and the log is loaded when irc restarts.
 The reload preserves the time stamps on each line, so lst still provides the time of each message.
-There are some caveates on this logging process, that are described in the users guide.
+There are some caveats on this logging process, that are described in the users guide.
 

@@ -80,7 +80,7 @@ or access them from the internet as you browse through various websites.
 ## MP4 files
 
 This plugin extracts the audio from an mp4 video file.
-Others can be build for .webm etc.
+Others can be built for .webm etc.
 This assumes bash is processing the program script.
 
     plugin {
@@ -147,7 +147,7 @@ Your speech has to vector through play, and your music as well, and all your edb
 Even if you have an external symthesizer, you might listen to music and browse the web at the same time.
 If you want to play a sound file or some instructions from a web page, the streams will collide.
 Even if you pause the music, it still holds the device open.
-as before, everything has to go through play, which multiplexes all the streams and sends them through one channel to the sound card.
+As before, everything has to go through play, which multiplexes all the streams and sends them through one channel to the sound card.
 I don't even know how to send the output of mpv through play.
 Yeah, it's easier if you don't have to do this.
 Multiple programs can open the sound card simultaneously on the pi.
