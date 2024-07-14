@@ -93,13 +93,27 @@ The plugins are very similar. Each plugin specifies a content type (`content`) a
     outtype = H
     }
 
+## Plugin using `xls2csv`
+
+### Microsoft Excel `.xls`
+
+    plugin {
+    type = Microsoft Excel 97 to 2003 workbook
+    desc = Microsoft Excel 97 to 2003 workbook
+    suffix = xls
+    content = application/vnd.ms-excel
+    down_url
+    program = xls2csv -f %F -q 1 -x %i
+    outtype = T
+    }
+
 ## Plugin using `xlsx2csv`
 
 ### Microsoft Excel `.xlsx` and `.xlsm`
 
     plugin {
-    type = Microsoft Excel document
-    desc = Microsoft Excel Open XML document
+    type = Microsoft Excel workbook
+    desc = Microsoft Excel Open XML workbook
     suffix = xlsx,xlsm
     content = application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
     down_url
