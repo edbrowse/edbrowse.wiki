@@ -61,7 +61,9 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     !true
     ebvar-
     etmp
-    r !if [ -n '_ ]; then if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X; fi
+    ![ -n '_ ]
+    if(*) {
+    r !if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X
     <getlabel a
     <getlabel b
     <getlabel c
@@ -89,13 +91,16 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     <getlabel y
     <getlabel z
     s/$/\nM0/f
+    }
     e+
     while(*) {
     ebvar+
     !true
     ebvar-
     eret
-    r !if [ -n '_ ]; then if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X; fi
+    ![ -n '_ ]
+    if(*) {
+    r !if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X
     <getlabeln a
     <getlabeln b
     <getlabeln c
@@ -123,6 +128,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     <getlabeln y
     <getlabeln z
     s/$/\nM0/f
+    }
     eret
     q
     while(*) {
