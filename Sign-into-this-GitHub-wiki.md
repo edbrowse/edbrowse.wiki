@@ -34,10 +34,13 @@ If the GitHub system sends you a device verification code, this function checks 
     etmp
     r+1@.
     s/^Verification code: //
-    up
+    up4
+    i1<-4@.
+    down2
     d
+    if(*) {
+    }
     up2
-    i1<-3@.
     i*
     }
     }
