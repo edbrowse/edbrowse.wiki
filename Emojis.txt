@@ -723,6 +723,7 @@ av {
 sport {
 26be baseball
 26be^1f9e4 baseball glove
+26bd soccer ball
 1f3c8 football
 1f3c9 rugby
 1f3c0 basketball and hoop
