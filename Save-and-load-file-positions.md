@@ -164,6 +164,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     function+rf {
     db0
     H-
+    sg+
     ebvar+
     !true
     ebvar-
