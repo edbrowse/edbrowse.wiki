@@ -155,7 +155,7 @@ Multiple programs can open the sound card simultaneously on the pi.
 ## Internet radio stations
 .
 Here is an assortment of
-[radio stations](http://apps.bmcginty.us/cgi-bin/radio.cgi).
+[radio stations](http://www.181.fm)
 Select one,
 and you will reach a file with just one line, the url for that station.
 Type g for go, and listen to the music.
