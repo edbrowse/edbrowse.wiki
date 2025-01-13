@@ -392,7 +392,7 @@ face {
 1f929 grin with star eyes
 1f92a grin large eye small eye
 1f60f smirk
-1f603 smile open mouth
+1f603 open mouth
 1f642 slightly smiling
 1f604 smile open mouth smiling eyes
 1f60a smile smile
@@ -604,6 +604,7 @@ food {
 1f360 roasted sweet potato
 1f954 potato
 1f955 carrot
+1f957 green salad
 1f363 sushi
 1f368 ice cream
 1f366 soft ice cream
