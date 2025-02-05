@@ -672,7 +672,8 @@ plant {
 
 sky {
 2609 sun
-2600 black sun
+263c sun with rays
+2600 black sun with rays
 1f31e sun with face
 1f305 sunrise
 1f304 sunrise over mountains
