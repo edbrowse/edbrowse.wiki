@@ -81,6 +81,7 @@ punct {
 2713 check mark
 2714 heavy check mark
 2122 trade mark
+ae registered
 }
 
 shape {
