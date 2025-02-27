@@ -48,7 +48,7 @@ Return to the parent directory:
 
 Create a copy of the files in the edbrowse repository:
 
-`$ git clone https://github.com/CMB/edbrowse`
+`$ git clone https://github.com/edbrowse/edbrowse`
 
 Change to the edbrowse subdirectory:
 
