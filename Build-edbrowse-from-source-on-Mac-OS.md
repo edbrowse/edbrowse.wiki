@@ -10,7 +10,7 @@ brew install pcre2 unixodbc
 Next, clone edbrowse and a patched quickjs:
 
 ```shell
-git clone https://github.com/CMB/edbrowse
+git clone https://github.com/edbrowse/edbrowse
 git clone https://github.com/n0ot/quickjs-edbrowse quickjs
 ```
 
