@@ -8,7 +8,7 @@ If the GitHub system sends you a device verification code, this function checks 
     H-
     sw+
     js-
-    b https://github.com/CMB/edbrowse/wiki
+    b https://github.com/edbrowse/edbrowse/wiki
     /{Sign in}/g
     if(*) {
     # Replace me@example.com with the email address that you use for GitHub.
