@@ -43,6 +43,7 @@ If this generates a lot of atomic undefines, and it probably will on 32-bit Rasp
 or delete the line that defines CONFIG_ATOMICS from quickjs.c:
 
 `$ sed -i '/^#define CONFIG_ATOMICS$/d' quickjs.c`
+
 `$ make`
 
 Return to the parent directory:
@@ -100,7 +101,9 @@ Get the latest files from the quickjs repository:
 If you get errors because you edited quickjs.c, discard your changes, get the latest version, and delete the line that defines CONFIG_ATOMICS from quickjs.c:
 
 `$ git stash`
+
 `$ git stash drop`
+
 `$ sed -i '/^#define CONFIG_ATOMICS$/d' quickjs.c`
 
 If no files have changed, you need not build quickjs again.
