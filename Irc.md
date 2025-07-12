@@ -163,10 +163,10 @@ Multiplex all your irc channels into one buffer, so that this script watches the
       ebvar-
       # some shell command that will notify you
       # alert
-      !echo '\a'
+      !echo -e '\a'
       ebvar+
       # use espeak to output the new message
-      !espeak '.
+      # !espeak '.
     }
 
 You must use the internal sleep function here.
@@ -176,7 +176,7 @@ It locks up all of edbrowse, and irc messages do not roll in.
 IRC servers send explicit ping messages periodically, and they expect a pong in return.
 If they don't get a pong, they drop your connection, and you have to sign in again.
 that's not a big deal, but is somewhat annoying.
-These messages can be seen at db4 or higher.
+These ping pong messages can be seen at db4 or higher.
 This is consistent with other internet traffic, e.g. showing http or imap headers at db4.
 With this in mind, you should not lock up your edbrowse process for more than a few seconds.
 I already warned about !sleep 50.
@@ -192,6 +192,8 @@ You can see the channels in a multiplexed buffer by using + on the domain.
 Each message from this connection begins with group2, thus identifying the source.
 This is ideal when the majority of messages come from group1, and you don't want to hear group1 over and over again, but you want to be aware of sparse messages that come from group2.
 In my case, there are users in both groups, presenting the same nickname, so disambiguation can be helpful.
+
+Use the showchan command on the send buffer to change which channels show their names in the receive buffer, dynamically.
 
 The lst command shows the time of the message of the current line.
 Occasionally you want to know when a message was sent - but you don't want to see all those time stamps all the time.
