@@ -16,7 +16,7 @@ If the GitHub system sends you a device verification code, this function checks 
     # Replace my_password with your GitHub password.
     # or, to enter your password each time, replace i=my_password with ipass
     /Password/ i=my_password
-    i2*
+    /<Sign in>/ i*
     /^Device Verification Code <>/X
     if(*) {
     etmp
