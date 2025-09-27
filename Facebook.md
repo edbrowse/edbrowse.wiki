@@ -1,5 +1,10 @@
 # Accessing facebook.com
 
+As of September 2024, facebook became inaccessible to edbrowse.
+Yet another slice of the internet that has dropped away.
+The rest of the article is pointless, but I'll let it stand,
+to represent what we have lost, and what we seem to lose every day.
+
 Like most social media sites, facebook is very graphical, and very difficult to use from edbrowse,
 or with any screen reader.
 However, facebook has a mobile friendly website, `m.facebook.com`.
