@@ -1,5 +1,10 @@
 # Accessing youtube videos with edbrowse.
 
+As of 2025, youtube became inaccessible to edbrowse.
+Yet another slice of the internet that has dropped away.
+The rest of the article is pointless, but I'll let it stand,
+to represent what we have lost, and what we seem to lose every day.
+
 Command line tools such as cclive can download most youtube videos,
 though not all videos.
 If the video is copyright protected, cclive returns an error.
