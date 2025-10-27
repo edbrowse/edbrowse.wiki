@@ -1,4 +1,4 @@
-# Accessing YouTube videos with edbrowse.
+# Accessing YouTube videos with `edbrowse`.
 
 The command line tool `yt-dlp` can download most YouTube videos.
 If you have `ffmpeg` installed, `yt-dlp` can use `ffmpeg` to convert the videos to MP3 files, so that you can play them with `mpg123`.
@@ -8,7 +8,7 @@ Pass it as an argument to `yt-dlp`:
 
     $ yt-dlp -x --audio-format mp3 URL
 
-(where URL represents the URL of the video).
+(Replace URL with the URL of the video.)
 
 If the version of `yt-dlp` from your operating system package manager does not download the video,
 try installing the latest version from the `yt-dlp` repository:
@@ -22,7 +22,7 @@ Play the MP3 file with `mpg123`.
 `mpg123` has nice features like pause, fast forward, rewind,
 jump to index 1 through 0, and so on.
 
-Here are some edbrowse functions to find, and then download a YouTube video.
+Here are some `edbrowse` functions to find, and then download a YouTube video.
 
     # YouTube search, look for something on YouTube
     function+yts {
@@ -95,7 +95,7 @@ This is not the best approach because it downloads the entire video, then plays 
     fi
     fi
 
-If you have edbrowse 3.6.3 or above, then you don't need any ytl functions or scripts at all.
+If you have `edbrowse` 3.6.3 or above, then you don't need any ytl functions or scripts at all.
 use the urlmatch feature to establish certain YouTube pages as streams, and play them with mpv.
 Your plugin might look like this.
 
