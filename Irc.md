@@ -81,25 +81,28 @@ Here are some examples from my config file.
     function:ebwho {
     # who is on edbrowse chat
         db0
-      e8
-      a
-      :names #edbrowse
-      .
-      w
-      e9
-						sleep 1
-						+
+        sw+
+        e/edbrowse send
+        a
+        :names #edbrowse
+        .
+        w
+        eret
+        sleep 1
+        +
     }
 
     function+eb1 {
     #  send one message to edbrowse chat
         db0
-        e8
+        sw+
+        e/edbrowse send
         a
         ~0
         .
         w
-        e9
+        # assumes we were previous in the receive buffer
+        eret
         +
     }
 
@@ -110,14 +113,16 @@ Here are some examples from my config file.
 
     function:skwho {
     # who is on speakup chat
-      e18
-      a
-      :names #speakup
-      .
-      w
-      e19
-						sleep 1
-						+
+        db0
+        sw+
+        e/speakup send
+        a
+        :names #speakup
+        .
+        w
+        eret
+        sleep 1
+        +
     }
 
 My nickname on the #speakup channel has a password, my nickname on the #edbrowse channel does not.
