@@ -31,7 +31,7 @@ Here are some `edbrowse` functions to find, and then download a YouTube video.
 
 If a link looks like what you want, don't go to it, run this
 script to download the video.
-If the download is successful you can listen to it, or keep it for your archive.
+If the download is successful, you can listen to it, or keep it for your archive.
 
     #  YouTube extract function.
     function+yte {
@@ -41,7 +41,7 @@ If the download is successful you can listen to it, or keep it for your archive.
         A
         1s/^.*?href=//f
         s/>$//f
-        !cclive '.
+        !yt-dlp -x --audio-format mp3 '.
         bw
         ^
     }
