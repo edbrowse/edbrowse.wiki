@@ -13,6 +13,9 @@ To move to the next search result, you can use the `/` command.
     /<>/f i1=~0
     i2*
     /^\d+\. /
+    if(?) {
+    /^h1 /f
+    }
     }
 
     # Search for the contents of the current line using DuckDuckGo.
@@ -28,4 +31,7 @@ To move to the next search result, you can use the `/` command.
     s/ *$//f
     i2*
     /^\d+\. /
+    if(?) {
+    /^h1 /f
+    }
     }
