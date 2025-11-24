@@ -10,7 +10,7 @@ These functions make it easier to search Wiktionary.
     sw+
     /^1\. /fX
     if(*) {
-    ?^h\d ?f
+    ?^h2 ?f,-g/^h\d /f
     /^\(\d+\. \|h\d \)/
     } else {
     /^</ i3*
@@ -40,7 +40,7 @@ These functions make it easier to search Wiktionary.
     sw+
     /^1\. /fX
     if(*) {
-    ?^h\d ?f
+    ?^h2 ?f,-g/^h\d /f
     /^\(\d+\. \|h\d \)/
     } else {
     /^</ i3*
