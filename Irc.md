@@ -165,11 +165,9 @@ Multiplex all your irc channels into one buffer, so that this script watches the
         +p
       }
       H-
-      ebvar-
       # some shell command that will notify you
       # alert
       !echo -e '\a'
-      ebvar+
       # use espeak to output the new message
       # !espeak '.
     }

@@ -61,7 +61,6 @@ You can use this simple function to edit the text of the current line with Readl
     function+el {
     db0
     H-
-    ebvar+
     r !bash -c 'IFS=""; read -er -i '. line; echo $line'
     -X
     if(*) {
