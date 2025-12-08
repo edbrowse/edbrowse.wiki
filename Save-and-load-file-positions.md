@@ -87,7 +87,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     e+
     }
     e$(session)
-    w ~/data/other/file_positions_~0.txt
+    w file_positions_~0.txt
     while(*) {
     q
     }
@@ -97,7 +97,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     # usage: <lfp [<partial file name>]
     function+lfp {
     db0
-    e ~/data/other/file_positions_~0.txt
+    e file_positions_~0.txt
     etmp
     <+1
     ^^
