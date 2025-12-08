@@ -25,8 +25,6 @@ If you pass the function the `-i`, `-l`, and `-u` option arguments, the function
     # With option -u, if "word" and "Intel" are in the external list, do not list "WORD" or "INTEL".
     function:sp {
     db0
-    H-
-    ebvar-
     # List the words in the buffer.
     etmp
     r+1
