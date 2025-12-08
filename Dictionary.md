@@ -20,7 +20,7 @@ and print the definition, or the spelling suggestions if you spelled it wrong.
     nojs = merriam-webster.com
     function+mw {
     # mw word lookup
-        b http://www.merriam-webster.com/dictionary/~0
+        b https://www.merriam-webster.com/dictionary/~0
         /spelling suggestion/X
         if(?) {
             /^h1/X
