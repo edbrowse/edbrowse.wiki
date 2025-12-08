@@ -376,57 +376,28 @@ If you are editing a directory, you can use this function to add a directory to 
     # usage: <mkdir <directory>
     function+mkdir {
     db0
-    H-
-    ebvar-
-    ![ -z "~0" ]
+    [ ~0 = ]
     if(*) {
-    !echo specify a directory
+    p specify a directory
     } else {
-    sw+
-    e/temporary buffer for function mkdir to use
-    if(*) {
-    eret
-    !echo temporary buffer already exists
-    } else {
-    ebvar+
+    var directory:=~0
     lsX
-    if(*) {
-    !mkdir -p '_"/~0"
-    } else {
-    enew
-    ^
-    !mkdir -p "$EB_DIR/~0"
+    if(?) {
+    e $(:EB_DIR)
     }
-    ebvar-
-    enew
-    f temporary buffer for function mkdir to use
-    r !echo "~0"
-    s/\//\n/gf
+    !mkdir -p '_"/$directory"
+    etmp
+    r !echo "$directory"
+    var directory:=clear
+    s/\/.*//f
     if(?) {
     }
-    g/^\.?$/fd
-    if(?) {
-    }
-    g/^\./fX
-    if(*) {
-    hf+
-    }
-    ,s/\./\\./gf
-    if(?) {
-    }
-    ,s/.*/\/^&$\/fg/f
-    s/g$//f
-    bw
-    M0
-    lsX
-    if(*) {
+    s/.*/\/&\/f/
+    up
     rf
-    } else {
-    e $EB_DIR
-    }
-    <*/temporary buffer for function mkdir to use
-    q/temporary buffer for function mkdir to use
-    }
+    H-
+    sw+
+    <-1
     }
     }
 
@@ -719,25 +690,21 @@ You can edit the function to call `grep` with other options.
     # usage: <grep <search pattern>
     function+grep {
     db0
-    H-
-    ebvar+
     lsX
     if(?) {
-    !true
-    e $EB_DIR
+    e $(:EB_DIR)
     }
-    !true
-    ebvar-
-    enew
-    r !grep -lr '~0' '_
+    var directory:=$(:EB_FILE)
+    etmp
+    r !grep -lr '~0' "$directory"
     if(*) {
-    bw
     1
-    f grep -lr '~0' $EB_FILE
+    f grep -lr '~0' $(:directory)
     } else {
-    !echo no results
+    p no results
     ^
     }
+    var directory:=clear
     }
 
 ## Function to find files 
@@ -751,25 +718,24 @@ For example `<find -type f -name '*draft*'` lists only regular files with file n
     # usage: <find [options]
     function+find {
     db0
-    H-
-    ebvar+
     lsX
-    if(?) {
-    !true
-    e $EB_DIR
+    if(*) {
+    var directory:=$(:EB_FILE)
+    } else {
+    var directory:=$(:EB_DIR)
     }
-    !true
-    ebvar-
     enew
-    r !find '_ ~0
+    r !find "$directory" ~0
+    f $(:directory) ~0
     if(*) {
     }
     bw
     1
     if(*) {
-    f find $EB_FILE ~0
+    f find $(:directory) ~0
+    var directory:=clear
     } else {
-    !echo no results
+    p no results
     ^
     }
     }
@@ -782,13 +748,10 @@ You can use this function to change the file mode of the current file.
     # usage: <chmod <options>
     function+chmod {
     db0
-    H-
-    ebvar-
-    ![ -z "~0" ]
+    [ ~0 = ]
     if(*) {
-    !echo specify a file mode operation
+    p specify a file mode operation
     } else {
-    ebvar+
     lsX
     if(*) {
     !chmod ~0 '_/'.
