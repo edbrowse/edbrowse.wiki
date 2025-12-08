@@ -11,36 +11,23 @@ the `u` function writes the path of the current file in that directory and the `
     # usage: <u [<session>]
     function+u {
     db0
-    H-
-    ebvar+
     lsX
     if(*) {
+    var file:=$(:EB_FILE)/$(:EB_DOT)
+    } else {
+    var file:=$(:EB_BASE)
+    }
+    etmp
+    r !echo "$file"
     ![ -z "~0" ]
-    if(*) {
-    ebvar-
-    enew
-    r !echo '_/'.
-    bw
-    } else {
-    ebvar-
-    e~0
-    r !echo '_/'.
-    eret
+    if(?) {
+    .w~1@.
+    if(?) {
+    .w~1
     }
-    } else {
-    ![ -z "~0" ]
-    if(*) {
-    ebvar-
-    enew
-    r !echo "$EB_BASE"
-    bw
-    } else {
-    ebvar-
-    e~0
-    r !echo "$EB_BASE"
-    eret
+    up
     }
-    }
+    var file:=clear
     }
 
     # Write the current URL.
