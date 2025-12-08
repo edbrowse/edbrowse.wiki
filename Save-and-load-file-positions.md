@@ -14,30 +14,11 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     up
     '~0X
     if(*) {
-    ebvar+
-    !true
-    ebvar-
+    var line=$(:EB_LN)
     down
-    r !if [ -n '_ ]; then echo ${EB_LN}k~0; fi
+    s/$/\n$(line)k~0/f
     } else {
     down
-    }
-    }
-
-    # Write the line number of a label of the next session.
-    # usage: <getlabeln <label>
-    # Function sfp uses this function.
-    function+getlabeln {
-    e+
-    '~0X
-    if(*) {
-    ebvar+
-    !true
-    ebvar-
-    eret
-    r !if [ -n '_ ]; then echo ${EB_LN}k~0; fi
-    } else {
-    eret
     }
     }
 
@@ -56,14 +37,21 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     while(*) {
     e-
     }
-    H-
-    ebvar+
-    !true
-    ebvar-
-    etmp
-    ![ -n '_ ]
+    var session=$(:EB_SESSION)
+    while(*) {
+    [ $(:EB_BASE) = ]
+    if(?) {
+    [ $(:EB_BASE) = $(:EB_FILE) ]
     if(*) {
-    r !if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X
+    var command=e
+    } else {
+    var command=b
+    }
+    var file:=$(:EB_BASE)
+    var line=$(:EB_LN)
+    etmp
+    r !echo "$(command) $file"
+    s/$/\n$(line)X/f
     <getlabel a
     <getlabel b
     <getlabel c
@@ -91,60 +79,25 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     <getlabel y
     <getlabel z
     s/$/\nM0/f
-    }
-    e+
-    while(*) {
-    ebvar+
-    !true
-    ebvar-
-    eret
-    ![ -n '_ ]
+    [ $(session) != $(:EB_SESSION) ]
     if(*) {
-    r !if [ '_ = "$EB_BASE" ]; then echo e '_; else echo b "$EB_BASE"; fi; echo ${EB_LN}X
-    <getlabeln a
-    <getlabeln b
-    <getlabeln c
-    <getlabeln d
-    <getlabeln e
-    <getlabeln f
-    <getlabeln g
-    <getlabeln h
-    <getlabeln i
-    <getlabeln j
-    <getlabeln k
-    <getlabeln l
-    <getlabeln m
-    <getlabeln n
-    <getlabeln o
-    <getlabeln p
-    <getlabeln q
-    <getlabeln r
-    <getlabeln s
-    <getlabeln t
-    <getlabeln u
-    <getlabeln v
-    <getlabeln w
-    <getlabeln x
-    <getlabeln y
-    <getlabeln z
-    s/$/\nM0/f
+    w$(session)@$
     }
-    eret
-    q
-    while(*) {
-    e-
     }
     e+
     }
-    w ~/file_positions_~0.txt
+    e$(session)
+    w ~/data/other/file_positions_~0.txt
+    while(*) {
     q
+    }
     }
 
     # Load file positions.
     # usage: <lfp [<partial file name>]
     function+lfp {
     db0
-    e ~/file_positions_~0.txt
+    e ~/data/other/file_positions_~0.txt
     etmp
     <+1
     ^^
