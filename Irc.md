@@ -83,9 +83,7 @@ Here are some examples from my config file.
         db0
         sw+
         e/edbrowse send
-        a
-        :names #edbrowse
-        .
+        a::names #edbrowse
         w
         eret
         sleep 1
@@ -97,9 +95,7 @@ Here are some examples from my config file.
         db0
         sw+
         e/edbrowse send
-        a
-        ~0
-        .
+        a:~0
         w
         # assumes we were previous in the receive buffer
         eret
@@ -108,7 +104,7 @@ Here are some examples from my config file.
 
     function+skirc {
     # set up speakup irc
-      irc 18 19 irc.oftc.net eklhad:xxx #speakup
+      irc 7 9 irc.oftc.net eklhad:xxx #speakup
     }
 
     function:skwho {
@@ -116,9 +112,7 @@ Here are some examples from my config file.
         db0
         sw+
         e/speakup send
-        a
-        :names #speakup
-        .
+        a::names #speakup
         w
         eret
         sleep 1
@@ -129,20 +123,14 @@ My nickname on the #speakup channel has a password, my nickname on the #edbrowse
 thus ebirc doesn't need a password.
 
 You can connect to many irc servers in parallel; performance will not degrade.
-In this example I connect to two servers, using sessions 8 and 9, and sessions 18 and 19.
-I frequent the first group more often, thus the convenient single-digit session numbers.
-
-
+In this example I connect to two servers, using sessions 8 and 9, and sessions 7 and 9.
 It is possible to multiplex some or all of the output from different irc
 servers into one window. This has the advantage of watching for irc responses in one place.
 Just hit return and see if anyone has commented, from any of your groups.
+Indeed, that is what I do above.
 However, you have to determine the origin of each comment,
-and move to the correct send buffer, to respond on the corresponding server.
+and move to the correct send buffer to respond on the corresponding server.
 Some people like to multiplex, some people find it confusing.
-Commands like these will multiplex the output in buffer 9.
-
-    irc 7 9 foo.bar.org nickname group1
-    irc 8 9 hork.snork.net nickname group2
 
 The bflist command will include:
 
@@ -179,7 +167,8 @@ It locks up all of edbrowse, and irc messages do not roll in.
 IRC servers send explicit ping messages periodically, and they expect a pong in return.
 If they don't get a pong, they drop your connection, and you have to sign in again.
 that's not a big deal, but is somewhat annoying.
-These ping pong messages can be seen at db4 or higher.
+These ping pong messages can be seen at db3 or higher.
+All traffic to and from the server can be seen at db4 or higher.
 This is consistent with other internet traffic, e.g. showing http or imap headers at db4.
 With this in mind, you should not lock up your edbrowse process for more than a few seconds.
 I already warned about !sleep 50.
@@ -202,10 +191,12 @@ The lst command shows the time of the message of the current line.
 Occasionally you want to know when a message was sent - but you don't want to see all those time stamps all the time.
 This is similar to directory mode.
 
+The lsc command shows the channel of the message.
+
 Edbrowse has an autolog feature.
 Set irclog = pathname in your config file.
 All irc messages are appended to this log,
 and the log is loaded when irc restarts.
-The reload preserves the time stamps on each line, so lst still provides the time of each message.
+The reload preserves the time stamps and channels on each line, so lst still provides the time of each message.
 There are some caveats on this logging process, that are described in the users guide.
 
