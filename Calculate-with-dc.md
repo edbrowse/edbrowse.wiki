@@ -15,8 +15,6 @@ The command `<dc +*+` changes the line to:
     # usage: <dc [commands]
     function:dc {
     db0
-    H-
-    ebvar-
     X
     if(*) {
     # Prepare negative numbers for dc.
@@ -45,8 +43,6 @@ The command `<ldc 1 + 2 ^` changes the line to:
     # This function uses the labels y and z.
     function:ldc {
     db0
-    H-
-    ebvar-
     # Check whether the current line contains a number.
     s/\d/&/f
     if(*) {
