@@ -1,21 +1,16 @@
-APT is a packaging tool usually available on Debian-based systems.
+APT is a packaging tool usually available on Debian and on systems based on Debian.
 You can use these functions to manage APT packages.
 
     # Search the apt cache.
     # usage: <aptsearch <keywords>
     function+aptsearch {
     db0
-    H-
-    ebvar-
-    bw
-    enew
-    f apt-cache search ~0
+    etmp
     r !apt-cache search ~0
-    bw
-    # Delete the next line if you do not want this feedback.
-    =
+    f apt-cache search ~0
     1
     if(?) {
+    p no results
     }
     }
 
@@ -23,17 +18,31 @@ You can use these functions to manage APT packages.
     # usage: <aptshow [<package name>]
     function+aptshow {
     db0
+    etmp
+    [ ~0 = ]
+    if(*) {
+    r+1@.
+    if(*) {
+    s/ .*//f
+    if(*) {
+    }
+    var package=$(:EB_DOT)
+    d
+    } else {
+    var package=
+    }
+    } else {
+    var package=~0
+    }
+    [ $(package) = ]
+    if(*) {
+    p specify a package
+    } else {
+    r !apt-cache show $(package)
+    f apt-cache show $(package)
+    var package=clear
     H-
     sw+
-    ebvar+
-    !true
-    ebvar-
-    bw
-    enew
-    r !apt-cache show $(if [ -n "~0" ]; then echo "~0"; else echo ${EB_DOT%% *}; fi)
-    if(*) {
-    f apt-cache show ~0
-    bw
     /Description/
     }
     }
@@ -41,17 +50,42 @@ You can use these functions to manage APT packages.
     # Install apt package.
     # usage: <aptinstall [<package name>]
     function+aptinstall {
+    db0
+    [ ~0 = ]
+    if(*) {
+    etmp
+    r+1@1
+    if(*) {
+    s/^Package: *//f
+    if(?) {
+    d
+    r+1@.
+    s/ .*//f
+    if(*) {
+    }
+    }
+    var package=$(:EB_DOT)
+    d
+    } else {
+    var package=
+    }
+    up
+    } else {
+    var package=~0
+    }
+    [ $(package) = ]
+    if(*) {
+    p specify a package
+    } else {
     db1
-    H-
-    ebvar+
-    !sudo apt-get install $(if [ -n "~0" ]; then echo "~0"; else echo ${EB_DOT%% *}; fi) -q
+    !sudo apt-get -q install $(package)
+    var package=clear
+    }
     }
 
     # Update apt packages.
     # usage: <aptupdate [<package name>]
     function+aptupdate {
     db1
-    H-
-    ebvar-
-    !sudo apt-get update -qq && sudo apt-get upgrade -qqq && sudo apt autoremove -qqq
+    !sudo apt-get -q update && sudo apt-get -q upgrade && sudo apt autoremove
     }
