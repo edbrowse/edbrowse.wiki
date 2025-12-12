@@ -14,7 +14,7 @@ Use the `^` or `up` commands to return to the buffer.
     etmp
     r+1
     W !diff "$file" -; true
-    f $(:file) -
+    f diff $(:file) -
     var file:=clear
     =
     1
