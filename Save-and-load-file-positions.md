@@ -16,7 +16,8 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     if(*) {
     var line=$(:EB_LN)
     down
-    s/$/\n$(line)k~0/f
+    a:$(line)k~0
+    var line=clear
     } else {
     down
     }
@@ -47,11 +48,11 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     } else {
     var command=b
     }
-    var file:=$(:EB_BASE)
+    var file=$(:EB_BASE)
     var line=$(:EB_LN)
     etmp
-    r !echo "$(command) $file"
-    s/$/\n$(line)X/f
+    a:$(command) $(file)
+    a:$(line)X
     <getlabel a
     <getlabel b
     <getlabel c
@@ -78,7 +79,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     <getlabel x
     <getlabel y
     <getlabel z
-    s/$/\nM0/f
+    a:M0
     [ $(session) != $(:EB_SESSION) ]
     if(*) {
     w$(session)@$
@@ -86,8 +87,11 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     }
     e+
     }
+    [ $(session) != $(:EB_SESSION) ]
+    if(*) {
     e$(session)
-    w file_positions_~0.txt
+    }
+    w ~/data/other/file_positions_~0.txt
     while(*) {
     q
     }
@@ -97,7 +101,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     # usage: <lfp [<partial file name>]
     function+lfp {
     db0
-    e file_positions_~0.txt
+    e ~/data/other/file_positions_~0.txt
     etmp
     <+1
     ^^
@@ -116,13 +120,9 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     # usage: <rf
     function+rf {
     db0
-    H-
-    sg+
-    ebvar+
-    !true
-    ebvar-
+    var line=$(:EB_LN)
     enew
-    r !echo ${EB_LN}X
+    a:$(line)X
     <getlabel a
     <getlabel b
     <getlabel c
@@ -149,6 +149,7 @@ The `rf` function refreshes the buffer, restores the labels, and returns to the 
     <getlabel x
     <getlabel y
     <getlabel z
+    var line=clear
     bw
     up
     rf
