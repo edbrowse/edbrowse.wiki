@@ -326,3 +326,12 @@ To be quite honest, I, (Karl Dahlke), can't do it, so I rely on others.
 This technique has proved essential in finding certain bugs.
 
 Have fun.
+
+------------------------------------------------------------------------------
+
+A user opened an issue to ask about the meaning of the numbers after the colon, in the case of a runtime error.  This might be confusing, because it is currently used for two different things.  If you hit a runtime error, a stack trace shows.  This contains the line numbers of the different calls where control passes to a deeper function.
+
+But we also have a piece of debugging functionality on breakpoints which shows you an incrementing "encounter number".  For instance, if you see "break at line a2142:1", this means it is the first time the breakpoint on a2142 has been reached.  It is useful to know this in case you are tracking down an error that occurs shortly after encounter #23.  You can quickly race to 22 or 23 without having to take time stepping through the early ones which could be unrelated.
+
+
+
