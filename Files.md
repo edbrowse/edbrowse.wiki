@@ -227,81 +227,39 @@ If there is anything at all in the buffer, even a single byte, r dir1 reads the 
 ## Function to move to the parent directory
 
 If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command or the `up` command.
-If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command.
+If you reached the current file or directory in some other way, you can move to the parent directory with the `e $(:EB_DIR)` command.
 You can use the following function to move to the parent directory using this method.
 
     # Move to the parent directory.
     # usage: <up
     function+up {
     db0
-    H-
-    ebvar+
-    ![ "$EB_BASE" = / ]
+    [ $(EB_BASE) = . ]
     if(*) {
-    ebvar-
-    !echo already in root directory
-    } else {
-    ebvar-
-    ![ "$EB_BASE" = "$EB_DIR" ] && [ "$EB_BASE" != . ]
-    if(*) {
-    !echo already at top
-    } else {
-    sw+
-    e/temporary buffer for function up to use
-    if(*) {
-    eret
-    !echo temporary buffer already exists
-    } else {
-    ![ "$EB_BASE" = . ]
-    if(*) {
-    ![ "${EB_DOT#.}" != '. ]
-    if(*) {
-    # The last component of the file name begins with a period so show hidden files.
-    hf+
-    }
     e $PWD
-    enew
-    f temporary buffer for function up to use
-    r !echo '.
-    ,s/\./\\./gf
-    if(?) {
     }
-    ,s/.*/\/^&$\/fX/f
-    bw
-    M0
-    <*/temporary buffer for function up to use
-    q/temporary buffer for function up to use
-    ebvar+
-    !true
-    ebvar-
-    }
-    !temp=$(basename "$EB_BASE"); [ "$temp" != "${temp#.}" ]
+    [ $(:EB_BASE) = $(:EB_DIR) ]
     if(*) {
-    # The last component of the file name begins with a period so show hidden files.
+    p already at top
+    } else {
+    var file=$(:EB_BASE)
+    etmp
+    a:$(file)
+    H-
+    s/.*\///f
+    .g/^\./fX
+    if(*) {
     hf+
     }
-    e $EB_DIR
-    lsX
+    s/[]$*+.?\\^{|}[]/\\&/fg
     if(*) {
-    enew
-    f temporary buffer for function up to use
-    r !basename "$EB_BASE"
-    ,s/\./\\./gf
-    if(?) {
     }
-    ,s/.*/\/^&$\/f/f
-    bw
-    M0
-    <*/temporary buffer for function up to use
-    q/temporary buffer for function up to use
-    } else {
-    ![ "$EB_BASE" != '_ ]
-    if(*) {
-    b
-    }
-    }
-    }
-    }
+    var file=$(:EB_DOT)
+    up
+    e $(:EB_DIR)
+    sw+
+    /$(file)/f
+    var file=clear
     }
     }
 
