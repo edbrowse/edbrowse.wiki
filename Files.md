@@ -259,304 +259,62 @@ You can use the following function to move to the parent directory using this me
     e $(:EB_DIR)
     sw+
     /$(file)/f
+    if(*) {
+    }
     var file=clear
-    }
-    }
-
-## Function to add a file to the current directory
-
-If you are editing a directory, you can use this function to add a file to the current directory.
-If you are editing a file, you can use this function to add a file to the directory containing the file.
-
-    # Add a file to the current directory or to the directory containing the current file.
-    # usage: <af <file>
-    function+af {
-    db0
-    H-
-    ebvar-
-    ![ -z "~0" ]
-    if(*) {
-    !echo specify a file
-    } else {
-    sw+
-    e/temporary buffer for function af to use
-    if(*) {
-    eret
-    !echo temporary buffer already exists
-    } else {
-    ebvar+
-    lsX
-    if(*) {
-    !if ! [ -e '_"/~0" ]; then  mkdir -p "$(dirname '_"/~0")" && touch '_"/~0"; fi
-    } else {
-    enew
-    ^
-    !if ! [ -e "$EB_DIR/~0" ]; then  mkdir -p "$(dirname "$EB_DIR/~0")" && touch "$EB_DIR/~0"; fi
-    }
-    ebvar-
-    enew
-    f temporary buffer for function af to use
-    r !echo "~0"
-    s/\//\n/gf
-    if(?) {
-    }
-    g/^\.?$/fd
-    if(?) {
-    }
-    g/^\./fX
-    if(*) {
-    hf+
-    }
-    ,s/\./\\./gf
-    if(?) {
-    }
-    ,s/.*/\/^&$\/fg/f
-    s/g$//f
-    bw
-    M0
-    lsX
-    if(*) {
-    rf
-    } else {
-    e $EB_DIR
-    }
-    <*/temporary buffer for function af to use
-    q/temporary buffer for function af to use
-    }
-    }
-    }
-
-## Function to add a directory to the current directory
-
-If you are editing a directory, you can use this function to add a directory to the current directory. If you are editing a file, you can use this function to add a directory to the directory containing the file.
-
-    # Add a directory to the current directory.
-    # usage: <mkdir <directory>
-    function+mkdir {
-    db0
-    [ ~0 = ]
-    if(*) {
-    p specify a directory
-    } else {
-    var directory:=~0
-    lsX
-    if(?) {
-    e $(:EB_DIR)
-    }
-    !mkdir -p '_"/$directory"
-    etmp
-    r !echo "$directory"
-    var directory:=clear
-    s/\/.*//f
-    if(?) {
-    }
-    s/.*/\/&\/f/
-    up
-    rf
-    H-
-    sw+
-    <-1
-    }
-    }
-
-## Function to copy the current file or directory
-
-This function copies a file or directory with a reference that is  relative to the current file or directory.
-
-    # Copy the current file or directory.
-    # usage: <cp <file or directory>
-    function+cp {
-    db0
-    H-
-    ebvar-
-    ![ -z "~0" ]
-    if(*) {
-    !echo specify a file or directory
-    } else {
-    lsX
-    if(*) {
-    sw+
-    e/temporary buffer for function cp to use
-    if(*) {
-    eret
-    !echo temporary buffer already exists
-    } else {
-    ebvar+
-    !mkdir -p "$(dirname '_"/~0")" && cp -r '_/'. '_"/~0"
-    if(*) {
-    ebvar-
-    enew
-    f temporary buffer for function cp to use
-    r !echo '.
-    g/^\./fX
-    if(*) {
-    hf+
-    }
-    s/\./\\./gf
-    if(?) {
-    }
-    s/.*/\/^&$\/fX/f
-    bw
-    M0
-    rf
-    <*/temporary buffer for function cp to use
-    q/temporary buffer for function cp to use
-    }
-    }
-    } else {
-    ebvar+
-    !mkdir -p "$(dirname "$EB_DIR/~0")" && cp '_ "$EB_DIR/~0"
-    if(*) {
-    }
-    }
     }
     }
 
 ## Function to edit a file or directory
 
 This function opens a file or directory using a file reference that is relative to the current file or directory.
+If you specify no argument, the function opens a buffer for a new file.
 
-    # Edit a file or directory.
-    # usage: <e [<file or directory>]
+    # Open a file or a directory.
+    # usage: <e [file or directory name]
     function+e {
     db0
-    H-
-    ebvar-
-    ![ -z "~0" ]
-    if(*) {
     lsX
     if(*) {
-    g
-    }
-    } else {
-    sw+
-    e/temporary buffer for function e to use
-    if(*) {
-    eret
-    !echo temporary buffer already exists
-    } else {
-    ebvar+
-    lsX
-    if(*) {
-    !if ! [ -e '_"/~0" ]; then  mkdir -p "$(dirname '_"/~0")" && touch '_"/~0"; fi
+    var directory=$(:EB_FILE)
     } else {
     enew
-    ^
-    !if ! [ -e "$EB_DIR/~0" ]; then  mkdir -p "$(dirname "$EB_DIR/~0")" && touch "$EB_DIR/~0"; fi
+    up
+    var directory=$(:EB_DIR)
     }
-    ebvar-
+    [ $directory) = / ]
+    if(*) {
+    var directory=
+    }
+    [ ~0 = ]
+    if(*) {
+    var counter=0
+    var file=new_file_$(counter)
     enew
-    f temporary buffer for function e to use
-    r !echo "~0"
-    s/\//\n/gf
-    if(?) {
-    }
-    g/^\.?$/fd
-    if(?) {
-    }
-    g/^\./fX
-    if(*) {
-    hf+
-    }
-    ,s/\./\\./gf
-    if(?) {
-    }
-    ,s/.*/\/^&$\/fg/f
-    bw
-    M0
-    lsX
-    if(*) {
-    rf
-    } else {
-    e $EB_DIR
-    }
-    <*/temporary buffer for function e to use
-    q/temporary buffer for function e to use
-    }
-    }
-    }
-
-## Function to move a file or directory
-
-This function moves a file or directory with a reference that is  relative to the current file or directory.
-If you are editing the file, the function opens the file with its new name.
-
-    # Move a file or directory.
-    # usage: <m <file or directory>
-    function+m {
-    db0
-    H-
-    ebvar-
-    ![ -z "~0" ]
-    if(*) {
-    !echo specify a file or directory
-    } else {
-    sw+
-    e/temporary buffer for function m to use
-    if(*) {
-    eret
-    !echo temporary buffer already exists
-    } else {
-    ebvar+
-    lsX
-    if(*) {
-    !mkdir -p "$(dirname '_"/~0")" && mv '_/'. '_"/~0"
-    if(*) {
-    ebvar-
-    ![ $EB_LN != $EB_LINES ]
-    if(*) {
+    nostack e $(directory)/$(file)
+    while(*) {
+    up
+    var counter=$(counter+1)
+    var file=new_file_$(counter)
     enew
-    f temporary buffer for function m to use
-    r !echo '+
-    g/^\./fX
-    if(*) {
-    hf+
+    nostack e $(directory)/$(file)
     }
-    s/\./\\./gf
-    if(?) {
-    }
-    s/.*/\/^&$\/fX/f
-    bw
-    M0
-    rf
-    <*/temporary buffer for function m to use
-    q/temporary buffer for function m to use
+    var counter=clear
     } else {
-    rf
-    }
-    }
-    } else {
-    enew
-    ^
-    !mkdir -p "$(dirname "$EB_DIR/~0")" && mv '_ "$EB_DIR/~0"
+    var file=~0
+    e $(directory)/$(file)
     if(*) {
-    ebvar-
-    enew
-    f temporary buffer for function m to use
-    r !if [ -d "$EB_DIR/~0" ]; then echo "~0/"$(basename '_); else echo "~0"; fi
-    s/\//\n/gf
-    if(?) {
-    }
-    g/^\.?$/fd
-    if(?) {
-    }
-    g/^\./fX
+    [ $(directory) != $(:EB_DIR) ]
     if(*) {
-    hf+
-    }
-    ,s/\./\\./gf
+    ![ -d "$EB_DIR" ]
     if(?) {
+    !mkdir -p "$EB_DIR"
     }
-    ,s/.*/\/^&$\/fg/f
-    bw
-    M0
-    e $EB_DIR
-    <*/temporary buffer for function m to use
-    q/temporary buffer for function m to use
+    var directory=clear
     }
     }
     }
-    }
+    var file=clear
     }
 
 ## Functions to change the file name
@@ -578,19 +336,15 @@ the command `<fs /3/4/g` changes the file name to `2024-04-24`.
     # usage: <f <file>
     function+f {
     db0
-    H-
-    ebvar-
-    ![ -z "~0" ]
+    [ ~0 = ]
     if(*) {
-    !echo specify a file
+    p specify a file
     } else {
     lsX
     if(*) {
     s/.*/~0/f
     } else {
-    ebvar+
-    !true
-    f $EB_DIR/~0
+    f $(:EB_DIR)/~0
     }
     }
     }
@@ -603,38 +357,19 @@ the command `<fs /3/4/g` changes the file name to `2024-04-24`.
     if(*) {
     s~0
     } else {
-    H-
-    sw+
-    e/temporary buffer for function fs to use
-    if(*) {
-    eret
-    ebvar-
-    !echo temporary buffer already exists
-    } else {
-    ebvar+
-    !true
-    ebvar-
-    bw
-    enew
-    f temporary buffer for function fs to use
-    r !echo '_
+    var file=$(:EB_BASE)
+    etmp
+    a:$(file)
     s~0
     if(*) {
-    -X
-    if(*) {
-    ,.d
-    }
-    s/^/f /f
-    bw
-    M0
-    <*/temporary buffer for function fs to use
+    var file=$(:EB_DOT)
+    up
+    f $(file)
     } else {
     h
-    bw
-    M0
+    up
     }
-    q/temporary buffer for function fs to use
-    }
+    var file=clear
     }
     }
 
