@@ -44,41 +44,5 @@ To move to the next search result, you can use the `/` command.
     # Search Wikipedia for the current line.
     # usage: <lwp [extra search terms]
     function+lwp {
-    db0
-    H-
-    sw+
-    e/temporary buffer for function lwp to use
-    if(*) {
-    eret
-    ebvar-
-    !echo temporary buffer already exists
-    } else {
-    enew
-    f temporary buffer for function lwp to use
-    M0
-    .w/temporary buffer for function lwp to use@.
-    e/temporary buffer for function lwp to use
-    s/.*/b https:\/\/en.wikipedia.org\/wiki\/& ~0/f
-    bw
-    eret
-    js-
-    <*/temporary buffer for function lwp to use
-    q/temporary buffer for function lwp to use
-    /does not have an article with this exact name/fX
-    if(*) {
-    /Search/fg
-    /results/fX
-    /already covered/fX
-    if(*) {
-    /^{/
-    } else {
-    /results/f
-    }
-    } else {
-    # Use X at the end of the next line if you want to suppress this output.
-    /h1/f
-    /^From Wikipedia/fX
-    /^[^(]/f
-    }
-    }
+    <wp $(:EB_DOT) ~0
     }
