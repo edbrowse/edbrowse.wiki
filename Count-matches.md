@@ -22,69 +22,40 @@ For example, `<sortmc \S+` sorts the lines by the number of words in each line.
 
     # Count matches.
     # usage: <match [regular expression]
-    # This function uses the label z.
     function:match {
     db0
     H-
-    sw+
-    e/temporary buffer for function match to use
-    if(*) {
-    eret
-    ebvar-
-    !echo temporary buffer already exists
-    } else {
     # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
     etmp
-    f temporary buffer for function match to use
-    M0
-    kz
-    g/~0/f .w/temporary buffer for function match to use@$
-    'zX
-    e/temporary buffer for function match to use
-    a
-    
-    .
+    r+1
+    v/~0/d
+    a:
     .g/~0/fd
-    if(?) {
-    d
-    ,s/~0/&\n/gf
-    v/~0/fd
-    }
+    if(*) {
     =
-    bw
-    eret
-    q/temporary buffer for function match to use
+     } else {
+    d
+    var lines=$(:EB_LINES)
+    ,s/~0/&\n/gf
+    p $(:EB_LINES-lines)
+    var lines=clear
     }
+    ^
     }
 
     # Count lines that match.
     # usage: <lmatch [regular expression]
-    # This function uses the label z.
     function:lmatch {
     db0
     H-
-    sw+
-    e/temporary buffer for function lmatch to use
-    if(*) {
-    eret
-    ebvar-
-    !echo temporary buffer already exists
-    } else {
     # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
     etmp
-    f temporary buffer for function lmatch to use
-    M0
-    kz
-    g/~0/f .w/temporary buffer for function lmatch to use@$
-    'zX
-    e/temporary buffer for function lmatch to use
+    r+1
+    v/~0/d
     =
-    bw
-    eret
-    q/temporary buffer for function lmatch to use
-    }
+    ^
     }
 
     # Count matches in the current line.
