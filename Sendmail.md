@@ -239,7 +239,6 @@ Shows the to field and the subject and date - whom did you send the message to a
     function+uf {
     db0
     H-
-    ebvar-
     sw+
     etmp
     up
@@ -249,7 +248,7 @@ Shows the to field and the subject and date - whom did you send the message to a
     }
     down
     s/^Unformatted \(\d{5}\).*/\/.Trash\/rawmail\/$1/f
-    0r !echo $HOME
+    i:$(:HOME)
     j
     nostack g
     if(?) {
@@ -429,4 +428,3 @@ Specify an alias for this email address as an argument to the function.
     w
     up2
     }
-
