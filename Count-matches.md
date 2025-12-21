@@ -1,24 +1,24 @@
-These functions count the matches for a regular expression in the current buffer or the current line.
-Use the `ci` command to control whether the searches are case sensitive.
+    These functions count the matches for a regular expression in the current buffer or the current line.
+    Use the `ci` command to control whether the searches are case sensitive.
 
-The function `match`  counts all matches.
+    The function `match`  counts all matches.
 
-The function `lmatch`  counts the lines with at least 1 match.
+    The function `lmatch`  counts the lines with at least 1 match.
 
-The function `dotmatch`  counts matches in the current line.
+    The function `dotmatch`  counts matches in the current line.
 
-The function `mc` makes a copy of the buffer from the current line to the last line and, at the beginning of each of these lines, writes the number of matches in that line.
-Use the `^` or `up` commands to return to the original buffer.
-For example, `<mc .` writes the number of characters in the line at the beginning of each line.
+    The function `mc` makes a copy of the buffer from the current line to the last line and, at the beginning of each of these lines, writes the number of matches in that line.
+    Use the `^` or `up` commands to return to the original buffer.
+    For example, `<mc .` writes the number of characters in the line at the beginning of each line.
 
-The function `sortmc`:
+    The function `sortmc`:
 
-* makes a copy of the buffer
-* at the beginning of each lline, writes the number of matches in that line and the line number
-* sorts the lines by the number of matches
+    * makes a copy of the buffer
+    * at the beginning of each lline, writes the number of matches in that line and the line number
+    * sorts the lines by the number of matches
 
-Use the `^` or `up` commands to return to the original buffer.
-For example, `<sortmc \S+` sorts the lines by the number of words in each line.
+    Use the `^` or `up` commands to return to the original buffer.
+    For example, `<sortmc \S+` sorts the lines by the number of words in each line.
 
     # Count matches.
     # usage: <match [regular expression]
@@ -29,10 +29,10 @@ For example, `<sortmc \S+` sorts the lines by the number of words in each line.
     sg+
     etmp
     r+1
-    v/~0/d
     a:
     .g/~0/fd
     if(*) {
+    v/~0/d
     =
      } else {
     d
@@ -63,130 +63,86 @@ For example, `<sortmc \S+` sorts the lines by the number of words in each line.
     function:dotmatch {
     db0
     H-
-    sw+
-    e/temporary buffer for function dotmatch to use
-    if(*) {
-    eret
-    ebvar-
-    !echo temporary buffer already exists
-    } else {
     # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
     etmp
-    f temporary buffer for function dotmatch to use
-    M0
-    .w/temporary buffer for function dotmatch to use@$
-    e/temporary buffer for function dotmatch to use
-    s/~0/&\n/gf
+    r+1@.
+    a:
+    .g/~0/fd
+    if(*) {
+    v/~0/d
+     } else {
     d
-    =
-    bw
-    eret
-    q/temporary buffer for function dotmatch to use
+    ,s/~0/&\n/gf
+    d
     }
+    =
+    ^
     }
 
     # Count matches for each line.
     # usage: <mc [regular expression]
-    function+mc {
+    function:mc {
     db0
     H-
-    sw+
-    e/temporary buffer for function mc to use
-    if(*) {
-    eret
-    ebvar-
-    !echo temporary buffer already exists
-    } else {
     # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
     etmp
-    f temporary buffer for function mc to use
-    M0
-    ;w/temporary buffer for function mc to use@$
+    r+1@;
+    a:
+    .g/~0/fd
     if(*) {
-    etmp
-    f mc ~0
-    r/temporary buffer for function mc to use
+    v/~0/s/^/0 /f
+    g/~0/s/^/1 /f
+     } else {
+    d
     1X
     while(*) {
-    .w/temporary buffer for function mc to use@0
-    e/temporary buffer for function mc to use
-    s/~0/&\n/gf
-    if(*) {
-    ;d
-    s/.*/%line/f
-    } else {
-    ,c
-    0
-    .
-    }
-    eret
-    -r/temporary buffer for function mc to use@.
-    J
+    etmp
+    r+1@.
+    ,s/~0/&\n/gf
+    d
+    var matches=$(:EB_LINES)
+    ^
+    s/^/$(matches) /f
     +X
     }
-    e/temporary buffer for function mc to use
-    bw
-    eret
-    bw
+    var matches=clear
+    }
+    f mc ~0
     1
-    } else {
-    h
-    }
-    q/temporary buffer for function mc to use
-    }
     }
 
     # Sort lines by match count.
     # usage: <sortmc [regular expression]
-    function+sortmc {
+    function:sortmc {
     db0
-    .X
-    if(*) {
     H-
-    ebvar-
-    sw+
-    e/temporary buffer for function sortmc to use
-    if(*) {
-    eret
-    !echo temporary buffer already exists
-    } else {
     # Use global substitutions so that we can call the function with no arguments to use the remembered search string.
     sg+
     etmp
-    f temporary buffer for function sortmc to use
-    M0
-    w/temporary buffer for function sortmc to use@$
-    etmp
-    f sortmc ~0
-    r/temporary buffer for function sortmc to use
+    r+1
+    a:
+    .g/~0/fd
+    if(*) {
+    v/~0/s/^/0 %line /f
+    g/~0/s/^/1 %line /f
+     } else {
+    d
     1X
     while(*) {
-    .w/temporary buffer for function sortmc to use@0
-    s/.*/%line &/f
-    e/temporary buffer for function sortmc to use
-    s/~0/&\n/gf
-    if(*) {
-    ;d
-    s/.*/%line/f
-    } else {
-    ,c
-    0
-    .
-    }
-    eret
-    -r/temporary buffer for function sortmc to use@.
-    J
+    etmp
+    r+1@.
+    ,s/~0/&\n/gf
+    d
+    var matches=$(:EB_LINES)
+    ^
+    s/^/$(matches) %line /f
     +X
     }
-    e/temporary buffer for function sortmc to use
-    bw
-    eret
-    q/temporary buffer for function sortmc to use
-    W !sort -gr
-    bw
+    var matches=clear
+    }
+    W !sort -gs
+    f sortmc ~0
     1
-    }
-    }
     }
