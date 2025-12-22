@@ -314,39 +314,41 @@ You can use the `rea` function to issue the `rea` command and then quote the mes
     # usage: <gtp
     function:gtp {
     db0
+    $X
     H-
     sw+
-    e/temporary buffer for function gtp to use
-    if(*) {
-    eret
-    p temporary buffer already exists
-    } else {
-    $X
     /^Alt:/ifX
-    if(*) {
-    .g/^Alt: *\d{1,4} *$/ifX
-    if(*) {
-    etmp
-    f temporary buffer for function gtp to use
-    up
-    enum
-    eret
-    down
-    eret
-    w/temporary buffer for function gtp to use@$
-    eret
+    if(?) {
+    p no Alt: field
     } else {
     etmp
-    up
-    .w-1@$
-    down
-    s/^Alt: *//if
+    r+1@.
+    s/Alt: *//if
+    s/ *$//f
+    .g/^\d{1,4}$/fX
+    if(*) {
+    enum
+    ub
+    eret
+    var session=$(:EB_DOT)
+    d
+    r$(session)
+    var session=clear
+    } else {
     nostack g
     }
     fll=72
     b
+    if(?) {
+    p problem with Alt: part
+    h
+    up
+    } else {
     up
     /^Sub\(ject\)?:/ifX
+    if(?) {
+    p no Subject: field
+    } else {
     r-1
     down
     ,A
@@ -362,6 +364,7 @@ You can use the `rea` function to issue the `rea` command and then quote the mes
     r-2
     } else {
     up2
+    }
     }
     }
     }
