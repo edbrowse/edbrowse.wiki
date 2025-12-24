@@ -6,46 +6,41 @@ The function stops when it cannot find a link to the next blog post.
     # usage: <wpblog
     function:wpblog {
     db0
-    H-
-    sw+
-    e/temporary buffer for function wpblog to use
-    if(*) {
-    eret
-    p temporary buffer already exists
-    } else {
-    enew
-    f temporary buffer for function wpblog to use
+    etmp
     M0
-    js-
+    eret
+    var session=$(:EB_SESSION)
+    eret
     ub
     if(?) {
     }
+    H-
+    sw+
+    js-
     while(*) {
     ,s/\(>\)\(\t<\/header>.*\)/$1\n$2/gf
     /<header class="entry-header">/f+X
-    .,/<\/header>/f-w/temporary buffer for function wpblog to use@$
+    .,/<\/header>/f-w$(session)@$
     /<div class="entry-content">/f+X
-    .,/<div id="atatags-/f-w/temporary buffer for function wpblog to use@$
+    .,/<div id="atatags-/f-w$(session)@$
     if(?) {
-    .,/<div id="jp-post-flair"/f-w/temporary buffer for function wpblog to use@$
+    .,/<div id="jp-post-flair"/f-w$(session)@$
     }
     /<div id="comments"/f+X
     if(*) {
-    .,/<div id="respond" class="comment-respond">/f-w/temporary buffer for function wpblog to use@$
+    .,/<div id="respond" class="comment-respond">/f-w$(session)@$
     }
     ,s/\(.\)\(<a \)/$1\n$2/gf
     /<a .*rel="next">/f g-
     }
-    e/temporary buffer for function wpblog to use
+    eret
     g/^\t*$/fd
     g/<h2[^>]*>$/fj
     # Some WordPress blogs use this id, so we remove each such id to avoid having the id more than once.
     ,s/<h2 id="comments-title">/<h2>/gf
-    bw
     eret
-    enew
-    r/temporary buffer for function wpblog to use
-    q/temporary buffer for function wpblog to use
-    bw
-    }
+    etmp
+    r$(session)
+    q$(session)
+    var session=clear
     }
