@@ -303,7 +303,7 @@ If you specify no argument, the function opens a buffer for a new file.
     } else {
     var file=~0
     e $(directory)/$(file)
-    if(*) {
+    if(?) {
     [ $(directory) != $(:EB_DIR) ]
     if(*) {
     ![ -d "$EB_DIR" ]
