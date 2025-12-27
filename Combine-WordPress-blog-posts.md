@@ -19,13 +19,10 @@ The function stops when it cannot find a link to the next blog post.
     js-
     while(*) {
     ,s/\(>\)\(\t<\/header>.*\)/$1\n$2/gf
-    /<h[12] class="entry-title">/fw$(session)@$
-    /<div class="entry-content">/f+X
-    .,/<div id="atatags-/f-w$(session)@$
-    if(?) {
-    .,/<div id="jp-post-flair"/f-w$(session)@$
-    }
-    /<div id="comments"/f+X
+    /<h[12] class="\(entry-title\|single\)">/fw$(session)@$
+    /<div class="entry\(-content\)?">/f+X
+    .,/<div id="\(atatags-\|jp-post-flair"\)/f-w$(session)@$
+    /<\(div\|h4\) id="comments"/f+X
     if(*) {
     .,/<div id="respond" class="comment-respond">/f-w$(session)@$
     }
