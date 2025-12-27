@@ -91,7 +91,7 @@ If this gives a library linking error, reconfigure the dynamic linker run time b
 
 Update the package list:
 
-`$ sudo apt update`
+`$ sudo apt -qq update`
 
 Upgrade installed packages:
 
