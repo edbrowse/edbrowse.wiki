@@ -1,70 +1,77 @@
-Commands to type at the terminal begin "$ ". Do not type "$ ". This is only here to help distinguish between commands and comments.
+Commands to type at the terminal begin "$ ".
+Do not type "$ ". This is only here to help distinguish between commands and comments.
 
 ## Install packages
 
 Before installing packages, it is a good idea to update the package list:
 
-`$ sudo apt update`
+`$ sudo apt -qq update`
 
 Install the git version control system:
 
-`$ sudo apt install git -y`
+`$ sudo apt -q install git`
 
-Install packages that edbrowse uses:
+Install packages that `quickjs-ng` uses:
 
-`$ sudo apt install libcurl4-openssl-dev -y`
+`$ sudo apt -q install cmake`
 
-`$ sudo apt install libpcre2-dev -y`
+Install packages that `edbrowse` uses:
 
-`$ sudo apt install libreadline-dev -y`
+    $ sudo apt -q install libcurl4-openssl-dev
+    $ sudo apt -q install libpcre2-dev
+    $ sudo apt -q install libreadline-dev
+    $ sudo apt -q install libssl-dev
+    $ sudo apt -q install unixodbc-dev
 
-`$ sudo apt install libssl-dev -y`
+## Build `quickjs-ng`
 
-`$ sudo apt install unixodbc-dev -y`
+Create a copy of the files in the `quickjs-ng` repository:
 
-## Build quickjs
+`$ git clone --depth 1 https://github.com/quickjs-ng/quickjs`
 
-Create a copy of the files in the quickjs repository:
-
-`$ git clone https://github.com/bellard/quickjs`
-
-Change to the quickjs subdirectory:
+Change to the `quickjs` subdirectory:
 
 `$ cd quickjs`
 
-Build quickjs:
+Build `quickjs-ng`:
 
 `$ make`
 
-If this generates a lot of atomic undefines, and it probably will on 32-bit Raspberry Pi OS, use:
+If this generates atomic-related errors, and it probably will, delete or comment out the following lines in `quickjs.c`:
 
-`$ make EXTRA_LIBS=-latomic`
+    #include "quickjs-c-atomics.h"
+    #define CONFIG_ATOMICS
 
-or delete the line that defines CONFIG_ATOMICS from quickjs.c:
+For example:
 
-`$ sed -i '/^#define CONFIG_ATOMICS$/d' quickjs.c`
-
-`$ make`
+    $ sed -i -e '/^#include "quickjs-c-atomics.h"$/d' -e '/^#define CONFIG_ATOMICS$/d' quickjs.c
+    $ make
 
 Return to the parent directory:
 
 `$ cd ..`
 
-## Build and install edbrowse
+## Build and install `edbrowse`
 
-Create a copy of the files in the edbrowse repository:
+Create a copy of the files in the `edbrowse` repository:
 
-`$ git clone https://github.com/edbrowse/edbrowse`
+`$ git clone --depth 1 https://github.com/edbrowse/edbrowse`
 
-Change to the edbrowse subdirectory:
+Change to the `edbrowse` subdirectory:
 
 `$ cd edbrowse`
 
-Build edbrowse:
+Build `edbrowse`:
 
-`$ make`
+`$ CPPFLAGS=-DQ_NG=1 QUICKJS_LIB_NAME=qjs QUICKJS_INCLUDE=$PWD/../quickjs QUICKJS_LIB=$PWD/../quickjs/build make`
 
-Install edbrowse:
+Setting `Q_NG` to 1 tells `make` to assume that you are using `quickjs-ng`.
+The value of `QUICKJS_LIB_NAME` is the name of the `quickjs-ng` library.
+Setting this to `qjs` tells `make` to link `edbrowse` with the library `libqjs.a`.
+The value of `QUICKJS_INCLUDE` is the name of the directory that contains the `quickjs.h` header file.
+The value of `QUICKJS_LIB` is the name of the directory that contains the `libqjs.a` static library file.
+
+Install `edbrowse`:
 
 `$ sudo make install`
 
@@ -72,7 +79,7 @@ Return to the parent directory:
 
 `$ cd ..`
 
-Start edbrowse:
+Start `edbrowse`:
 
 `$ edbrowse`
 
@@ -80,7 +87,7 @@ If this gives a library linking error, reconfigure the dynamic linker run time b
 
 `$ sudo ldconfig`
 
-## Update edbrowse
+## Update `edbrowse`
 
 Update the package list:
 
@@ -88,31 +95,25 @@ Update the package list:
 
 Upgrade installed packages:
 
-`$ sudo apt full-upgrade -y`
+`$ sudo apt -q full-upgrade`
 
-Change to the quickjs subdirectory:
+Change to the `quickjs` subdirectory:
 
 `$ cd quickjs`
 
-Get the latest files from the quickjs repository:
+Get the latest files from the `quickjs-ng` repository:
 
 `$ git pull`
 
-If you get errors because you edited quickjs.c, discard your changes, get the latest version, and delete the line that defines CONFIG_ATOMICS from quickjs.c:
+If you get errors because you edited `quickjs.c`, discard your changes, get the latest version, and make your changes again:
 
-`$ git stash`
+    $ git stash
+    $ git stash drop
+    $ sed -i -e '/^#include "quickjs-c-atomics.h"$/d' -e '/^#define CONFIG_ATOMICS$/d' quickjs.c
 
-`$ git stash drop`
+If no files have changed, you need not build `quickjs-ng` again.
 
-`$ sed -i '/^#define CONFIG_ATOMICS$/d' quickjs.c`
-
-If no files have changed, you need not build quickjs again.
-
-If files have changed, build quickjs:
-
-`$ make EXTRA_LIBS=-latomic`
-
-or:
+If files have changed, build `quickjs-ng`:
 
 `$ make`
 
@@ -120,26 +121,25 @@ Return to the parent directory:
 
 `$ cd ..`
 
-Change to the edbrowse subdirectory:
+Change to the `edbrowse` subdirectory:
 
 `$ cd edbrowse`
 
-Get the latest files from the edbrowse repository:
+Get the latest files from the `edbrowse` repository:
 
 `$ git pull`
 
-If no files have changed, you need not build and install edbrowse again.
+If no files have changed, you need not build and install `edbrowse` again.
 
-If files have changed, build and install edbrowse:
+If files have changed, build and install `edbrowse`:
 
-`$ make`
-
-`$ sudo make install`
+    $ CPPFLAGS=-DQ_NG=1 QUICKJS_LIB_NAME=qjs QUICKJS_INCLUDE=$PWD/../quickjs QUICKJS_LIB=$PWD/../quickjs/build make
+    $ sudo make install
 
 Return to the parent directory:
 
 `$ cd ..`
 
-Start edbrowse:
+Start `edbrowse`:
 
 `$ edbrowse`
