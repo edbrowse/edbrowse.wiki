@@ -51,7 +51,7 @@ how to perform various tasks from an edbrowse-centric environment.
 * [List unknown words](List-unknown-words.md)
 * [Timer](Timer.md)
 * [Manage APT packages](Manage-APT-packages.md)
-* [Build edbrowse from source on Debian 12](Build-edbrowse-from-source-on-Debian-12.md)
+* [Build edbrowse from source on Debian or Ubuntu](Build-edbrowse-from-source-on-Debian-or-Ubuntu.md)
 * [Build edbrowse from source on Ubuntu 22.04](Build-edbrowse-from-source-on-Ubuntu-22.04.md)
 * [Build edbrowse from source on Ubuntu 24.04](Build-edbrowse-from-source-on-Ubuntu-24.04.md)
 * [Build edbrowse from source on MacOS](Build-edbrowse-from-source-on-Mac-OS.md)
