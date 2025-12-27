@@ -19,8 +19,7 @@ The function stops when it cannot find a link to the next blog post.
     js-
     while(*) {
     ,s/\(>\)\(\t<\/header>.*\)/$1\n$2/gf
-    /<header class="entry-header">/f+X
-    .,/<\/header>/f-w$(session)@$
+    /<h[12] class="entry-title">/fw$(session)@$
     /<div class="entry-content">/f+X
     .,/<div id="atatags-/f-w$(session)@$
     if(?) {
@@ -31,7 +30,12 @@ The function stops when it cannot find a link to the next blog post.
     .,/<div id="respond" class="comment-respond">/f-w$(session)@$
     }
     ,s/\(.\)\(<a \)/$1\n$2/gf
-    /<a .*rel="next">/f g-
+    /<a .*rel="next">/fX
+    if(*) {
+    nostack g-
+    } else {
+    [ 0 = 1 ]
+    }
     }
     eret
     g/^\t*$/fd
