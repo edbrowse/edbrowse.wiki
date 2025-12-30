@@ -84,8 +84,8 @@ You can use these functions to manage APT packages.
     }
 
     # Update apt packages.
-    # usage: <aptupdate [<package name>]
+    # usage: <aptupdate
     function+aptupdate {
     db1
-    !sudo apt-get -q update && sudo apt-get -q upgrade && sudo apt autoremove
+    !sudo apt-get -qq update && sudo apt-get -q upgrade && sudo apt-get -q autoremove
     }
