@@ -247,18 +247,20 @@ You can use the following function to move to the parent directory using this me
     a:$(file)
     H-
     s/.*\///f
+    if(*) {
+    }
     .g/^\./fX
     if(*) {
     hf+
     }
-    s/[]$*+.?\\^{|}[]/\\&/fg
+    s/[$*+.?\\^{|}[]/\\&/fg
     if(*) {
     }
     var file=$(:EB_DOT)
     up
     e $(:EB_DIR)
     sw+
-    /$(file)/f
+    /^$(file)$/f
     if(*) {
     }
     var file=clear
