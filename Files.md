@@ -234,7 +234,7 @@ You can use the following function to move to the parent directory using this me
     # usage: <up
     function+up {
     db0
-    [ $(EB_BASE) = . ]
+    [ $(:EB_BASE) = . ]
     if(*) {
     e $PWD
     }
@@ -245,6 +245,9 @@ You can use the following function to move to the parent directory using this me
     var file=$(:EB_BASE)
     etmp
     a:$(file)
+    s/\/$//f
+    if(*) {
+    }
     H-
     s/.*\///f
     if(*) {
