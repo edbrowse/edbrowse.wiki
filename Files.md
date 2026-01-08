@@ -234,9 +234,12 @@ You can use the following function to move to the parent directory using this me
     # usage: <up
     function+up {
     db0
-    [ $(:EB_BASE) = . ]
+    [ $(:EB_BASE) != / ]
+    if(*) {
+    ![ ${EB_BASE%${EB_BASE#*[!/]}} = . ]
     if(*) {
     e $PWD
+    }
     }
     [ $(:EB_BASE) = $(:EB_DIR) ]
     if(*) {
