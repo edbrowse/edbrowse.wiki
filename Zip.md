@@ -31,7 +31,7 @@ Below are the plugins, followed by the script, which should be placed in your bi
         desc = zip extract file
         protocol = zipx
         program = ebunzip %i
-        outtype = T
+        outtype = G
     }
 
 And now for the bash script that performs the magic.
