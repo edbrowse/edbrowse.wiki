@@ -227,34 +227,29 @@ If there is anything at all in the buffer, even a single byte, r dir1 reads the 
 ## Function to move to the parent directory
 
 If you used the `g` command to open the current file or directory from its parent directory, the best way to go back to the parent directory is to use the `^` command or the `up` command.
-If you reached the current file or directory in some other way, you can move to the parent directory with the `e $(:EB_DIR)` command.
-You can use the following function to move to the parent directory using this method.
+If you reached the current file or directory in some other way, you can move to the parent directory with the `e $EB_DIR` command.
+This function uses this method to move to the parent directory.
 
     # Move to the parent directory.
     # usage: <up
     function+up {
     db0
-    [ $(:EB_BASE) != / ]
-    if(*) {
-    ![ ${EB_BASE%${EB_BASE#*[!/]}} = . ]
-    if(*) {
-    e $PWD
-    }
-    }
     [ $(:EB_BASE) = $(:EB_DIR) ]
     if(*) {
     p already at top
     } else {
+    [ $(:EB_BASE) = . ]
+    if(*) {
+    var file=$(:PWD)
+    } else {
     var file=$(:EB_BASE)
+    }
     etmp
     a:$(file)
-    s/\/$//f
-    if(*) {
-    }
-    H-
     s/.*\///f
     if(*) {
     }
+    H-
     .g/^\./fX
     if(*) {
     hf+
@@ -264,10 +259,13 @@ You can use the following function to move to the parent directory using this me
     }
     var file=$(:EB_DOT)
     up
-    e $(:EB_DIR)
+    e $EB_DIR
+    lsX
+    if(*) {
     sw+
     /^$(file)$/f
     if(*) {
+    }
     }
     var file=clear
     }
