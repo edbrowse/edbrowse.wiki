@@ -12,23 +12,21 @@ to edbrowse, the command-line editor browser.
 
 This section is a knowledge base, providing links to articles describing
 how to perform various tasks from an edbrowse-centric environment.
+For playing music or audio files, or rendering files such as pdf,
+please see the plugins directory in the edbrowse project.
+It includes supported plugins and scripts that you can call directly from your edbrowse config file.
 
-* [Reading markdown files, like the ones in this wiki](Markdown.md), also pdf files
 * [List the functions in your config file](Listf.md)
 * [SMS Messaging (AKA Texting) with Edbrowse](Texting.md)
 * [Edbrowse as a File Manager](Files.md)
-* [Traversing the directories and files in a zip archive](Zip.md)
 * [Library of common emojis](Emojis.txt)
 * [Gemini Space](Gemini.md)
-* [Playing music locally or from the Internet](Music.md)
-* [Accessing youtube videos with Edbrowse](Youtube.md)
 * [Accessing twitter.com](Twitter.md)
 * [Accessing facebook.com](Facebook.md)
 * [Imap Client, gmail in particular](Imap-gmail.md)
 * [Sending email through edbrowse](Sendmail.md)
 * [IRC Client](Irc.md)
 * [Debugging complicated javascript issues](Debug.md)
-* [Browse documents](Browse-documents.md)
 * [Save and load file positions](Save-and-load-file-positions.md)
 * [Work with multiple sessions](Work-with-multiple-sessions.md)
 * [Count matches](Count-matches.md)
