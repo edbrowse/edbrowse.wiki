@@ -19,8 +19,8 @@ To move to the next search result, you can use the `/` command.
     /results/fX
     /already covered/fX
     if(*) {
-    /^{/X
-    .g/^{~0}/fiX
+    /^* {/X
+    .g/^* {~0}/fiX
     if(*) {
     g
     # Use X at the end of the next line if you want to suppress this output.
