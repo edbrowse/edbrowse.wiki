@@ -19,7 +19,11 @@ To move to the next search result, you can use the `/` command.
     /results/fX
     /already covered/fX
     if(*) {
-    /^* {/X
+    /^*}? {/X
+    .g/^* {Thumbnail for .*}/fX
+    if(*) {
+    +X
+    }
     .g/^* {~0}/fiX
     if(*) {
     g
