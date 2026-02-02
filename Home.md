@@ -19,7 +19,6 @@ It includes supported plugins and scripts that you can call directly from your e
 * [List the functions in your config file](Listf.md)
 * [SMS Messaging (AKA Texting) with Edbrowse](Texting.md)
 * [Edbrowse as a File Manager](Files.md)
-* [Library of common emojis](Emojis.txt)
 * [Gemini Space](Gemini.md)
 * [Accessing twitter.com](Twitter.md)
 * [Accessing facebook.com](Facebook.md)
