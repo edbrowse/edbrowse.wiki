@@ -602,8 +602,9 @@ food {
 1f35c steaming bowl
 1f35d spaghetti
 1f35e bread
-1f360 roasted sweet potato
 1f954 potato
+1f360 roasted sweet potato
+1f35f french fries
 1f955 carrot
 1f957 green salad
 1f363 sushi
