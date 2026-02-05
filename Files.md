@@ -242,7 +242,15 @@ This function uses this method to move to the parent directory.
     if(*) {
     var file=$(:PWD)
     } else {
+    [ $(:EB_BASE) = .. ]
+    if(*) {
+    etmp
+    r !dirname $PWD
+    var file=$(:EB_DOT)
+    up
+    } else {
     var file=$(:EB_BASE)
+    }
     }
     etmp
     a:$(file)
