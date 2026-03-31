@@ -354,9 +354,9 @@ You can use the `rea` function to issue the `rea` command and then quote the mes
     ,A
     1X
     if(*) {
-    g/^<br><a href=/f .,/^<\/a>$/j
-    v/^<br><a href=/f s/:\([^:]*\)$/:\n$1/f
-    ,s/^<br><a href='\([^']*\)'>\(.*\)<\/a>$/$2:\n$1/f
+    g/^<br\/><a href=/f .,/^<\/a>$/j
+    v/^<br\/><a href=/f s/:\([^:]*\)$/:\n$1/f
+    ,s/^<br\/><a href='\([^']*\)'>\(.*\)<\/a>$/$2:\n$1/f
     ,s/&apos;/'/gf
     ,s/&amp;/\&/gf
     up2
