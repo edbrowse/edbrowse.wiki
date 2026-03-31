@@ -39,8 +39,8 @@ the `u` function writes the path of the current file in that directory and the `
     h
     } else {
     # Remove surrounding HTML code.
-    g/^<br><a href='.*'>$/f +,+2d
-    ,s/^<br><a href='\(.*\)'>$/$1/f
+    g/^<br\/><a href='.*'>$/f +,+2d
+    ,s/^<br\/><a href='\(.*\)'>$/$1/f
     # Replace character entity references.
     ,s/&apos;/'/gf
     ,s/&amp;/\&/gf
