@@ -52,4 +52,3 @@ It includes supported plugins and scripts that you can call directly from your e
 * [Build edbrowse from source on MacOS](Build-edbrowse-from-source-on-Mac-OS.md)
 * [Build edbrowse from source on Raspberry Pi OS](Build-edbrowse-from-source-on-Raspberry-Pi-OS.md)
 * [Copy and paste with the Microsoft Windows Clipboard when using the Windows Subsystem for Linux](Copy-and-paste-with-the-Microsoft-Windows-Clipboard-when-using-the-Windows-Subsystem-for-Linux.md)
-* [Render a page with Chrome](Render-a-page-with-Chrome)
