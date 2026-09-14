@@ -61,13 +61,14 @@ Change to the `edbrowse` subdirectory:
 
 `$ cd edbrowse`
 
+Add the `quickjs` directory to the `PATH` environment variable:
+
+`PATH=$PATH:$PWD/../quickjs/build/`
+
 Build `edbrowse`:
 
-`$ CPPFLAGS=-DQ_NG=1 QUICKJS_LIB_NAME=qjs QUICKJS_INCLUDE=$PWD/../quickjs QUICKJS_LIB=$PWD/../quickjs/build make`
+`QUICKJS_INCLUDE=$PWD/../quickjs QUICKJS_LIB=$PWD/../quickjs/build make`
 
-Setting `Q_NG` to 1 tells `make` to assume that you are using `quickjs-ng`.
-The value of `QUICKJS_LIB_NAME` is the name of the `quickjs-ng` library.
-Setting this to `qjs` tells `make` to link `edbrowse` with the library file `libqjs.a`.
 The value of `QUICKJS_INCLUDE` is the name of the directory that contains the `quickjs.h` header file.
 The value of `QUICKJS_LIB` is the name of the directory that contains the `libqjs.a` static library file.
 
