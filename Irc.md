@@ -102,6 +102,18 @@ Here are some examples from my config file.
         +
     }
 
+    function+ebr {
+    # reply to a private message on edbrowse chat
+        db0
+        sw+
+        e/edbrowse send
+        a::r~0
+        w
+        # assumes we were previous in the receive buffer
+        eret
+        +
+    }
+
     function+skirc {
     # set up speakup irc
       irc 7 9 irc.oftc.net eklhad:xxx #speakup
